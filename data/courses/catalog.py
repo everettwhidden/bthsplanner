@@ -430,7 +430,7 @@ COURSE_CATALOG = {
         "is_elective": False,
         "grades": ["Senior"]
     },
-    "AP US Government/Constitutional Law": {
+    "AP US Government / Constitutional Law": {
         "description": "This junior-year Law & Society major course spends one semester on both AP US Government and Constitutional Law. Constitutional Law introduces constitutional law, covering foundational constitutional principles, landmark Supreme Court cases, and civil rights and liberties.",
         "periods": 1,
         "credits": 2.0,
