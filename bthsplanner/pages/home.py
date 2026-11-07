@@ -62,13 +62,15 @@ def home_page() -> rx.Component:
                         font_size = "20px",
                         line_height="1.7",
                         margin_bottom="1rem",
-                        text_align="center"
+                        text_align="center",
+                        font_weight="500",
                     ),
                     rx.text(
-                        "BTHS Planner is currently in Beta, which means it is still developing, may contain bugs, and is provided 'as is' without warranties of any kind.", 
+                        "BTHS Planner is currently in Beta, which means it is still developing, may contain bugs, and is provided as is. We are always open to feedback and suggestions to improve the platform.", 
                         font_size = "20px",         
                         line_height="1.7",
                         margin_bottom="1rem",
+                        font_weight="500",
                         text_align="center"),
                     rx.divider(border_color= border),
                     rx.spacer(),

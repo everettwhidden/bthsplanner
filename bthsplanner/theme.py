@@ -10,3 +10,5 @@ year_box = {
     "border_radius": "11px",
     "padding": "10px",
 }
+
+period_color = "#F29C0F"

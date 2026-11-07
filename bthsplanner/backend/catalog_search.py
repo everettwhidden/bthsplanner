@@ -1,4 +1,4 @@
-from data.courses import COURSE_CATALOG, language_opts
+from data.courses import COURSE_CATALOG, language_opts, SUMMARIES
 
 from .constants import AP_LOTES, PHYSICS_MAJOR_SN_COURSES
 from .helpers import grade_badges
@@ -98,6 +98,7 @@ def search_electives(
         too_large = periods > available_headroom
         results.append({
             "name": name,
+            "summary": SUMMARIES.get(name, ""),
             "description": data.get("description", ""),
             "periods": periods,
             "semesters": data.get("semesters", 2),

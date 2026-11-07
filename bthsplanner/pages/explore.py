@@ -100,7 +100,8 @@ def explore_page() -> rx.Component:
         
         ),
         rx.text(
-            "All course information and data is found through online sources or from personal knowledge. Please contact your guidance counselor if you are unsure about any course data. Additionally, AI was used to summarize each course and create it's description. Because AI can make mistakes, some descriptions may be incorrect or inaccurate. If you notice any mistakes, please contact us directly.",
+            "All course information and data is found through online sources or from personal knowledge. Please contact your guidance counselor if you are unsure about any course data. Additionally, AI was used to summarize each course and create its description. Because AI can make mistakes, some descriptions may be incorrect or inaccurate. ",
+            rx.text.span("If you notice any mistakes, please contact us directly.", weight="bold"),
             color=theme.text_dim,
             size="1",
             text_align="left",

@@ -153,11 +153,11 @@ html body[data-scroll-locked] {
 .explore-card:hover {
     --card-bg: color-mix(in srgb, var(--lighter-aa-blue) 88%, grey 12%);
 }
-/*-------------------------LIGHT / DARK MODE -----------------------------
+/*-------------------------LIGHT / DARK MODE ----------------------------- 1e2733
 /* dark is the current look */
 :root, .dark {
-  --illini-blue: #101926;
-  --lighter-aa-blue: #1e2733;
+  --illini-blue: #181a20;
+  --lighter-aa-blue: #1e2028;  
   --text: #fafafa;
   --text-dim: rgba(250, 250, 250, 0.742);
   --border: #363a44;

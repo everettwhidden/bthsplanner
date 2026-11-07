@@ -3,7 +3,6 @@ import reflex as rx
 
 import bthsplanner.theme as theme
 from bthsplanner.backend import PlannerState
-
 required_courses_labels = ["Major Course", "Required Course"]
 
 def detail_line(label: str, value) -> rx.Component:
@@ -118,20 +117,19 @@ def render_modal_course_row(course: dict, target_year: str) -> rx.Component:
             rx.box(
                 rx.vstack(
                     rx.hstack(
-                        rx.text(course["name"], font_weight="700", font_size="16px", color=rx.cond(course["disabled"], "#52525b", theme.text)), 
-                        rx.badge(
+                        rx.text(course["name"], font_weight="700", font_size="16px", color=rx.cond(course["disabled"], "#52525b", theme.text,)), 
+                        rx.text(
                             rx.cond(
                                 course['periods'] == 1,
                                 f"{course['periods']} period",
                                 f"{course['periods']} periods"
                             ),
-                            color_scheme=rx.cond(course["disabled"], "gray", "orange"), 
-                            variant="soft", 
-                            radius="full"
+                            font_size = "14px", color = rx.cond(course["disabled"], "#52525b", theme.period_color), font_weight = "600", 
+                            
                         ),
-                        spacing="2"
+                        spacing="2", align= "baseline"
                     ),
-                    rx.text(course["description"], font_size="14px", color=rx.cond(course["disabled"], "#51515c", theme.text), max_lines=1, margin_top="2px"),
+                    rx.text(course["summary"], font_size="14px", font_weight ="600px", color=rx.cond(course["disabled"], "#51515c", theme.text), max_lines=1, ),
                     align_items="start",
                 ),
                 on_click=lambda: PlannerState.open_course_details(course["name"]),
@@ -195,6 +193,6 @@ def course_search_modal(period_count: rx.Var, target_year: str) -> rx.Component:
                 ),
                 style={"max_height": "400px"}
             ),
-            style={"max_width": "750px", "background_color": theme.illini_blue, "border": f"1px solid {theme.border}", "padding": "20px"}
+            style={"max_width": "500px", "background_color": theme.illini_blue, "border": f"1px solid {theme.border}", "padding": "20px"}
         )
     )
