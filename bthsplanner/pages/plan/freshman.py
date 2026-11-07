@@ -31,7 +31,7 @@ def freshman_column():
             content = "Double period, alternates daily with DDP"
         ),
 
-        course_card("History", "Pre-AP World History"),
+        course_card("Social Studies", "Pre-AP World History"),
             
         rx.cond(
             PlannerState.pre_credits["Biology/Living Environment"],

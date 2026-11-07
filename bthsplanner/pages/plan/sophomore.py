@@ -28,7 +28,7 @@ def sophomore_column():
         ),
         
         dropdown_card("English", DropdownOptions.so_eng_opts, PlannerState.so_eng, PlannerState.change_so_eng),
-        dropdown_card("History", DropdownOptions.so_hist_opts, PlannerState.so_hist, PlannerState.change_so_hist),
+        dropdown_card("Social Studies", DropdownOptions.so_hist_opts, PlannerState.so_hist, PlannerState.change_so_hist),
         course_card("Science", "Regents Chemistry"),
         rx.cond(PlannerState.math_is_accelerated, course_card("Math", "Pre-Calculus"), course_card("Math", "Algebra II")),
         rx.cond(PlannerState.lang_is_accelerated, course_card("Language", PlannerState.language_base + " III"), course_card("Language", PlannerState.language_base + " II")),

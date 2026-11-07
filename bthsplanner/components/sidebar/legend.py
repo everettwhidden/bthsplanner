@@ -20,9 +20,9 @@ def legend_item(label: str, border_color: str) -> rx.Component:
     return rx.hstack(
         # The colored rounded outline box
         rx.box(
-            width="18px",
-            height="18px",
-            border=f"3.5px solid {border_color}",
+            width="15px",
+            height="15px",
+            border=f"3px solid {border_color}",
             border_radius="5px",
             background_color="transparent",
         ),
@@ -30,7 +30,7 @@ def legend_item(label: str, border_color: str) -> rx.Component:
         rx.text(
             label,
             color=theme.text, 
-            font_size="14px",
+            font_size="13.5px",
             font_weight="600",
         ),
         align_items="center",
@@ -41,7 +41,7 @@ def legend_list() -> rx.Component:
     # two columns for the sidebar
     return rx.grid(
         legend_item("English", english_color),
-        legend_item("History", history_color),
+        legend_item("Social Studies", history_color),
         legend_item("Science", science_color),
         legend_item("Math", math_color),
         legend_item("Language", lang_color),

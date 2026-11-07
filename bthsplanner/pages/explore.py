@@ -1,5 +1,5 @@
 import reflex as rx
-
+from data.courses import elective_color
 import bthsplanner.theme as theme
 from bthsplanner.backend import ExploreState, PlannerState
 from bthsplanner.components import (
@@ -44,19 +44,19 @@ def explore_page() -> rx.Component:
                         rx.text(course["name"], size="4", weight="bold", color=theme.text, ),
                         rx.hstack(
                             rx.text(
-                                rx.cond(course["semesters"] == 1, "1 semester", "2 semesters"), font_size="14px", color = theme.text_dim, font_weight = "500"
+                                rx.cond(course["semesters"] == 1, "1 semester", "2 semesters"), font_size="14px", color = rx.cond(course["semesters"] == 1, theme.period_color, theme.text_dim), font_weight = "500"
                             ),
                             rx.text(
                                 rx.cond(
                                     course["periods"] == 1,
                                     f"{course['periods']} period",
                                     f"{course['periods']} periods",
-                                ), font_size="14px", color = theme.text_dim, font_weight = "500"
+                                ), font_size="14px", color = rx.cond(course["periods"] == 1, theme.text_dim, theme.period_color), font_weight = "500"
                             ),
         
                             rx.cond(
                                 course["is_elective"],
-                                rx.text("Elective", font_size="14px", color = theme.text_dim, font_weight = "500"),),
+                                rx.text("Elective", font_size="14px", color = elective_color, font_weight = "500"),),
                             
                             width="100%",
                             align_items="start",

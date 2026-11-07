@@ -34,13 +34,13 @@ def senior_column():
         rx.cond(
             ~PlannerState.chose_economics_jr & ~PlannerState.has_macro & ~PlannerState.chose_gov_jr_finance,
             rx.fragment(
-                dropdown_card("History", DropdownOptions.sn_his_opts, PlannerState.sn_his, PlannerState.change_sn_his),
+                dropdown_card("Social Studies", DropdownOptions.sn_his_opts, PlannerState.sn_his, PlannerState.change_sn_his),
                 rx.cond(
                     ((PlannerState.sn_his == "AP US Government") | (PlannerState.sn_his == "Participation in Government") | (PlannerState.sn_his == "AP Comparative Government")) & ~PlannerState.chose_economics_jr & ~PlannerState.has_econ_gov_conflict, 
-                    course_card("Economics", PlannerState.sn_ec)),
+                    course_card("Social Studies", PlannerState.sn_ec)),
                 rx.cond(
                     (PlannerState.sn_his == "Economics") & ~PlannerState.chose_government_jr & ~PlannerState.has_gov_conflict, 
-                    dropdown_card("Government", DropdownOptions.sn_gov_opts, PlannerState.sn_gov, PlannerState.change_sn_gov)),
+                    dropdown_card("Social Studies", DropdownOptions.sn_gov_opts, PlannerState.sn_gov, PlannerState.change_sn_gov)),
             ),
         ),
     #NON-MAJOR MATH SLOT (Only displays for majors that DO NOT have math in their major requirements)
