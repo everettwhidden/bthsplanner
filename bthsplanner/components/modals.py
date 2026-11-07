@@ -1,5 +1,6 @@
 import reflex as rx
 
+
 import bthsplanner.theme as theme
 from bthsplanner.backend import PlannerState
 
@@ -8,9 +9,9 @@ required_courses_labels = ["Major Course", "Required Course"]
 def detail_line(label: str, value) -> rx.Component:
     # bold label followed by a plain value, e.g. "Periods: 1"
     return rx.text(
-        rx.text.span(f"{label}: ", weight="bold"),
+        rx.text.span(f"{label}: ", font_weight="600"),
         value,
-        font_size="18px",
+        font_size="15px",
         color=theme.text,
     )
 
@@ -35,7 +36,9 @@ def course_detail_modal() -> rx.Component:
                         width="100%",
                         align_items="center"
                     ),
-
+                    #course summary
+                    rx.text(course["summary"], font_size="17px", font_weight="550", color=theme.text,),
+                    rx.divider(margin_y="12px", border_color= theme.border),
                     # course info as plain text lines
                     rx.vstack(
                         detail_line("Periods", course["periods"].to(str)),
@@ -58,13 +61,14 @@ def course_detail_modal() -> rx.Component:
                     ),
 
                     # full description
-                    rx.text("Description", font_size = "18px", weight="bold", color=theme.text),
+                    rx.text("Description", font_size = "16px", font_weight="600", color=theme.text),
                     rx.text(
                         course["description"],
-                        font_size="20px",
+                        font_size="15px",
                         color=theme.text,
                         line_height="1.6",
-                        margin_top="0px"
+                        margin_top="0px",
+                        font_weight="500"
                     ),
 
                     align_items="start",

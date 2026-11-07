@@ -1,6 +1,6 @@
 import reflex as rx
 
-from data.courses import COURSE_CATALOG, MAJORS, double_alternates
+from data.courses import COURSE_CATALOG, MAJORS, SUMMARIES, double_alternates
 
 from .catalog_search import search_electives
 from .constants import SENIOR_GOV_COURSES
@@ -502,6 +502,7 @@ class PlannerState(rx.State):
                 data.get("available_grades", [])
             ),
             "majors": majors_for_course(name),
+            "summary": SUMMARIES.get(name, ""),
         }
         self.is_detail_open = True
 

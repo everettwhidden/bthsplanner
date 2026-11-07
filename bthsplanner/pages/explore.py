@@ -41,30 +41,26 @@ def explore_page() -> rx.Component:
                 ExploreState.explore_catalog,
                 lambda course: rx.box(
                     rx.vstack(
-                        rx.text(course["name"], size="5", weight="bold", color=theme.text, ),
+                        rx.text(course["name"], size="4", weight="bold", color=theme.text, ),
                         rx.hstack(
-                            meta_badge(
-                                rx.cond(course["semesters"] == 1, "1 semester", "2 semesters"),
+                            rx.text(
+                                rx.cond(course["semesters"] == 1, "1 semester", "2 semesters"), font_size="14px", color = theme.text_dim, font_weight = "500"
                             ),
-                            meta_badge(
+                            rx.text(
                                 rx.cond(
                                     course["periods"] == 1,
                                     f"{course['periods']} period",
                                     f"{course['periods']} periods",
-                                ),
+                                ), font_size="14px", color = theme.text_dim, font_weight = "500"
                             ),
-                            meta_badge(f"{course['credits']} credits"),
+        
                             rx.cond(
                                 course["is_elective"],
-                                meta_badge("Elective"),
-                            ),
-                            rx.foreach(
-                                course["grade_badges"].to(list[str]),
-                                lambda grade: meta_badge(grade),
-                            ),
+                                rx.text("Elective", font_size="14px", color = theme.text_dim, font_weight = "500"),),
+                            
                             width="100%",
                             align_items="start",
-                            spacing="1",
+                            spacing="4",
                             wrap="wrap",
                         ),
                         rx.cond(
@@ -73,6 +69,7 @@ def explore_page() -> rx.Component:
                                 course["summary"],
                                 size="2",
                                 color=theme.text,
+                                font_weight="500",
                                 # clamp to 2 lines so a long summary can't push the card taller
                                 style={
                                     "display": "-webkit-box",
@@ -101,7 +98,7 @@ def explore_page() -> rx.Component:
 
             style={
                 "display": "grid",
-                "grid_template_columns": "repeat(auto-fill, minmax(400px, 1fr))",
+                "grid_template_columns": "repeat(auto-fill, minmax(300px, 1fr))",
                 "gap": "24px",
             },
             width="100%",
