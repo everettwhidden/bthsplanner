@@ -13,9 +13,9 @@ def nav_link(label: str, href: str) -> rx.Component:
         rx.box(
             rx.text(
                 label,
-                size="3",
+                size="2",
                 color="inherit",
-                weight= "medium",
+                font_weight= "600",
             ),
             color=rx.cond(is_active, theme.text, theme.text_dim),
             padding_x="10px",

@@ -17,11 +17,13 @@ def freshman_column():
         rx.heading("Freshman", size="5", margin_bottom="2px", color=theme.text),
         rx.hstack(
             rx.text(PlannerState.freshman_course_count.to(str) + " courses", font_size="13px", color=theme.text, font_weight = "500"),
-            
             rx.text(PlannerState.freshman_periods.to(str) + "/10 periods", font_size="13px", color=theme.text, font_weight = "500"),
-            
             rx.text(PlannerState.freshman_ap_count.to(str) + "/3 APs", font_size="13px", color=rx.cond(PlannerState.freshman_ap_count >= 3, "#f87171", theme.text), font_weight = "500"),
-            spacing="1", margin_bottom="10px"
+            width="95%",
+            justify="between",
+            wrap="wrap",
+            spacing="2",
+            margin_bottom="10px"
         ),
 
         rx.tooltip(

@@ -22,7 +22,11 @@ def junior_column():
             rx.text(PlannerState.junior_periods.to(str) + "/10 periods", font_size="13px", color=theme.text, font_weight = "500"),
        
             rx.text(PlannerState.junior_ap_count.to(str) + "/3 APs", font_size="13px", color=rx.cond(PlannerState.junior_ap_count >= 3, "#f87171", theme.text), font_weight = "500"),
-            spacing="2", margin_bottom="10px"
+            width="95%",
+            justify="between",
+            wrap="wrap",
+            spacing="2",
+            margin_bottom="10px"
         ),
         
         

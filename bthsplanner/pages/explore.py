@@ -82,7 +82,7 @@ def explore_page() -> rx.Component:
                     border=f"1px solid {theme.border}",
                     border_radius="12px",
                     padding="24px",
-                    padding_top = "10px",
+                    padding_top = "15px",
                     height="165px",
                     width="100%",
                     overflow="hidden",
