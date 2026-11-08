@@ -6,7 +6,7 @@ A course planner for Brooklyn Technical High School students to map out all four
 
 
 ![Plan page](docs/plan.png)
-![Explore page](docs/explore.png)
+
 
 
 ## What it does
