@@ -124,7 +124,7 @@ class PlannerState(rx.State):
     sn_math: str = "AP Calculus BC"
     sn_math_active: bool = True
     sn_eng: str = "Creative Writing"
-    sn_his: str = "Economics"
+    sn_his: str = "Participation in Government"
     sn_ec: str = "Economics"
     sn_gov: str = "Participation in Government"
 
@@ -232,7 +232,7 @@ class PlannerState(rx.State):
         self.j_phys = "Regents Physics"
         self.j_math = self.j_math if self.math_is_accelerated else "Pre-Calculus"
         self.sn_eng = "Creative Writing"
-        self.sn_his = "Participation in Government" if self.has_econ_gov_conflict else "Economics"
+        self.sn_his = "Participation in Government" if self.major != "Law & Society" else "Economics"
         self.sn_ec = "Economics"
         self.sn_gov = "Participation in Government"
         self.junior_electives = []
@@ -299,7 +299,7 @@ class PlannerState(rx.State):
             if "AP Macroeconomics with Government" in self.senior_electives:
                 self.senior_electives.remove("AP Macroeconomics with Government")
         if val == "None (free period, gov senior year)" or (prev_needed_senior_gov and val != "Participation in Government"):
-            self.sn_his = "Participation in Government" \
+            self.sn_his = "Participation in Government" 
             
             if "AP US Government" in self.senior_electives:
                 self.senior_electives.remove("AP US Government")
@@ -804,7 +804,7 @@ class PlannerState(rx.State):
                 self.junior_electives.remove(ap_els[0])
         if self.senior_ap_count > 3:
             if "AP" in self.sn_eng: self.sn_eng = "Creative Writing"
-            if "AP" in self.sn_his: self.sn_his = "Economics"
+            if "AP" in self.sn_his: self.sn_his = "Participation in Government"
             if "AP" in self.sn_ec: self.sn_ec = "Economics"
             while self.senior_ap_count > 3:
                 ap_els = [c for c in self.senior_electives if "AP" in c]

@@ -11,5 +11,5 @@ year_box = {
     "padding": "10px",
 }
 
-period_color = "#E11743"
+period_color = "#EE3E5D"
 sem_color = "#17ba68"

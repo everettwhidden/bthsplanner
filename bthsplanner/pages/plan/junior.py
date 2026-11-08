@@ -42,7 +42,7 @@ def junior_column():
         ),
         rx.cond(
             PlannerState.chose_economics_jr & ~PlannerState.has_econ_gov_conflict & ~PlannerState.chose_government_jr & ~PlannerState.has_gov_conflict,
-            course_card("Government", "Participation in Government")
+            course_card("Social Studies", "Participation in Government")
         ),
         rx.cond(
             PlannerState.need_regents_physics_junior,

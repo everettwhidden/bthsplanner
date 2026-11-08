@@ -167,7 +167,7 @@ html body[data-scroll-locked] {
   --math_color : #0858adff;
   --lang_color : #bf661dff;
   --req_courses : #ac114cff;
-  --elective_color : #13a7afff;
+  --elective_color : rgb(22, 202, 211);
   --gym_lunch_color : #ffffffa3;
   --gradient : #1D40AE;
 }
