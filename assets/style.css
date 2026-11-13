@@ -153,6 +153,91 @@ html body[data-scroll-locked] {
 .explore-card:hover {
     --card-bg: color-mix(in srgb, var(--lighter-aa-blue) 88%, grey 12%);
 }
+
+/* mobile nav menu animations */
+
+@keyframes menu-pop-in {
+  from { opacity: 0; transform: scale(0.85) translateY(-8px); filter: blur(6px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+}
+
+@keyframes menu-pop-out {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.95) translateY(-4px); }
+}
+
+@keyframes menu-item-in {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* grow out of the button instead of the center */
+  .mobile-menu {
+    transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+  }
+
+  .mobile-menu[data-state="open"] {
+    animation: menu-pop-in 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .mobile-menu[data-state="closed"] {
+    animation: menu-pop-out 140ms ease-in forwards;
+  }
+
+  /* items slide in one after another */
+  .mobile-menu[data-state="open"] [role="menuitem"] {
+    animation: menu-item-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .mobile-menu [role="menuitem"]:nth-child(1) { animation-delay: 40ms; }
+  .mobile-menu [role="menuitem"]:nth-child(2) { animation-delay: 80ms; }
+  .mobile-menu [role="menuitem"]:nth-child(3) { animation-delay: 120ms; }
+  .mobile-menu [role="menuitem"]:nth-child(5) { animation-delay: 180ms; }
+
+  /* spin the hamburger while open */
+  .menu-trigger svg {
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .menu-trigger[data-state="open"] svg {
+    transform: rotate(90deg);
+  }
+}
+
+/* the dropdown itself */
+.mobile-menu {
+  background-color: var(--lighter-aa-blue);
+  box-shadow: none;
+  border: 1px solid var(--border);
+}
+
+.mobile-menu [role="menuitem"] {
+  height: 60px;
+  font-size: 20px;
+  padding: 0 20px;
+  gap: 12px;
+  color: var(--text);
+}
+
+.mobile-menu [role="menuitem"] svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* item under the mouse/finger */
+.mobile-menu [role="menuitem"][data-highlighted] {
+  background-color: rgba(128, 128, 128, 0.15);
+  color: var(--text);
+}
+/* breathing room at the top/bottom of the list */
+.mobile-menu .rt-DropdownMenuViewport {
+  padding: 12px 6px;
+}
+
+/* more space around the divider line */
+.mobile-menu [role="separator"] {
+  margin: 10px 12px;
+  background-color: var(--border);
+}
 /*-------------------------LIGHT / DARK MODE ----------------------------- 1e2733
 /* dark is the current look */
 :root, .dark {
