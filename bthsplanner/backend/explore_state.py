@@ -18,11 +18,22 @@ class ExploreState(rx.State):
     selected_filters: list[str] = []
     selected_period_length: list[str] = []
     selected_semesters: list[str] = []
-    filters_open: bool = True
+    filters_open: bool = False
+    _filters_initialized: bool = False
 
     def toggle_filters(self):
         self.filters_open = not self.filters_open
 
+    def init_filters(self):
+        # first visit only: open on desktop, closed on phones
+        if self._filters_initialized:
+            return
+        self._filters_initialized = True
+        return rx.call_script("window.innerWidth > 600", callback=ExploreState.set_filters_open)
+
+    def set_filters_open(self, is_open: bool):
+        self.filters_open = is_open
+        
     def clear_filters(self):
         self.order = "A-Z"
         self.selected_grades = []

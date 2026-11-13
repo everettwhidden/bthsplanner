@@ -17,8 +17,8 @@ from .helpers import (
     
 class PlannerState(rx.State):
     active_tab: str = "Plan"
-    sidebar_open: bool = True
-
+    sidebar_open: bool = False
+    _sidebar_initialized: bool = False
 
     pre_credits: dict[str, bool] = {
         "Algebra I": False,
@@ -32,7 +32,17 @@ class PlannerState(rx.State):
 
     def toggle_sidebar(self):
         self.sidebar_open = not self.sidebar_open
+    
+    def init_sidebar(self):
+    # first visit only: open on desktop, closed on phones
+        if self._sidebar_initialized:
+            return
+        self._sidebar_initialized = True
+        return rx.call_script("window.innerWidth > 600", callback=PlannerState.set_sidebar_open)
 
+    def set_sidebar_open(self, is_open: bool):
+        self.sidebar_open = is_open
+        
     def toggle_pre_credit(self, credit: str, checked: bool):
         snapshot = self._export_progress_dict()
         self.pre_credits[credit] = checked
