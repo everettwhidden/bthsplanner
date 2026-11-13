@@ -152,21 +152,22 @@ def render_modal_course_row(course: dict, target_year: str) -> rx.Component:
         rx.hstack(
             rx.box(
                 rx.vstack(
-                    rx.hstack(
-                        rx.text(course["name"], font_weight="700", font_size="16px", color=rx.cond(course["disabled"], "#52525b", theme.text,)), 
-                        rx.text(
-                            rx.cond(
-                                course['periods'] == 1,
-                                f"{course['periods']} period",
-                                f"{course['periods']} periods"
-                            ),
-                            font_size = "14px", color = rx.cond(course["disabled"], "#52525b", theme.period_color), font_weight = "600", 
-                            
+                    
+                    rx.text(course["name"], font_weight="700", font_size="16px", color=rx.cond(course["disabled"], "#52525b", theme.text,)), 
+                    rx.text(
+                        rx.cond(
+                            course['periods'] == 1,
+                            f"{course['periods']} period",
+                            f"{course['periods']} periods"
                         ),
-                        spacing="2", align= "baseline"
+                        font_size = "14px", color = rx.cond(course["disabled"], "#52525b", theme.period_color), font_weight = "600", 
+                        
+                    
+                        
                     ),
                     rx.text(course["summary"], font_size="14px", font_weight ="600px", color=rx.cond(course["disabled"], "#51515c", theme.text), max_lines=1, ),
                     align_items="start",
+                    spacing = "1",
                 ),
                 on_click=lambda: PlannerState.open_course_details(course["name"]),
                 style={"cursor": rx.cond(course["disabled"], "not-allowed", "pointer")}, 
