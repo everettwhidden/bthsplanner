@@ -6,23 +6,29 @@ from bthsplanner.backend import DropdownOptions, MAJOR_COURSE_COLOR, PlannerStat
 required_courses_labels = ["Major", "Required"]
 def card_border(color) -> str:
     # fades the category color toward transparent, lower % = more see-through
-    return f"2px solid color-mix(in srgb, {color} 60%, transparent)"
+    return f"1.5px solid color-mix(in srgb, {color} 60%, transparent)"
+
+def card_tint(color, percent=15) -> str:
+    # same color-mix idea as card_border, but returns just a color for backgrounds
+    return f"color-mix(in srgb, {color} {percent}%, transparent)"
 
 def course_card(label: str, course_name: str) -> rx.Component:
     color = MAJOR_COURSE_COLOR if label in required_courses_labels else PlannerState.dropdown_colors[course_name]
     return rx.box(
         rx.box(
-            rx.text(label, class_name="card-label", color = theme.text),
+            rx.text(label, class_name="card-label", color=theme.text),
             rx.text(course_name, class_name="card-title"),
             class_name="course-card",
             style={
-                "background_color": theme.lighter_aa_blue,
-                "border": card_border(color)
-            }
+                "background_color": card_tint(color, 15),
+                "border": card_border(color),
+            },
         ),
         on_click=PlannerState.open_course_details(course_name),
-        style={"cursor": "pointer"}, class_name="card-spacing-wrapper",
+        style={"cursor": "pointer"},
+        class_name="card-spacing-wrapper",
     )
+
 def elective_card(label: str, year: str) -> rx.Component:
     color = elective_color
     return rx.box(
@@ -31,7 +37,7 @@ def elective_card(label: str, year: str) -> rx.Component:
             rx.text(label, class_name="card-title"),
             class_name="course-card", 
             on_click=PlannerState.open_course_details(label), 
-            style={"cursor": "pointer", "background_color" : theme.lighter_aa_blue, "border": card_border(color), }
+            style={"cursor": "pointer", "background_color" : card_tint(color, 15), "border": card_border(color), }
         ),
         rx.button(
             "✕", 
@@ -56,7 +62,7 @@ def dropdown_card(label: str, options: list[str], value: rx.Var, on_change: any)
             rx.select(options, value=value, on_change=on_change, variant="ghost", class_name="reflex-dropdown-select", on_click=[rx.stop_propagation], font_size = "15px" ),
             class_name="dropdown-card-wrapper",
             style={
-                "background_color": theme.lighter_aa_blue,
+                "background_color": card_tint(color, 15),
                 "border": card_border(color)
             }
         ),
