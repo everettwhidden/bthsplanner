@@ -497,13 +497,6 @@ COURSE_CATALOG = {
         "is_elective": False,
         "grades": ["Senior"]
     },
-    "Digital Electronics": {
-        "description": "This introductory Electrical Engineering major course covers the design of logic systems using digital components, from basic logic gates through combinational and sequential circuits like adders, multiplexers, and flip-flops. Students test circuit designs in simulation software and on breadboards, and by spring semester extend into synchronous counters and state-machine design, with some classes programming FPGAs.",
-        "periods": 1,
-        "credits": 1.0,
-        "is_elective": True,
-        "grades": ["Junior"]
-    },
     "Digital Media Arts & Adobe Photoshop": {
         "description": "This Media Communications major course builds core digital design skills using Adobe Photoshop, covering raster image editing, compositing, and visual design fundamentals such as layout, color, and typography. Students work toward an Adobe Photoshop industry certification as part of the coursework.",
         "periods": 1,
