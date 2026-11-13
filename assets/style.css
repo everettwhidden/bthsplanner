@@ -273,6 +273,12 @@ html body[data-scroll-locked] {
   .plan-main {
     min-width: calc(100vw - 56px);
   }
+
+    /* lock the page while the full-screen sidebar is open */
+  html:has(.plan-sidebar.open),
+  body:has(.plan-sidebar.open) {
+    overflow: hidden;
+  }
 }
 /*-------------------------LIGHT / DARK MODE ----------------------------- 1e2733
 /* dark is the current look */
