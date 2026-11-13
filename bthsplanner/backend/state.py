@@ -1,4 +1,5 @@
 import reflex as rx
+import time
 
 from data.courses import COURSE_CATALOG, MAJORS, SUMMARIES, double_alternates
 
@@ -194,6 +195,8 @@ class PlannerState(rx.State):
     }     # Holds the course info for detail popup
     is_detail_open: bool = False       # Controls the visibility of the global detail modal
     is_panel_open: bool = False        # explore page slide-in panel, used instead of the modal at 1 column
+    
+    _last_dropdown_change: float = 0.0 
 
     #adnvaced language courses electives, exclude spanish because it has advanced spanish so logic is different
     none_history_placeholders = {
@@ -519,8 +522,15 @@ class PlannerState(rx.State):
             "summary": SUMMARIES.get(name, ""),
         }
 
+    def mark_dropdown_change(self):
+        # phones send a leftover click to whatever is under the dropdown after picking an option
+        self._last_dropdown_change = time.time()
+
     def open_course_details(self, name: str):
         # plan page, always the pop-up
+        # skip the leftover click right after picking from a dropdown
+        if time.time() - self._last_dropdown_change < 0.6:
+            return
         self._load_course(name)
         self.is_detail_open = True
 
