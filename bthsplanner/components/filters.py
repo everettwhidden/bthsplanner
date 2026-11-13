@@ -1,6 +1,7 @@
 import reflex as rx
 import bthsplanner.theme as theme
 from bthsplanner.backend import ExploreState, MAJOR_NAMES
+from .sidebar.display import sidebar_toggle_button
 
 required_courses_labels = ["Major Course", "Required Course"]
 
@@ -228,90 +229,116 @@ def _sidebar_title(label: str) -> rx.Component:
 
 def explore_sidebar() -> rx.Component:
     return rx.box(
-        rx.vstack(
-            # Top Header Row: "Filters" Title + "Clear" Button
-            rx.hstack(
-                rx.heading("Filters", font_size="22px", font_weight="bold", color=theme.text),
-                rx.spacer(),
-                rx.button(
-                    "Clear",
-                    variant="ghost",
-                    color_scheme="blue",
-                    size="2",
-                    on_click=ExploreState.clear_filters,  # Add your clear filters event handler here
-                    style={"cursor": "pointer", "font_weight": "600"},
+        # content fades out when collapsed
+        rx.box(
+            rx.vstack(
+                # Top Header Row: "Filters" Title + "Clear" Button
+                rx.hstack(
+                    rx.heading("Filters", font_size="22px", font_weight="bold", color=theme.text),
+                    rx.spacer(),
+                    rx.button(
+                        "Clear",
+                        variant="ghost",
+                        color_scheme="blue",
+                        size="2",
+                        on_click=ExploreState.clear_filters,
+                        style={"cursor": "pointer", "font_weight": "600"},
+                    ),
+                    width="100%",
+                    align_items="center",
+                    padding_right="44px",   # room for the toggle button
                 ),
-                width="100%",
-                align_items="center",
-            ),
-            
-            # 1. Sort By
-            rx.vstack(
-                _sidebar_title("Sort By"),
-                order_dropdown(),
-                width="100%",
-                spacing="2",
-                align_items="start",
-            ),
 
-            # 2. Grade / Class Level
-            rx.vstack(
-                _sidebar_title("Grade"),
-                grade_dropdown(),
-                width="100%",
-                spacing="2",
-                align_items="start",
-            ),
+                # 1. Sort By
+                rx.vstack(
+                    _sidebar_title("Sort By"),
+                    order_dropdown(),
+                    width="100%",
+                    spacing="2",
+                    align_items="start",
+                ),
 
-            # 3. Type
-            rx.vstack(
-                _sidebar_title("Type"),
-                type_dropdown(),
-                width="100%",
-                spacing="2",
-                align_items="start",
-            ),
+                # 2. Grade / Class Level
+                rx.vstack(
+                    _sidebar_title("Grade"),
+                    grade_dropdown(),
+                    width="100%",
+                    spacing="2",
+                    align_items="start",
+                ),
 
-            # 4. Major
-            rx.vstack(
-                _sidebar_title("Major"),
-                major_dropdown(),
-                width="100%",
-                spacing="2",
-                align_items="start",
-            ),
-            # 5. Periods
-            rx.vstack(
-                _sidebar_title("Periods"),
-                period_length_dropdown(),
-                width="100%",
-                spacing="2",
-                align_items="start",
-            ),
+                # 3. Type
+                rx.vstack(
+                    _sidebar_title("Type"),
+                    type_dropdown(),
+                    width="100%",
+                    spacing="2",
+                    align_items="start",
+                ),
 
-            # 6. Semesters
-            rx.vstack(
-                _sidebar_title("Semesters"),
-                semester_dropdown(),
-                width="100%",
-                spacing="2",
-                align_items="start",
-            ),
+                # 4. Major
+                rx.vstack(
+                    _sidebar_title("Major"),
+                    major_dropdown(),
+                    width="100%",
+                    spacing="2",
+                    align_items="start",
+                ),
 
-            align_items="start",
-            spacing="5",
-            padding="20px 16px",
+                # 5. Periods
+                rx.vstack(
+                    _sidebar_title("Periods"),
+                    period_length_dropdown(),
+                    width="100%",
+                    spacing="2",
+                    align_items="start",
+                ),
+
+                # 6. Semesters
+                rx.vstack(
+                    _sidebar_title("Semesters"),
+                    semester_dropdown(),
+                    width="100%",
+                    spacing="2",
+                    align_items="start",
+                ),
+
+                align_items="start",
+                spacing="5",
+                padding="20px 16px",
+                class_name="explore-sidebar-inner",   # width set in style.css
+            ),
+            opacity=rx.cond(ExploreState.filters_open, "1", "0"),
+            pointer_events=rx.cond(ExploreState.filters_open, "auto", "none"),
+            transition="opacity 0.2s ease",
+            overflow_y="auto",
+            overflow_x="hidden",
+            overscroll_behavior="contain",   # don't pass scroll through to the page
             width="100%",
+            height="100%",
         ),
-        width="280px",
-        height="calc(100vh - 57px)",
+        # toggle sits inside the sidebar, pinned to its right edge
+        rx.box(
+            sidebar_toggle_button(
+                ExploreState.filters_open,
+                ExploreState.toggle_filters,
+                open_icon="panel-left-close",
+                closed_icon="sliders-horizontal",
+            ),
+            position="absolute",
+            top="16px",
+            right="12px",
+            z_index="20",
+        ),
+        # width lives in style.css so it can change per screen size
+        class_name=rx.cond(ExploreState.filters_open, "explore-sidebar open", "explore-sidebar"),
+        height="calc(100vh - 57px)",    # 57px is the nav bar height
         position="sticky",
         top="57px",
         align_self="flex-start",
         flex_shrink="0",
-        overflow_y="auto",
-        overflow_x="hidden",
+        overflow="hidden",
+        transition="width 0.25s ease",
         background_color=theme.lighter_aa_blue,
         border_right=f"1px solid {theme.border}",
-        margin="0",
     )

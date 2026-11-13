@@ -180,8 +180,20 @@ class PlannerState(rx.State):
 
     search_query: str = ""             # Live search text string
 
-    active_modal_course: dict = {}     # Holds the course info for detail popup
+    # every key the details view reads, so it can render before any course is picked
+    active_modal_course: dict = {
+        "name": "",
+        "description": "",
+        "periods": "",
+        "credits": "",
+        "is_elective": False,
+        "semesters": "",
+        "grade_badges": [],
+        "majors": [],
+        "summary": "",
+    }     # Holds the course info for detail popup
     is_detail_open: bool = False       # Controls the visibility of the global detail modal
+    is_panel_open: bool = False        # explore page slide-in panel, used instead of the modal at 1 column
 
     #adnvaced language courses electives, exclude spanish because it has advanced spanish so logic is different
     none_history_placeholders = {
@@ -486,8 +498,10 @@ class PlannerState(rx.State):
 
     def close_course_details(self):
         self.is_detail_open = False
-    
-    def open_course_details(self, name: str):
+        self.is_panel_open = False
+
+    def _load_course(self, name: str):
+        # fills in the course info without opening anything
         data = COURSE_CATALOG.get(name, {})
         self.active_modal_course = {
             "name": name,
@@ -504,7 +518,26 @@ class PlannerState(rx.State):
             "majors": majors_for_course(name),
             "summary": SUMMARIES.get(name, ""),
         }
+
+    def open_course_details(self, name: str):
+        # plan page, always the pop-up
+        self._load_course(name)
         self.is_detail_open = True
+
+    def open_explore_course(self, name: str):
+        # explore page: ask the browser how many columns the grid has right now,
+        # then pick_detail_view decides pop-up vs side panel
+        self._load_course(name)
+        return rx.call_script(
+            "getComputedStyle(document.querySelector('.explore-grid')).gridTemplateColumns.split(' ').length",
+            callback=PlannerState.pick_detail_view,
+        )
+
+    def pick_detail_view(self, columns: int):
+        if columns <= 1:
+            self.is_panel_open = True
+        else:
+            self.is_detail_open = True
 
     def open_search_for_grade(self, grade_name: str):
         self.current_modal_grade = grade_name

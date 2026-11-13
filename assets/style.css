@@ -1,4 +1,3 @@
-
 /* Global body layout colors */
 body {
     background-color: var(--illini-blue);
@@ -242,41 +241,94 @@ html body[data-scroll-locked] {
 
 /* ------------------------side bar ----------------------
 
-/* plan sidebar widths */
-.plan-sidebar {
+/* sidebar widths, plan + explore share the same rules */
+.plan-sidebar,
+.explore-sidebar {
   width: 56px;
 }
 
-.plan-sidebar.open {
+.plan-sidebar.open,
+.explore-sidebar.open {
   width: 280px;
 }
 
 /* fixed so it doesn't rewrap while sliding */
-.plan-sidebar-inner {
+.plan-sidebar-inner,
+.explore-sidebar-inner {
   width: 280px;
 }
 
-/* normal behavior: plan shrinks to fit next to the sidebar */
-.plan-main {
+/* normal behavior: main content shrinks to fit next to the sidebar */
+.plan-main,
+.explore-main {
   min-width: 0;
 }
 
+/* explore course grid, as many 300px+ columns as fit */
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+/* course details panel on the explore page, parked off the right edge until opened */
+.detail-panel {
+  position: fixed;
+  top: 57px;              /* nav bar height */
+  right: 0;
+  bottom: 0;
+  width: 480px;
+  z-index: 90;            /* under the nav bar (100) */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 24px 32px;
+  background-color: var(--lighter-aa-blue);
+  border-left: 1px solid var(--border);
+  transform: translateX(100%);
+  visibility: hidden;
+  /* wait for the slide out to finish before hiding */
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.3s;
+}
+
+.detail-panel.open {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+}
+
 /* below this width the open sidebar takes the whole screen
-   and the plan keeps its width so it gets pushed off instead of squished */
+   and the main content keeps its width so it gets pushed off instead of squished */
 @media (max-width: 600px) {
-  .plan-sidebar.open {
+  .plan-sidebar.open,
+  .explore-sidebar.open {
     width: 100vw;
   }
-  .plan-sidebar-inner {
+  .plan-sidebar-inner,
+  .explore-sidebar-inner {
     width: 100vw;
   }
-  .plan-main {
+  .plan-main,
+  .explore-main {
     min-width: calc(100vw - 56px);
   }
 
-    /* lock the page while the full-screen sidebar is open */
+  /* one course per row */
+  .explore-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* details panel covers the whole screen */
+  .detail-panel {
+    width: 100vw;
+    border-left: none;
+  }
+
+  /* lock the page while a full-screen sidebar or the details panel is open
+     html only, locking body too breaks the sticky sidebar */
   html:has(.plan-sidebar.open),
-  body:has(.plan-sidebar.open) {
+  html:has(.explore-sidebar.open),
+  html:has(.detail-panel.open) {
     overflow: hidden;
   }
 }

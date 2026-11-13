@@ -16,14 +16,20 @@ def sidebar_section_title(label: str) -> rx.Component:
     return rx.text(label, font_weight="bold", color=theme.text, font_size="18px")
 
 
-def sidebar_toggle_button() -> rx.Component:
+def sidebar_toggle_button(
+    is_open,
+    on_toggle,
+    open_icon: str = "panel-left-close",
+    closed_icon: str = "panel-left-open",
+) -> rx.Component:
+    # shared by the plan and explore sidebars, each passes its own state and icons
     return rx.icon_button(
         rx.cond(
-            PlannerState.sidebar_open,
-            rx.icon("panel-left-close", size=20),
-            rx.icon("panel-left-open", size=20),
+            is_open,
+            rx.icon(open_icon, size=20),
+            rx.icon(closed_icon, size=20),
         ),
-        on_click=PlannerState.toggle_sidebar,
+        on_click=on_toggle,
         variant="ghost",
         color_scheme="gray",
         size="3",
@@ -39,6 +45,7 @@ def sidebar_toggle_button() -> rx.Component:
             "_hover": {"background_color": "rgba(128, 128, 128, 0.25)"},
         },
     )
+
 
 def plan_sidebar() -> rx.Component:
     return rx.box(
@@ -90,7 +97,7 @@ def plan_sidebar() -> rx.Component:
         ),
         # toggle sits inside the sidebar, pinned to its right edge
         rx.box(
-            sidebar_toggle_button(),
+            sidebar_toggle_button(PlannerState.sidebar_open, PlannerState.toggle_sidebar),
             position="absolute",
             top="12px",
             right="12px",

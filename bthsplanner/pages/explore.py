@@ -5,13 +5,14 @@ from bthsplanner.backend import ExploreState, PlannerState
 from bthsplanner.components import (
     navigation_layout,
     course_detail_modal,
+    course_detail_panel,
     explore_sidebar
 )
 def meta_badge(content) -> rx.Component:
     # all card badges share one gray style
     return rx.badge(content, color_scheme="gray", variant="soft", radius="full")
 
-@rx.page(route="/explore", title="BTHS Planner - Explore Courses", description="Explore all of the course offerings at Brooklyn Technical High School.", on_load=PlannerState.change_tab("Explore")) 
+@rx.page(route="/explore", title="BTHS Planner - Explore Courses", description="Explore all of the course offerings at Brooklyn Technical High School.", on_load=[PlannerState.change_tab("Explore"), PlannerState.close_course_details]) 
 def explore_page() -> rx.Component:
     explore_main = rx.vstack(
         rx.heading("Explore Courses", font_size="30px", margin_bottom="8px", color=theme.text),
@@ -77,7 +78,7 @@ def explore_page() -> rx.Component:
                         spacing="2",
                         width="100%",
                     ),
-                    on_click=PlannerState.open_course_details(course["name"]),
+                    on_click=PlannerState.open_explore_course(course["name"]),
                     class_name="explore-card",
                     border=f"1px solid {theme.border}",
                     border_radius="12px",
@@ -89,13 +90,8 @@ def explore_page() -> rx.Component:
                 )
             
             ),
-            # Standardized layout settings for the responsive grid
-
-            style={
-                "display": "grid",
-                "grid_template_columns": "repeat(auto-fill, minmax(300px, 1fr))",
-                "gap": "24px",
-            },
+            # grid columns are in style.css so phones can drop to one column
+            class_name="explore-grid",
             width="100%",
         
         ),
@@ -110,7 +106,8 @@ def explore_page() -> rx.Component:
             margin_x="0px",
             margin_top="16px",
         ),
-        course_detail_modal(),
+        course_detail_modal(),   # 2+ columns
+        course_detail_panel(),   # 1 column
         
         align_items="start",
         width="100%"
@@ -120,14 +117,14 @@ def explore_page() -> rx.Component:
         rx.box(
             explore_main,
             flex="1",
-            min_width="0",
-            padding_x="32px",
+            class_name="explore-main",   # min width set in style.css
+            padding_x=rx.breakpoints(initial="16px", sm="32px"),
             padding_y="25px",
         ),
         align="start",
         spacing="0",
         width="100%",
         margin="0",
+        overflow_x="clip",   # hide the pushed-off part without breaking the sticky sidebar
     )
     return navigation_layout(explore_content, full_width = True)
-

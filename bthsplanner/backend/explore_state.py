@@ -18,6 +18,10 @@ class ExploreState(rx.State):
     selected_filters: list[str] = []
     selected_period_length: list[str] = []
     selected_semesters: list[str] = []
+    filters_open: bool = True
+
+    def toggle_filters(self):
+        self.filters_open = not self.filters_open
 
     def clear_filters(self):
         self.order = "A-Z"
