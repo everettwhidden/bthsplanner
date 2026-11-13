@@ -27,17 +27,10 @@ def how_it_works_section(section: dict) -> rx.Component:
     )
 
 
-@rx.page(route="/how-it-works", title="BTHS Planner - How It Works", description="Learn about how BTHS Planner works.",on_load=PlannerState.change_tab("How It Works"))
+@rx.page(route="/help", title="BTHS Planner - Help", description="Learn about how BTHS Planner works.",on_load=PlannerState.change_tab("Help"))
 def how_it_works_page() -> rx.Component:
     how_it_works_content = rx.vstack(
-        # Page Header
-        rx.heading("How It Works", font_size="30px", margin_bottom="8px", color=theme.text),
-        rx.text(
-            "Welcome to BTHS Planner! Here is a quick guide on how to navigate the planner and successfully map out your Brooklyn Tech high school career.",
-            color=theme.text,
-            margin_bottom="24px",
-            font_size = "20px"
-        ),
+    
 
         *[how_it_works_section(section) for section in HOW_IT_WORKS_SECTIONS],
 

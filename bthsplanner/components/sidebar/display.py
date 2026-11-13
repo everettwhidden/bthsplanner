@@ -71,7 +71,7 @@ def plan_sidebar() -> rx.Component:
                 rx.divider(border_color=theme.border),
                 
 
-                sidebar_section_title("Credits already earned"),
+                sidebar_section_title("Middle school credits"),
                 pre_credit_checkbox("Algebra I"),
                 pre_credit_checkbox("Geometry"),
                 pre_credit_checkbox("US History"),

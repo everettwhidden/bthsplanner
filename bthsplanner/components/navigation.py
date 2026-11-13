@@ -102,7 +102,7 @@ def mobile_menu() -> rx.Component:
         rx.menu.content(
             rx.menu.item("Plan", on_click=rx.redirect("/plan")),
             rx.menu.item("Explore", on_click=rx.redirect("/explore")),
-            rx.menu.item("How It Works", on_click=rx.redirect("/how-it-works")),
+            rx.menu.item("Help", on_click=rx.redirect("/help")),
             rx.menu.separator(),
             rx.menu.item(
                 rx.icon("download", size=16),
@@ -125,7 +125,7 @@ def desktop_nav() -> rx.Component:
         rx.hstack(
             nav_link("Plan", "/plan"),
             nav_link("Explore", "/explore"),
-            nav_link("How It Works", "/how-it-works"),
+            nav_link("Help", "/help"),
             #nav_link("Settings", "/settings"), temporarily removed
             spacing="4",
             margin_right="16px",
