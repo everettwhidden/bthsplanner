@@ -53,8 +53,9 @@ def index() -> rx.Component:
                 align_items="stretch",
             ),
             # these belong on the box, not the vstack
+                        # these belong on the box, not the vstack
             flex="1",
-            min_width="0",
+            class_name="plan-main",   # min width set in style.css
             padding_top="32px",       # gap between nav bar and the heading / cards
             padding_bottom="32px",
             padding_left="20px",      # gap between sidebar and the cards
@@ -63,5 +64,6 @@ def index() -> rx.Component:
         align="start",
         spacing="0",
         width="100%",
+        overflow_x="clip",   # hide the pushed-off part without breaking the sticky sidebar
     )
     return navigation_layout(plan_content, full_width=True)

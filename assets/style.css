@@ -238,6 +238,42 @@ html body[data-scroll-locked] {
   margin: 10px 12px;
   background-color: var(--border);
 }
+
+
+/* ------------------------side bar ----------------------
+
+/* plan sidebar widths */
+.plan-sidebar {
+  width: 56px;
+}
+
+.plan-sidebar.open {
+  width: 280px;
+}
+
+/* fixed so it doesn't rewrap while sliding */
+.plan-sidebar-inner {
+  width: 280px;
+}
+
+/* normal behavior: plan shrinks to fit next to the sidebar */
+.plan-main {
+  min-width: 0;
+}
+
+/* below this width the open sidebar takes the whole screen
+   and the plan keeps its width so it gets pushed off instead of squished */
+@media (max-width: 600px) {
+  .plan-sidebar.open {
+    width: 100vw;
+  }
+  .plan-sidebar-inner {
+    width: 100vw;
+  }
+  .plan-main {
+    min-width: calc(100vw - 56px);
+  }
+}
 /*-------------------------LIGHT / DARK MODE ----------------------------- 1e2733
 /* dark is the current look */
 :root, .dark {

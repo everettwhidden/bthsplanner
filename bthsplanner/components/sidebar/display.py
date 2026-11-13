@@ -76,7 +76,8 @@ def plan_sidebar() -> rx.Component:
                 legend_list(),
                 align_items="start",
                 spacing="4",
-                width="280px",      # fixed so it doesn't rewrap while sliding
+                # fixed so it doesn't rewrap while sliding, full screen on phones
+                class_name="plan-sidebar-inner",   # width set in style.css
                 padding="16px",
             ),
             opacity=rx.cond(PlannerState.sidebar_open, "1", "0"),
@@ -95,7 +96,8 @@ def plan_sidebar() -> rx.Component:
             right="12px",
             z_index="20",
         ),
-        width=rx.cond(PlannerState.sidebar_open, "280px", "56px"),
+        # width lives in style.css so it can change per screen size
+        class_name=rx.cond(PlannerState.sidebar_open, "plan-sidebar open", "plan-sidebar"),
         height="calc(100vh - 57px)",    # 57px is the nav bar height
         position="sticky",
         top="57px",
