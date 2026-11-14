@@ -116,14 +116,25 @@ body {
 }
 
 .dropdown-card-wrapper .rt-SelectTrigger {
+    width: 100%;
     max-width: 100%;
     height: auto;
     text-align: left;
+    justify-content: flex-start;   /* keep the arrow next to the text */
+    gap: 6px;
 }
 
 .dropdown-card-wrapper .rt-SelectTriggerInner {
     white-space: normal;
+
 }
+
+@media (hover: hover) {
+    .dropdown-card-wrapper .rt-SelectTrigger:hover {
+        background-color: var(--border);
+    }
+}
+
 /* ==========================================================================
    🎯 DROPDOWN CHROME SELECT/OPEN FOCUS OVERRIDES 
    ========================================================================== */
@@ -144,6 +155,7 @@ body {
     color: var(--text) !important;
 }
 
+/*-------------------------------------
 /* reserve scrollbar space so pages don't shift between short and tall */
 html {
   scrollbar-gutter: stable;
