@@ -19,12 +19,17 @@ body {
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 10px 14px;
-    height: 72px;             /* Hard locks the outer frame sizes to match exactly */
+    min-height: 72px;             /* Hard locks the outer frame sizes to match exactly */
     display: flex;
     flex-direction: column;
     justify-content: center;
     transition: transform 0.2s ease, border-color 0.2s ease;
  
+}
+
+.toggle-card .course-card,
+.toggle-card .dropdown-card-wrapper {
+    padding-right: 44px;
 }
 
 /* Smooth lift and glow effect when hovering over cards/dropdowns */
@@ -108,6 +113,16 @@ body {
     color: var(--text) !important;
     padding: 0 !important;
     margin: 0 !important;
+}
+
+.dropdown-card-wrapper .rt-SelectTrigger {
+    max-width: 100%;
+    height: auto;
+    text-align: left;
+}
+
+.dropdown-card-wrapper .rt-SelectTriggerInner {
+    white-space: normal;
 }
 /* ==========================================================================
    🎯 DROPDOWN CHROME SELECT/OPEN FOCUS OVERRIDES 

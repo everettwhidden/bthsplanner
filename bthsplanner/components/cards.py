@@ -106,6 +106,7 @@ def toggle_card(
                 "padding": "4px", "height": "auto", "z_index": "10",
             },
         ),
+        class_name="toggle-card",
         style={
             "position": "relative",
             "margin_bottom": margin_bottom,

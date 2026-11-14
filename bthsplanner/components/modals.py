@@ -90,7 +90,7 @@ def course_detail_modal() -> rx.Component:
                 course_detail_body(),
                 style={
                     "background_color": theme.lighter_aa_blue,
-                    "border": f"1px solid {theme.border}",
+                    "border": f"0.5px solid {theme.border}",
                     "border_radius": "12px",
                     "padding": "24px",
                     "width": "100%",
