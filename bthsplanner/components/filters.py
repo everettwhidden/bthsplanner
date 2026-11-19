@@ -308,9 +308,7 @@ def explore_sidebar() -> rx.Component:
                 padding="20px 16px",
                 class_name="explore-sidebar-inner",   # width set in style.css
             ),
-            opacity=rx.cond(ExploreState.filters_open, "1", "0"),
-            pointer_events=rx.cond(ExploreState.filters_open, "auto", "none"),
-            transition="opacity 0.2s ease",
+            class_name="sidebar-content",   # fade in/out lives in style.css
             overflow_y="auto",
             overflow_x="hidden",
             overscroll_behavior="contain",   # don't pass scroll through to the page
@@ -320,25 +318,23 @@ def explore_sidebar() -> rx.Component:
         # toggle sits inside the sidebar, pinned to its right edge
         rx.box(
             sidebar_toggle_button(
-                ExploreState.filters_open,
                 ExploreState.toggle_filters,
                 open_icon="panel-left-close",
-                closed_icon="sliders-horizontal",
+                closed_icon="funnel",
             ),
             position="absolute",
-            top="16px",
-            right="12px",
+            top="12px",
+            right="5.5px", #sidebar width / button width = 44px/33px = 5.5
             z_index="20",
         ),
         # width lives in style.css so it can change per screen size
-        class_name=rx.cond(ExploreState.filters_open, "explore-sidebar open", "explore-sidebar"),
+        class_name="explore-sidebar " + ExploreState.filters_mode,
         height="calc(100vh - 57px)",    # 57px is the nav bar height
         position="sticky",
         top="57px",
         align_self="flex-start",
         flex_shrink="0",
         overflow="hidden",
-        transition="width 0.25s ease",
         background_color=theme.lighter_aa_blue,
         border_right=f"1px solid {theme.border}",
     )

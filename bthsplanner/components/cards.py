@@ -46,13 +46,13 @@ def elective_card(label: str, year: str) -> rx.Component:
             style={"cursor": "pointer", "background_color" : card_tint(color), "border": card_border(color), }
         ),
         rx.button(
-            "✕", 
+            rx.icon("x", size=18),
             on_click=[rx.stop_propagation, PlannerState.delete_course(label, year)],
             variant="ghost", 
             size="1", 
             color_scheme="red",
             style={
-                "position": "absolute", "top": "50%", "transform": "translateY(-50%)", 
+                "position": "absolute", "top": "40px", "transform": "translateY(-50%)", 
                 "right": "20px", "font_size": "20px", "cursor": "pointer", 
                 "padding": "4px", "height": "auto", "z_index": "10"
             }
@@ -100,7 +100,7 @@ def toggle_card(
     wrapped = rx.box(
         body,
         rx.button(
-            rx.cond(selected, "✕", "＋"),
+            rx.cond(selected, rx.icon("x", size=18), rx.icon("plus", size=18)),
             on_click=on_toggle,
             variant="ghost",
             size="1",

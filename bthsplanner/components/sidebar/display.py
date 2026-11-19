@@ -17,22 +17,21 @@ def sidebar_section_title(label: str) -> rx.Component:
 
 
 def sidebar_toggle_button(
-    is_open,
     on_toggle,
     open_icon: str = "panel-left-close",
     closed_icon: str = "panel-left-open",
 ) -> rx.Component:
-    # shared by the plan and explore sidebars, each passes its own state and icons
+    # shared by the plan and explore sidebars, each passes its own handler and icons.
+    # both icons always render, style.css hides whichever one doesn't apply
     return rx.icon_button(
-        rx.cond(
-            is_open,
-            rx.icon(open_icon, size=20),
-            rx.icon(closed_icon, size=20),
+        rx.fragment(
+            rx.icon(open_icon, size=20, class_name="sidebar-icon-close"),
+            rx.icon(closed_icon, size=20, class_name="sidebar-icon-open"),
         ),
         on_click=on_toggle,
         variant="ghost",
         color_scheme="gray",
-        size="3",
+        size="2",
         style={
             "cursor": "pointer",
             "color": theme.text,
@@ -87,9 +86,7 @@ def plan_sidebar() -> rx.Component:
                 class_name="plan-sidebar-inner",   # width set in style.css
                 padding="16px",
             ),
-            opacity=rx.cond(PlannerState.sidebar_open, "1", "0"),
-            pointer_events=rx.cond(PlannerState.sidebar_open, "auto", "none"),
-            transition="opacity 0.2s ease",
+            class_name="sidebar-content",   # fade in/out lives in style.css
             overflow_y="auto",
             overflow_x="hidden",
             width="100%",
@@ -97,21 +94,21 @@ def plan_sidebar() -> rx.Component:
         ),
         # toggle sits inside the sidebar, pinned to its right edge
         rx.box(
-            sidebar_toggle_button(PlannerState.sidebar_open, PlannerState.toggle_sidebar),
+            sidebar_toggle_button(PlannerState.toggle_sidebar),
             position="absolute",
             top="12px",
-            right="12px",
+            right="5.5px",
             z_index="20",
         ),
-        # width lives in style.css so it can change per screen size
-        class_name=rx.cond(PlannerState.sidebar_open, "plan-sidebar open", "plan-sidebar"),
+        # width lives in style.css so it can change per screen size.
+        # ends up as "plan-sidebar auto" / "plan-sidebar open" / "plan-sidebar closed"
+        class_name="plan-sidebar " + PlannerState.sidebar_mode,
         height="calc(100vh - 57px)",    # 57px is the nav bar height
         position="sticky",
         top="57px",
         align_self="flex-start",
         flex_shrink="0",
         overflow="hidden",
-        transition="width 0.25s ease",
         background_color=theme.lighter_aa_blue,
         border_right=f"1px solid {theme.border}",
     )

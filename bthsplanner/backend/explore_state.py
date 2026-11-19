@@ -1,5 +1,6 @@
 import reflex as rx
 
+from .constants import SIDEBAR_BREAKPOINT
 from .explore_helpers import filter_explore_catalog
 
 
@@ -18,21 +19,16 @@ class ExploreState(rx.State):
     selected_filters: list[str] = []
     selected_period_length: list[str] = []
     selected_semesters: list[str] = []
-    filters_open: bool = False
-    _filters_initialized: bool = False
+    # same idea as PlannerState.sidebar_mode
+    filters_mode: str = "auto"
 
     def toggle_filters(self):
-        self.filters_open = not self.filters_open
+        if self.filters_mode == "auto":
+            return rx.call_script("window.innerWidth", callback=ExploreState.toggle_filters_from_auto)
+        self.filters_mode = "closed" if self.filters_mode == "open" else "open"
 
-    def init_filters(self):
-        # first visit only: open on desktop, closed on phones
-        if self._filters_initialized:
-            return
-        self._filters_initialized = True
-        return rx.call_script("window.innerWidth > 600", callback=ExploreState.set_filters_open)
-
-    def set_filters_open(self, is_open: bool):
-        self.filters_open = is_open
+    def toggle_filters_from_auto(self, width: int):
+        self.filters_mode = "open" if width <= SIDEBAR_BREAKPOINT else "closed"
         
     def clear_filters(self):
         self.order = "A-Z"

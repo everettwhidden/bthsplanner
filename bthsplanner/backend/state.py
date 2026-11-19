@@ -4,7 +4,7 @@ import time
 from data.courses import COURSE_CATALOG, MAJORS, SUMMARIES, double_alternates
 
 from .catalog_search import search_electives
-from .constants import SENIOR_GOV_COURSES
+from .constants import SENIOR_GOV_COURSES, SIDEBAR_BREAKPOINT
 from .export import build_plan_xlsx
 from .helpers import (
     build_partner_map,
@@ -17,8 +17,8 @@ from .helpers import (
     
 class PlannerState(rx.State):
     active_tab: str = "Plan"
-    sidebar_open: bool = False
-    _sidebar_initialized: bool = False
+    # "auto" = css decides from screen width, "open"/"closed" = user clicked the toggle
+    sidebar_mode: str = "auto"
 
     pre_credits: dict[str, bool] = {
         "Algebra I": False,
@@ -31,17 +31,14 @@ class PlannerState(rx.State):
     partner_map: dict[str, str] =build_partner_map(double_alternates)
 
     def toggle_sidebar(self):
-        self.sidebar_open = not self.sidebar_open
-    
-    def init_sidebar(self):
-    # first visit only: open on desktop, closed on phones
-        if self._sidebar_initialized:
-            return
-        self._sidebar_initialized = True
-        return rx.call_script("window.innerWidth > 600", callback=PlannerState.set_sidebar_open)
+        if self.sidebar_mode == "auto":
+            # backend doesn't know the screen size, so ask the browser first
+            return rx.call_script("window.innerWidth", callback=PlannerState.toggle_sidebar_from_auto)
+        self.sidebar_mode = "closed" if self.sidebar_mode == "open" else "open"
 
-    def set_sidebar_open(self, is_open: bool):
-        self.sidebar_open = is_open
+    def toggle_sidebar_from_auto(self, width: int):
+        # auto looks closed on small screens and open on big ones, so flip what it looks like
+        self.sidebar_mode = "open" if width <= SIDEBAR_BREAKPOINT else "closed"
         
     def toggle_pre_credit(self, credit: str, checked: bool):
         snapshot = self._export_progress_dict()

@@ -15,16 +15,15 @@ body {
 /* Shared container layout for BOTH static cards and dropdown wrappers */
 .course-card, .dropdown-card-wrapper {
     box-sizing: border-box;
-    background-color: var(--illini-blue); 
+    background-color: var(--illini-blue);
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 10px 14px;
-    min-height: 72px;             /* Hard locks the outer frame sizes to match exactly */
+    min-height: 72px;             /* locks the outer frame sizes to match */
     display: flex;
     flex-direction: column;
     justify-content: center;
     transition: transform 0.2s ease, border-color 0.2s ease;
- 
 }
 
 .toggle-card .course-card,
@@ -32,10 +31,10 @@ body {
     padding-right: 44px;
 }
 
-/* Smooth lift and glow effect when hovering over cards/dropdowns */
+/* lift + blue border when hovering over cards/dropdowns */
 .course-card:hover, .dropdown-card-wrapper:hover {
     transform: translateY(-2px);
-    border-color: #4683e5;    /* Techy purple glow */
+    border-color: #4683e5;
 }
 
 /* Label text layout alignment */
@@ -52,7 +51,7 @@ body {
 .card-title {
     font-size: 15px;
     color: var(--text);
-    font-weight: 700;         /* Bumped to match dropdown intensity */
+    font-weight: 700;
     line-height: 1.2;
 }
 
@@ -61,37 +60,34 @@ body {
     width: 100% !important;
     margin: 0 !important;
     cursor: pointer;
-    
-    /* 🎯 TYPOGRAPHY SYNCHRONIZATION */
+
+    /* typography, matches the static card titles */
     font-family: system-ui, -apple-system, sans-serif !important;
     font-size: 15px !important;
-    font-weight: 600 !important;   /* Matches static bold title style exactly */
-    color: var(--text)!important;      /* Forces pure white color */
-    
-    /* 🎯 VERTICAL POSITIONING & PADDING RESET */
-    padding: 0px 24px 0px 0px !important; /* Clears any nested inner-top gaps */
+    font-weight: 600 !important;
+    color: var(--text) !important;
+
+    /* vertical positioning + padding reset */
+    padding: 0px 24px 0px 0px !important;
     line-height: 1.2 !important;
     height: auto !important;
-    
+
     -webkit-appearance: none !important;
     -moz-appearance: none !important;
     appearance: none !important;
-
-    /* Pinned clean white SVG arrow graphic */
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23fafafa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>") !important;
-    background-repeat: no-repeat !important;
-    background-position: right center !important;
-    background-size: 16px !important;
 }
+
+
 
 .lang-select-bold {
     --font-weight-regular: 700 !important;
 }
+
 /* Overall popup menu container */
 .rt-SelectContent {
     font-size: 16px !important;      /* bumps text size for all options */
-    min-width: 180px !important;  
-    max-width: 280px !important;   /* makes the popup wider */
+    min-width: 180px !important;
+    max-width: 280px !important;     /* makes the popup wider */
 }
 
 /* Each individual option row inside the popup */
@@ -126,36 +122,35 @@ body {
 
 .dropdown-card-wrapper .rt-SelectTriggerInner {
     white-space: normal;
-
 }
 
 @media (hover: hover) {
+    /* see-through layer in the text color: lightens in dark mode, darkens in light mode */
     .dropdown-card-wrapper .rt-SelectTrigger:hover {
-        background-color: var(--border);
+        background-color: color-mix(in srgb, var(--text) 10%, transparent);
     }
 }
 
-/* ==========================================================================
-   🎯 DROPDOWN CHROME SELECT/OPEN FOCUS OVERRIDES 
-   ========================================================================== */
+/* ------------------- dropdown select/open focus overrides ------------------- */
 
-/* 1. Turns the active/focused inner select trigger border to light grey */
+/* focused/open select trigger gets a grey border instead of the blue glow */
 .dropdown-card-wrapper .rt-SelectTrigger:focus,
 .dropdown-card-wrapper .rt-SelectTrigger:focus-within,
 .dropdown-card-wrapper .rt-SelectTrigger[data-state="open"] {
     border-color: var(--border) !important;
-    box-shadow: 0 0 0 1px var(--border) !important; /* Disables the native blue glow ring */
+    box-shadow: 0 0 0 1px var(--border) !important;
     outline: none !important;
 }
 
-/* 2. Updates the background hover color inside the overlay dropdown list */
+/* hover color inside the open dropdown list */
 .rt-SelectContent .rt-SelectItem:hover,
 .rt-SelectContent .rt-SelectItem[data-highlighted] {
-    background-color: var(--border) !important; /* Muted sleek grey */
+    background-color: var(--border) !important;
     color: var(--text) !important;
 }
 
-/*-------------------------------------
+/* ------------------------------ page layout ------------------------------ */
+
 /* reserve scrollbar space so pages don't shift between short and tall */
 html {
   scrollbar-gutter: stable;
@@ -180,7 +175,7 @@ html body[data-scroll-locked] {
     --card-bg: color-mix(in srgb, var(--lighter-aa-blue) 88%, grey 12%);
 }
 
-/* mobile nav menu animations */
+/* ------------------------- mobile nav menu ------------------------- */
 
 @keyframes menu-pop-in {
   from { opacity: 0; transform: scale(0.85) translateY(-8px); filter: blur(6px); }
@@ -211,14 +206,14 @@ html body[data-scroll-locked] {
     animation: menu-pop-out 140ms ease-in forwards;
   }
 
-  /* items slide in one after another */
+  /* items slide in one after another (child 4 is the divider) */
   .mobile-menu[data-state="open"] [role="menuitem"] {
     animation: menu-item-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   .mobile-menu [role="menuitem"]:nth-child(1) { animation-delay: 40ms; }
   .mobile-menu [role="menuitem"]:nth-child(2) { animation-delay: 80ms; }
   .mobile-menu [role="menuitem"]:nth-child(3) { animation-delay: 120ms; }
-  .mobile-menu [role="menuitem"]:nth-child(5) { animation-delay: 180ms; }
+  .mobile-menu [role="menuitem"]:nth-child(5) { animation-delay: 160ms; }
 
   /* spin the hamburger while open */
   .menu-trigger svg {
@@ -254,6 +249,7 @@ html body[data-scroll-locked] {
   background-color: rgba(128, 128, 128, 0.15);
   color: var(--text);
 }
+
 /* breathing room at the top/bottom of the list */
 .mobile-menu .rt-DropdownMenuViewport {
   padding: 12px 6px;
@@ -265,18 +261,20 @@ html body[data-scroll-locked] {
   background-color: var(--border);
 }
 
+/* ------------------------------ sidebars ------------------------------ */
 
-/* ------------------------side bar ----------------------
-
-/* sidebar widths, plan + explore share the same rules */
+/* plan + explore share the same rules. the python sets one of three classes:
+   auto   = nobody has clicked the toggle yet, screen width decides (see @media below)
+   open   = user opened it
+   closed = user closed it */
 .plan-sidebar,
 .explore-sidebar {
-  width: 56px;
-}
-
-.plan-sidebar.open,
-.explore-sidebar.open {
   width: 280px;
+  transition: width 0.25s ease;
+}
+.plan-sidebar.closed,
+.explore-sidebar.closed {
+  width: 44px;
 }
 
 /* fixed so it doesn't rewrap while sliding */
@@ -284,6 +282,22 @@ html body[data-scroll-locked] {
 .explore-sidebar-inner {
   width: 280px;
 }
+
+/* content fades out when collapsed */
+.sidebar-content {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.2s ease;
+}
+.closed > .sidebar-content {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* toggle button shows the icon for whatever clicking it will do */
+.sidebar-icon-open { display: none; }
+.closed .sidebar-icon-open { display: block; }
+.closed .sidebar-icon-close { display: none; }
 
 /* normal behavior: main content shrinks to fit next to the sidebar */
 .plan-main,
@@ -323,9 +337,23 @@ html body[data-scroll-locked] {
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
 }
 
-/* below this width the open sidebar takes the whole screen
-   and the main content keeps its width so it gets pushed off instead of squished */
+/* ------------------------- small screens (<= 600px) -------------------------
+   same number as SIDEBAR_BREAKPOINT in state.py */
 @media (max-width: 600px) {
+  /* auto = collapsed on small screens, same look as .closed */
+  .plan-sidebar.auto,
+  .explore-sidebar.auto {
+    width:44px;
+  }
+  .auto > .sidebar-content {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .auto .sidebar-icon-open { display: block; }
+  .auto .sidebar-icon-close { display: none; }
+
+  /* an open sidebar takes the whole screen and the main content keeps
+     its width so it gets pushed off instead of squished */
   .plan-sidebar.open,
   .explore-sidebar.open {
     width: 100vw;
@@ -336,7 +364,7 @@ html body[data-scroll-locked] {
   }
   .plan-main,
   .explore-main {
-    min-width: calc(100vw - 56px);
+    min-width: calc(100vw - 44px);
   }
 
   /* one course per row */
@@ -351,7 +379,7 @@ html body[data-scroll-locked] {
     border-left: none;
   }
 
-  /* lock the page while a full-screen sidebar or the details panel is open
+  /* lock the page while a full-screen sidebar or the details panel is open.
      html only, locking body too breaks the sticky sidebar */
   html:has(.plan-sidebar.open),
   html:has(.explore-sidebar.open),
@@ -360,26 +388,29 @@ html body[data-scroll-locked] {
   }
 }
 
-/*-------------------------hover pop up-----------------------------*/
-/* tooltip: match the theme instead of radix's inverted gray */
+/* ------------------------------ hover tooltip ------------------------------ */
+
+/* dark tooltip in both modes instead of radix's inverted gray */
 .rt-TooltipContent {
   background-color: var(--hover_color) !important;
   border: none;
 }
 
 .rt-TooltipText {
-  color: #ffffff !important;
+  color: #ffffff !important;   /* --hover_color is dark in both modes, so white always works */
 }
 
 /* the little arrow is an svg, so it uses fill instead of background */
 .rt-TooltipArrow {
-  fill: var(--lighter-aa-blue) !important;
+  fill: var(--hover_color) !important;
 }
-/*-------------------------LIGHT / DARK MODE ----------------------------- 1e2733
-/* dark is the current look */
+
+/* --------------------------- light / dark mode --------------------------- */
+
+/* dark is the default look */
 :root, .dark {
-  --illini-blue: #181a20;
-  --lighter-aa-blue: #1e2028;  
+  --illini-blue: #16171a;
+  --lighter-aa-blue: #1e1e22;
   --text: #fafafa;
   --text-dim: rgba(250, 250, 250, 0.742);
   --border: #363a44;
@@ -413,7 +444,7 @@ html body[data-scroll-locked] {
   --hover_color : #1e1e1e;
 }
 
-/* fade the swap instead of snapping */
+/* theme swap is instant (0s). bump these up if you want it to fade */
 * {
   transition: background-color 0s ease, color 0s ease, border-color 0s ease;
 }
