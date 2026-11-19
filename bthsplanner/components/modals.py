@@ -183,7 +183,8 @@ def render_modal_course_row(course: dict, target_year: str) -> rx.Component:
                     rx.button("Add", on_click=lambda: PlannerState.add_course(course["name"], target_year), color_scheme="blue", size="1", style={"cursor": "pointer"})
                 )
             ),
-            align_items="center", width="100%"
+            align_items="center", width="100%",
+            padding_right = "15px"
         ),
         border_bottom=f"1px solid {theme.border}", padding_y="10px", width="100%",
         opacity=rx.cond(course["disabled"], "0.5", "1.0")
@@ -228,7 +229,7 @@ def course_search_modal(period_count: rx.Var, target_year: str) -> rx.Component:
                     rx.foreach(PlannerState.filtered_catalog, lambda course: render_modal_course_row(course, target_year)),
                     width="100%", align_items="stretch"
                 ),
-                style={"max_height": "400px"}
+                style={"max_height": "400px", "width": "calc(100% + 20px)"}
             ),
             style={"max_width": "500px", "background_color": theme.illini_blue, "border": f"1px solid {theme.border}", "padding": "20px"}
         )
