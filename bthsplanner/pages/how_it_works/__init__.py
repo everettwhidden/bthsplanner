@@ -1,3 +1,3 @@
-from .display import how_it_works_page, how_it_works_section
+from .display import help_page
 
-__all__ = ["how_it_works_page"]
+__all__ = ["help_page"]

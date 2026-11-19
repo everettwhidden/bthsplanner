@@ -5,9 +5,9 @@ from bthsplanner.backend import PlannerState
 from bthsplanner.components import (
     navigation_layout,
 )
-from .content import HOW_IT_WORKS_SECTIONS
+from .content import HELP_SECTIONS
 
-def how_it_works_section(section: dict) -> rx.Component:
+def help_section(section: dict) -> rx.Component:
     is_desc = section.get("desc", False)
     return rx.vstack(
         rx.heading(
@@ -28,15 +28,14 @@ def how_it_works_section(section: dict) -> rx.Component:
 
 
 @rx.page(route="/help", title="BTHS Planner - Help", description="Learn about how BTHS Planner works.",on_load=PlannerState.change_tab("Help"))
-def how_it_works_page() -> rx.Component:
-    how_it_works_content = rx.vstack(
+def help_page() -> rx.Component:
+    help_content = rx.vstack(
     
 
-        *[how_it_works_section(section) for section in HOW_IT_WORKS_SECTIONS],
-
+        *[help_section(section) for section in HELP_SECTIONS],
         align_items="start",
         width="100%",
         max_width="900px",
         padding_bottom="40px"
     )
-    return navigation_layout(how_it_works_content)
+    return navigation_layout(help_content)

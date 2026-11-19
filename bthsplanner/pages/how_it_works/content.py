@@ -1,4 +1,4 @@
-HOW_IT_WORKS_SECTIONS = [
+HELP_SECTIONS = [
     {
         "heading": "What is BTHS Planner?",
         "body": "BTHS Planner is built for Brooklyn Technical High School students to accurately simulate their 4-year schedule. This tool uses required classes, major specific classes, and electives to calculate course count, period count, and AP count. BTHS Planner is designed to enforce the credits and classes necessary for Brooklyn Tech students to recieve a Brooklyn Tech Diploma (more down below).",
