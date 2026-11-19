@@ -6,11 +6,17 @@ from bthsplanner.backend import DropdownOptions, MAJOR_COURSE_COLOR, PlannerStat
 required_courses_labels = ["Major", "Required"]
 def card_border(color) -> str:
     # fades the category color toward transparent, lower % = more see-through
-    return f"1.5px solid color-mix(in srgb, {color} 60%, transparent)"
+    return f"0px solid color-mix(in srgb, {color} 60%, transparent)"
 
-def card_tint(color, percent=15) -> str:
+def card_tint(color) -> str:
     # same color-mix idea as card_border, but returns just a color for backgrounds
-    return f"color-mix(in srgb, {color} {percent}%, transparent)"
+    return rx.cond(
+        rx.color_mode == "dark",
+        f"color-mix(in srgb, {color} 35%, transparent)",
+        f"color-mix(in srgb, {color} 20%, transparent)"
+
+    )
+    
 
 def course_card(label: str, course_name: str) -> rx.Component:
     color = MAJOR_COURSE_COLOR if label in required_courses_labels else PlannerState.dropdown_colors[course_name]
@@ -20,7 +26,7 @@ def course_card(label: str, course_name: str) -> rx.Component:
             rx.text(course_name, class_name="card-title"),
             class_name="course-card",
             style={
-                "background_color": card_tint(color, 15),
+                "background_color": card_tint(color),
                 "border": card_border(color),
             },
         ),
@@ -37,7 +43,7 @@ def elective_card(label: str, year: str) -> rx.Component:
             rx.text(label, class_name="card-title"),
             class_name="course-card", 
             on_click=PlannerState.open_course_details(label), 
-            style={"cursor": "pointer", "background_color" : card_tint(color, 15), "border": card_border(color), }
+            style={"cursor": "pointer", "background_color" : card_tint(color), "border": card_border(color), }
         ),
         rx.button(
             "✕", 
@@ -74,7 +80,7 @@ def dropdown_card(label: str, options: list[str], value: rx.Var, on_change: any)
             ),
             class_name="dropdown-card-wrapper",
             style={
-                "background_color": card_tint(color, 15),
+                "background_color": card_tint(color),
                 "border": card_border(color)
             }
         ),
