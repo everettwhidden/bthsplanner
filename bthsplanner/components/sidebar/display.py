@@ -7,13 +7,24 @@ from data.courses import (
 from bthsplanner.backend import PlannerState
 
 from .styled_select import styled_select
-from .credit_checkboxes import (pre_language_checkbox, pre_credit_checkbox)
-from .legend import (legend_list)
+from .credit_checkboxes import credit_chips, language_select
 
 required_courses_labels = ["Major Course", "Required Course"]
 
 def sidebar_section_title(label: str) -> rx.Component:
-    return rx.text(label, font_weight="bold", color=theme.text, font_size="18px")
+    # small dim label, the controls are the focus
+    return rx.text(label, font_weight="500", color=theme.text_dim, font_size="12px")
+
+
+def sidebar_group(title: str, *children) -> rx.Component:
+    # label + its control(s), tight together. groups get more space between them
+    return rx.vstack(
+        sidebar_section_title(title),
+        *children,
+        spacing="2",
+        width="100%",
+        align_items="start",
+    )
 
 
 def sidebar_close_button(on_close) -> rx.Component:
@@ -46,34 +57,32 @@ def plan_sidebar() -> rx.Component:
         # content fades out when collapsed
         rx.box(
             rx.vstack(
-                sidebar_section_title("Major selection"),
-
-                styled_select(MAJORS, PlannerState.major, PlannerState.change_major, "15px", "100%"),
-                rx.text(
-                    "View majors ",
+                sidebar_group(
+                    "Major",
+                    styled_select(MAJORS, PlannerState.major, PlannerState.change_major, "14px", "100%"),
                     rx.link(
-                        "here",
+                        rx.hstack(
+                            rx.text("View all majors"),
+                            rx.icon("external-link", size=12),
+                            spacing="1",
+                            align_items="center",
+                        ),
                         href="https://www.bths.edu/apps/pages/index.jsp?uREC_ID=222176&type=d&termREC_ID=&pREC_ID=1201473f",
                         is_external=True,
                         color=theme.text_dim,
-                        text_decoration="underline",
+                        font_size="12px",
+                        underline="hover",
                     ),
-                    color=theme.text_dim,
-                    font_size="12px",
-                    font_weight="500",
                 ),
 
-                sidebar_section_title("Middle school credits"),
-                pre_credit_checkbox("Algebra I"),
-                pre_credit_checkbox("Geometry"),
-                pre_credit_checkbox("US History"),
-                pre_credit_checkbox("Biology/Living Environment"),
-                pre_language_checkbox(),
+                sidebar_group("Language", language_select()),
 
-                sidebar_section_title("Legend"),
-                legend_list(),
+                sidebar_group(
+                    "Already took in middle school",
+                    credit_chips(),
+                ),
                 align_items="start",
-                spacing="4",
+                spacing="5",
                 # fixed so it doesn't rewrap while sliding, full screen on phones
                 class_name="plan-sidebar-inner",   # width set in style.css
                 padding="16px",

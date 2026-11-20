@@ -1,6 +1,6 @@
 from .cards import toggle_card, course_card, dropdown_card, elective_card, senior_physics_cards, toggle_dropdown_card, render_major_course
 from .sidebar.legend import legend_list, legend_item
-from .sidebar.credit_checkboxes import pre_credit_checkbox, pre_language_checkbox
+from .sidebar.credit_checkboxes import credit_chip, credit_chips, language_select
 from .sidebar.styled_select import styled_select
 from .sidebar.display import sidebar_close_button, sidebar_section_title, plan_sidebar
 from .filters import filter_popover, grade_dropdown, major_dropdown, type_dropdown, checkbox_option, order_dropdown, order_option, explore_sidebar

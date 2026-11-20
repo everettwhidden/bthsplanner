@@ -160,10 +160,15 @@ html body[data-scroll-locked] {
    plan + explore share these. python sets one of:
    auto = screen width decides, open = user opened, closed = user closed */
 
+/* one width for both sidebars and the nav extension behind the logo */
+:root {
+    --sidebar-width: 256px;
+}
+
 .plan-sidebar,
 .explore-sidebar {
-    width: 280px;
-    transition: width 0.25s ease;
+    width: var(--sidebar-width);
+    transition: width 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* closed takes no space, the toolbar button reopens it */
@@ -173,16 +178,38 @@ html body[data-scroll-locked] {
     border-right-color: transparent !important;
 }
 
+/* sidebar color continues up into the nav bar behind the logo, so the logo
+   looks like it's inside the sidebar. -1px covers the nav's bottom border there */
+.top-nav::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: -1px;
+    left: 0;
+    width: 0;
+    z-index: -1;
+    background-color: var(--lighter-aa-blue);
+    border-right: 0.5px solid var(--border);
+    transition: width 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body:has(.plan-sidebar.open) .top-nav::before,
+body:has(.plan-sidebar.auto) .top-nav::before,
+body:has(.explore-sidebar.open) .top-nav::before,
+body:has(.explore-sidebar.auto) .top-nav::before {
+    width: var(--sidebar-width);
+}
+
 /* fixed width so content doesn't rewrap while sliding */
 .plan-sidebar-inner,
 .explore-sidebar-inner {
-    width: 280px;
+    width: var(--sidebar-width);
 }
 
 .sidebar-content {
     opacity: 1;
     pointer-events: auto;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.15s ease;
 }
 
 .closed .sidebar-content {
@@ -198,6 +225,36 @@ html body[data-scroll-locked] {
 .plan-main,
 .explore-main {
     min-width: 0;
+}
+
+
+/* =========================== credit chips ===========================
+   middle school credits in the plan sidebar, tap to toggle */
+
+.credit-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    background-color: transparent;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.credit-chip:hover {
+    background-color: rgba(128, 128, 128, 0.15);
+}
+
+/* has the credit, same blue as the nav underline */
+.credit-chip.on {
+    color: #3b82f6;
+    background-color: rgba(59, 130, 246, 0.15);
+    border-color: rgba(59, 130, 246, 0.5);
 }
 
 
@@ -259,6 +316,39 @@ html body[data-scroll-locked] {
 .search-bar input:focus-visible {
     outline: none !important;
 }
+
+
+/* ============================ page titles ============================
+   the nav underline already shows the page on desktop, so the title is hidden
+   there but kept for screen readers and search engines. phones show it
+   since the hamburger menu doesn't show which page you're on */
+
+.page-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* shown whenever the nav is the hamburger menu. reflex's mobile_and_tablet
+   swaps to desktop nav at 62em, so this matches that */
+@media (max-width: 61.99em) {
+    .page-title {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0 0 8px;
+        overflow: visible;
+        clip: auto;
+        white-space: normal;
+    }
+}
+
 
 
 /* ============================ explore page ============================ */
@@ -434,6 +524,14 @@ html body[data-scroll-locked] {
         display: block;
     }
 
+    /* sidebar is full screen here, no nav extension */
+    body:has(.plan-sidebar.open) .top-nav::before,
+    body:has(.plan-sidebar.auto) .top-nav::before,
+    body:has(.explore-sidebar.open) .top-nav::before,
+    body:has(.explore-sidebar.auto) .top-nav::before {
+        width: 0;
+    }
+
     /* keep the header clear of the close button */
     .sidebar-header {
         padding-right: 44px;
@@ -489,7 +587,7 @@ html body[data-scroll-locked] {
     --gym_lunch_color: #5e5e5e;
     --gradient: #1D40AE;
     --hover_color: #383838;
-    --nav_height : 35px;
+    --nav_height : 52px;   /* full nav bar height, sidebars and panels sit right below it */
 }
 
 .light {
@@ -508,7 +606,7 @@ html body[data-scroll-locked] {
     --gym_lunch_color: #6b6767a3;
     --gradient: #3C81F6;
     --hover_color: #1e1e1e;
-    --nav_height : 35px;
+    --nav_height : 52px;   /* full nav bar height, sidebars and panels sit right below it */
 }
     
 

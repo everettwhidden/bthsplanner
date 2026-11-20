@@ -1,6 +1,6 @@
 import reflex as rx
 
-from bthsplanner.theme import lighter_aa_blue, gradient, text, border, NAV_HEIGHT
+from bthsplanner.theme import illini_blue, gradient, text, border, NAV_HEIGHT
 from bthsplanner.backend import PlannerState
 from bthsplanner.components import (
     navigation_layout,
@@ -42,8 +42,8 @@ def home_page() -> rx.Component:
             align_items="flex-end",     # both sit at the bottom
             justify_content="space-between",
             background=rx.color_mode_cond(
-                f"linear-gradient(180deg in oklch, {lighter_aa_blue} 0%, {gradient} 70%, {gradient} 100%)",
-                f"linear-gradient(180deg in oklch, {lighter_aa_blue} 0%, {gradient} 70%, {gradient} 100%)",
+                f"linear-gradient(180deg in oklch, {illini_blue} 0%, {gradient} 70%, {gradient} 100%)",
+                f"linear-gradient(180deg in oklch, {illini_blue} 0%, {gradient} 70%, {gradient} 100%)",
             ),
             width="100vw",
             height=f"calc(100vh - {NAV_HEIGHT})",

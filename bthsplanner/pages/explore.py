@@ -16,11 +16,13 @@ def meta_badge(content) -> rx.Component:
 @rx.page(route="/explore", title="BTHS Planner - Explore Courses", description="Explore all of the course offerings at Brooklyn Technical High School.", on_load=[PlannerState.change_tab("Explore"), PlannerState.close_course_details])
 def explore_page() -> rx.Component:
     explore_main = rx.vstack(
-        rx.heading("Explore Courses", font_size="30px", margin_bottom="8px", color=theme.text),
+        rx.heading("Explore Courses", font_size="25px", margin_bottom="8px", color=theme.text, class_name="page-title"),   # phones only, see style.css
         # toolbar: filters toggle next to the search bar
         rx.hstack(
             filters_button(),
             rx.input(
+                # icon sits inside the bar, left of the text
+                rx.input.slot(rx.icon("search", size=16, color=theme.text_dim)),
                 placeholder="Search titles, descriptions or keywords...",
                 on_change=ExploreState.set_explore_search_query,
                 value=ExploreState.explore_search_query,
@@ -42,6 +44,22 @@ def explore_page() -> rx.Component:
             + " of " + ExploreState.explore_total_count.to_string() + " courses",
             color=theme.text,
             size="3",
+        ),
+
+        # nothing matches the search + filters
+        rx.cond(
+            ExploreState.explore_catalog_count == 0,
+            rx.vstack(
+                rx.text("No courses found"),
+                rx.text("Maybe try removing a filter?"),
+                align_items="center",
+                spacing="1",
+                width="100%",
+                padding_y="48px",
+                color=theme.text_dim,
+                font_size="16px",
+                font_weight="400",
+            ),
         ),
 
         
@@ -138,7 +156,8 @@ def explore_page() -> rx.Component:
             flex="1",
             class_name="explore-main",   # min width set in style.css
             padding_x=rx.breakpoints(initial="16px", sm="32px"),
-            padding_y="32px",
+            padding_top="20px",       # gap between nav bar and the heading
+            padding_bottom="32px",
         ),
         align="start",
         spacing="0",

@@ -36,29 +36,32 @@ def nav_link(label: str, href: str) -> rx.Component:
 
 def brand(text_size: str) -> rx.Component:
     # logo + name, text size is a param so mobile can use a smaller one
-    return rx.link(
-        rx.hstack(
-            rx.image(
-                src="/header_logo.png",
-                width=theme.NAV_HEIGHT,
-                height=theme.NAV_HEIGHT,
-                object_fit="contain",
-                border_radius="4px",
+    return rx.tooltip(
+        rx.link(
+            rx.hstack(
+                rx.image(
+                    src="/header_logo.png",
+                    width="35px",
+                    height="35px",
+                    object_fit="contain",
+                    border_radius="4px",
+                ),
+                rx.text(
+                    "BTHS Planner", size=text_size, weight="bold", color=theme.text,
+                    white_space="nowrap",
+                    transition="opacity 0s ease",
+                    _hover={"opacity": "0.7"},
+                ),
+                spacing="3",
+                align_items="center",
             ),
-            rx.text(
-                "BTHS Planner", size=text_size, weight="bold", color=theme.text,
-                white_space="nowrap",
-                transition="opacity 0s ease",
-                _hover={"opacity": "0.7"},
-            ),
-            spacing="3",
-            align_items="center",
+            href="/",
+            style={
+                "text_decoration": "none",
+                "_hover": {"text_decoration": "none"},
+            },
         ),
-        href="/",
-        style={
-            "text_decoration": "none",
-            "_hover": {"text_decoration": "none"},
-        },
+        content="Home",
     )
 
 
@@ -151,13 +154,18 @@ def navigation_layout(content: rx.Component, full_width: bool = False, zero_gap:
             # only one of these is visible at a time, depending on screen width
             rx.desktop_only(desktop_nav(), width="100%"),
             rx.mobile_and_tablet(mobile_nav(), width="100%"),
+            class_name="top-nav",   # sidebar color extends up behind the logo, see style.css
             position="sticky",
             top="0",
             z_index="100",
-            background_color=theme.lighter_aa_blue,
+            background_color=theme.illini_blue,
             border_bottom=f"0.5px solid {theme.border}" if show_border else "none",
+            # fixed height so everything that sits below the nav lines up exactly
+            height=theme.NAV_HEIGHT,
+            box_sizing="border-box",
+            display="flex",
+            align_items="center",
             padding_x="16px",
-            padding_y="8px",
             width="100%",
         ),
         # Page Content Container

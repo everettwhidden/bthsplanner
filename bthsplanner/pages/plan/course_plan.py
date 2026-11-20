@@ -24,7 +24,7 @@ def index() -> rx.Component:
         rx.box(
             rx.vstack(
                 rx.vstack(
-                    rx.heading("Course Plan", font_size="25px", color=theme.text),
+                    rx.heading("Course Plan", font_size="25px", color=theme.text, class_name="page-title"),   # phones only, see style.css
                     # toolbar: sidebar toggle on the left, export on the right
                     rx.hstack(
                         options_button(),
@@ -38,7 +38,15 @@ def index() -> rx.Component:
                 ),
                 rx.cond(
                     PlannerState.major_note != "",
-                    rx.callout(rx.text(PlannerState.major_note, font_size="16px"), icon="info", color_scheme="blue"),
+                    # quiet one-liner, it's a side note not a warning
+                    rx.hstack(
+                        rx.icon("info", size=14, flex_shrink="0"),
+                        rx.text(PlannerState.major_note),
+                        align_items="center",
+                        spacing="2",
+                        color=theme.text_dim,
+                        font_size="13px",
+                    ),
                 ),
                 rx.grid(
                     freshman_column(),
@@ -79,7 +87,7 @@ def index() -> rx.Component:
             # these belong on the box, not the vstack
             flex="1",
             class_name="plan-main",   # min width set in style.css
-            padding_top="32px",       # gap between nav bar and the heading / cards
+            padding_top="20px",       # gap between nav bar and the heading
             padding_bottom="32px",
             padding_x=rx.breakpoints(initial="16px", sm="32px"),
         ),
