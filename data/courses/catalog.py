@@ -193,7 +193,7 @@ COURSE_CATALOG = {
         "periods": 2,
         "credits": 1.0,
         "is_elective": True,
-        "grades": ["Junior"],
+        "grades": ["Junior", "Senior"],
         "color" : science_color
     },
     "AP Physics II": {

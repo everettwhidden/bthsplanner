@@ -39,27 +39,32 @@ def elective_card(label: str, year: str) -> rx.Component:
     color = elective_color
     return rx.box(
         rx.box(
-            rx.text("Elective", class_name="card-label", color = theme.text), 
-            rx.text(label, class_name="card-title"),
+            rx.hstack(
+                rx.box(
+                    rx.text("Elective", class_name="card-label", color = theme.text), 
+                    rx.text(label, class_name="card-title"),
+                    flex="1",
+                    min_width="0",
+                ),
+                rx.button(
+                    rx.icon("x", size=18),
+                    on_click=[rx.stop_propagation, PlannerState.delete_course(label, year)],
+                    variant="ghost", 
+                    size="1", 
+                    color_scheme="red",
+                    style={"cursor": "pointer", "padding": "4px", "height": "auto"},
+                    flex_shrink="0",
+                ),
+                align_items="center",
+                width="100%",
+            ),
             class_name="course-card", 
             on_click=PlannerState.open_course_details(label), 
-            style={"cursor": "pointer", "background_color" : card_tint(color), "border": card_border(color), }
+            style={"cursor": "pointer", "background_color": card_tint(color), "border": card_border(color)},
         ),
-        rx.button(
-            rx.icon("x", size=18),
-            on_click=[rx.stop_propagation, PlannerState.delete_course(label, year)],
-            variant="ghost", 
-            size="1", 
-            color_scheme="red",
-            style={
-                "position": "absolute", "top": "40px", "transform": "translateY(-50%)", 
-                "right": "20px", "font_size": "20px", "cursor": "pointer", 
-                "padding": "4px", "height": "auto", "z_index": "10"
-            }
-            ),
         class_name="card-spacing-wrapper", 
-        style={"position": "relative", "width": "100%"}
-    )    
+        style={"width": "100%"}
+    )  
 def dropdown_card(label: str, options: list[str], value: rx.Var, on_change: any) -> rx.Component:
     color = MAJOR_COURSE_COLOR if label in required_courses_labels else PlannerState.dropdown_colors[value]
     return rx.box(

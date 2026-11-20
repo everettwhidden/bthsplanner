@@ -35,10 +35,19 @@ def index() -> rx.Component:
                     spacing="3",
                     width="100%",
                 ),
-                rx.divider(border_color=theme.border),
                 rx.text(
                     "All course information and data is found through online sources or from personal knowledge. Please contact your guidance counselor if you are unsure about any course data. Additionally, AI was used to summarize each course and create its description. Because AI can make mistakes, some descriptions may be incorrect or inaccurate. ",
-                    rx.text.span("If you notice any mistakes, please contact us directly.", weight="bold"),
+                    rx.text.span(
+                        "If you notice any mistakes, please contact us directly ",
+                        rx.link(
+                            "using this form.",
+                            href="https://docs.google.com/forms/d/e/1FAIpQLSebmbV4Ce9doWAPPl86DheyuMYkaYKGf_dxDp0k2z1sfz0BSQ/viewform?usp=header",
+                            is_external=True,
+                            color=theme.text_dim,
+                            text_decoration="underline",
+                        ),
+                        weight="bold",
+                    ),
                     color=theme.text_dim,
                     size="1",
                     text_align="left",
