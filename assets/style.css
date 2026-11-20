@@ -228,10 +228,10 @@ body:has(.explore-sidebar.auto) .top-nav::before {
 }
 
 
-/* =========================== credit chips ===========================
-   middle school credits in the plan sidebar, tap to toggle */
+/* =============================== chips ===============================
+   pill toggles for plan credits and explore filters */
 
-.credit-chip {
+.chip {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -246,12 +246,12 @@ body:has(.explore-sidebar.auto) .top-nav::before {
     white-space: nowrap;
 }
 
-.credit-chip:hover {
+.chip:hover {
     background-color: rgba(128, 128, 128, 0.15);
 }
 
 /* has the credit, same blue as the nav underline */
-.credit-chip.on {
+.chip.on {
     color: #3b82f6;
     background-color: rgba(59, 130, 246, 0.15);
     border-color: rgba(59, 130, 246, 0.5);
@@ -284,6 +284,15 @@ body:has(.explore-sidebar.auto) .top-nav::before {
 /* match the search bar height on explore */
 .explore-main .toolbar-btn {
     height: 40px;
+}
+
+/* sort dropdown in the explore toolbar. fixed width so the search bar gets the
+   rest of the row (.reflex-dropdown-select forces 100% width otherwise) */
+.explore-toolbar .reflex-dropdown-select {
+    height: 40px !important;
+    width: 150px !important;
+    flex-shrink: 0;
+    border: none !important;
 }
 
 /* sidebar toggle looks pressed while its sidebar is open (auto = open on desktop) */

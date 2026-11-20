@@ -4,17 +4,13 @@ import bthsplanner.theme as theme
 from data.courses import language_opts
 from bthsplanner.backend import PlannerState
 from .styled_select import styled_select
+from ..chips import chip
 
 
 def credit_chip(key: str, label=None) -> rx.Component:
-    # tap to toggle a middle school credit, blue when on (see style.css)
+    # tap to toggle a middle school credit
     has_credit = PlannerState.pre_credits[key]
-    return rx.el.button(
-        rx.cond(has_credit, rx.icon("check", size=14)),
-        rx.text.span(label if label is not None else key),
-        on_click=PlannerState.toggle_pre_credit(key, ~has_credit),
-        class_name=rx.cond(has_credit, "credit-chip on", "credit-chip"),
-    )
+    return chip(label if label is not None else key, has_credit, PlannerState.toggle_pre_credit(key, ~has_credit))
 
 
 def language_select() -> rx.Component:

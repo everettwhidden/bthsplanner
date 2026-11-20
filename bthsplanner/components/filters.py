@@ -1,7 +1,9 @@
 import reflex as rx
 import bthsplanner.theme as theme
 from bthsplanner.backend import ExploreState, MAJOR_NAMES
-from .sidebar.display import sidebar_close_button
+from .sidebar.display import sidebar_close_button, sidebar_group, sidebar_section_title
+from .sidebar.styled_select import styled_select
+from .chips import chip
 
 required_courses_labels = ["Major Course", "Required Course"]
 
@@ -80,39 +82,26 @@ def filter_popover(trigger_label, *items) -> rx.Component:
         ),
     )
 
-def order_option(label: str) -> rx.Component:
-    return rx.text(
-        rx.hstack(
-            rx.radio_group.item(value=label),
-            label,
-            align_items="center",
-            spacing="2",
-        ),
-        as_="label",
-        color= theme.text,
-        font_size="15px",
-        font_weight="600",
-    )
-
-def filter_dropdown(trigger_label: rx.Component | str, *items: rx.Component, font: str = "15px", width: str = "100%") -> rx.Component:
+def filter_dropdown(trigger_label: rx.Component | str, *items: rx.Component, font: str = "14px", width: str = "100%") -> rx.Component:
     return rx.popover.root(
         rx.popover.trigger(
             rx.button(
                 rx.hstack(
-                    rx.text(trigger_label, font_size=font, font_weight="600"),
+                    rx.text(trigger_label, font_size=font, font_weight="500"),
                     rx.spacer(),
-                    rx.icon("chevron-down", size=18, color=theme.text),
+                    rx.icon("chevron-down", size=16, color=theme.text),
                     width="100%",
                     align_items="center",
                 ),
                 style={
                     "background_color": theme.lighter_aa_blue,
-                    "padding": "12px 10px",
+                    "padding": "8px 12px",
+                    "height": "auto",
                     "border": f"1px solid {theme.border}",
                     "box_shadow": "none",
                     "border_radius": "0.5rem",
                     "width": width,
-                    "font_weight": "600",
+                    "font_weight": "500",
                     "color": theme.text,
                     "cursor": "pointer",
                     "_hover": {"background_color": "rgba(128, 128, 128, 0.25) !important"},
@@ -135,64 +124,9 @@ def filter_dropdown(trigger_label: rx.Component | str, *items: rx.Component, fon
         ),
     )
 
-def order_dropdown() -> rx.Component:
-    return filter_dropdown(
-        ExploreState.order,
-        *[
-            rx.box(
-                rx.text(
-                    option,
-                    font_size="14px",
-                    font_weight=rx.cond(ExploreState.order == option, "600", "500"),
-                    color=rx.cond(ExploreState.order == option, "#3b82f6", theme.text)
-                ),
-                width="100%",
-                padding="10px 8px",
-                border_radius="6px",
-                cursor="pointer",
-                background_color=rx.cond(
-                    ExploreState.order == option,
-                    "rgba(59, 130, 246, 0.15)",
-                    "transparent"
-                ),
-                on_click=lambda _, opt=option: ExploreState.set_order(opt),
-                # selected rows stay blue on hover, just a bit stronger
-                _hover={
-                    "background_color": rx.cond(
-                        ExploreState.order == option,
-                        "rgba(59, 130, 246, 0.25)",
-                        "rgba(128, 128, 128, 0.2)"
-                    )
-                },
-            )
-            for option in ORDER_OPTIONS
-        ],
-    )
-def grade_dropdown() -> rx.Component:
-    count = ExploreState.selected_grades.length()
-    label = rx.cond(count > 0, "Grades (" + count.to_string() + ")", "Select grade")
-    return filter_dropdown(
-        label,
-        *[
-            checkbox_option(g, ExploreState.selected_grades.contains(g), ExploreState.toggle_grade(g), "14px")
-            for g in GRADE_OPTIONS
-        ],
-    )
-
-def type_dropdown() -> rx.Component:
-    count = ExploreState.selected_filters.length()
-    label = rx.cond(count > 0, "Type (" + count.to_string() + ")", "Select class type")
-    return filter_dropdown(
-        label,
-        *[
-            checkbox_option(f, ExploreState.selected_filters.contains(f), ExploreState.toggle_filter(f), "14px")
-            for f in FILTER_OPTIONS
-        ],
-    )
-
 def major_dropdown() -> rx.Component:
     count = ExploreState.selected_majors.length()
-    label = rx.cond(count > 0, "Major (" + count.to_string() + ")", "Select major")
+    label = rx.cond(count > 0, "Majors (" + count.to_string() + ")", "Any major")
     return filter_dropdown(
         label,
         *[
@@ -200,31 +134,26 @@ def major_dropdown() -> rx.Component:
             for m in MAJOR_NAMES
         ],
     )
-def period_length_dropdown() -> rx.Component:
-    count = ExploreState.selected_period_length.length()
-    label = rx.cond(count > 0, "Selected Periods (" + count.to_string() + ")", "Select periods")
-    return filter_dropdown(
-        label,
-        *[
-            checkbox_option(p, ExploreState.selected_period_length.contains(p), ExploreState.toggle_period_length(p), "14px")
-            for p in PERIOD_LENGTH_OPTIONS
-        ],
-    )
-
-def semester_dropdown() -> rx.Component:
-    count = ExploreState.selected_semesters.length()
-    label = rx.cond(count > 0, "Semesters (" + count.to_string() + ")", "Select semesters")
-    return filter_dropdown(
-        label,
-        *[
-            checkbox_option(s, ExploreState.selected_semesters.contains(s), ExploreState.toggle_semester(s), "14px")
-            for s in SEMESTER_OPTIONS
-        ],
+def chip_group(options: list[str], selected, toggle) -> rx.Component:
+    # one chip per option, selected is the state list, toggle is the handler
+    return rx.flex(
+        *[chip(o, selected.contains(o), toggle(o)) for o in options],
+        wrap="wrap",
+        gap="8px",
+        width="100%",
     )
 
 
-def _sidebar_title(label: str) -> rx.Component:
-    return rx.text(label, font_weight="bold", color=theme.text, font_size="15px")
+def sort_select() -> rx.Component:
+    # lives in the explore toolbar, not the sidebar. sort isn't a filter
+    return styled_select(
+        ORDER_OPTIONS,
+        ExploreState.order,
+        ExploreState.set_order,
+        "14px",
+        "150px",
+        labels=["Sort: " + o for o in ORDER_OPTIONS],
+    )
 
 
 def explore_sidebar() -> rx.Component:
@@ -232,80 +161,44 @@ def explore_sidebar() -> rx.Component:
         # content fades out when collapsed
         rx.box(
             rx.vstack(
-                # Top Header Row: "Filters" Title + "Clear" Button
-                rx.hstack(
-                    rx.heading("Filters", font_size="22px", font_weight="bold", color=theme.text),
-                    rx.spacer(),
-                    rx.button(
-                        "Clear",
-                        variant="ghost",
-                        color_scheme="blue",
-                        size="2",
-                        on_click=ExploreState.clear_filters,
-                        style={"cursor": "pointer", "font_weight": "600"},
+                # grade label with clear on the same line
+                rx.vstack(
+                    rx.hstack(
+                        sidebar_section_title("Grade"),
+                        rx.spacer(),
+                        rx.button(
+                            "Clear",
+                            variant="ghost",
+                            color_scheme="blue",
+                            size="1",
+                            on_click=ExploreState.clear_filters,
+                            style={"cursor": "pointer", "font_weight": "600", "margin": "0"},
+                        ),
+                        width="100%",
+                        align_items="center",
+                        class_name="sidebar-header",   # makes room for the close button on phones, see style.css
                     ),
-                    width="100%",
-                    align_items="center",
-                    class_name="sidebar-header",   # makes room for the close button on phones, see style.css
-                ),
-
-                # 1. Sort By
-                rx.vstack(
-                    _sidebar_title("Sort By"),
-                    order_dropdown(),
-                    width="100%",
+                    chip_group(GRADE_OPTIONS, ExploreState.selected_grades, ExploreState.toggle_grade),
                     spacing="2",
+                    width="100%",
                     align_items="start",
                 ),
-
-                # 2. Grade / Class Level
-                rx.vstack(
-                    _sidebar_title("Grade"),
-                    grade_dropdown(),
-                    width="100%",
-                    spacing="2",
-                    align_items="start",
-                ),
-
-                # 3. Type
-                rx.vstack(
-                    _sidebar_title("Type"),
-                    type_dropdown(),
-                    width="100%",
-                    spacing="2",
-                    align_items="start",
-                ),
-
-                # 4. Major
-                rx.vstack(
-                    _sidebar_title("Major"),
-                    major_dropdown(),
-                    width="100%",
-                    spacing="2",
-                    align_items="start",
-                ),
-
-                # 5. Periods
-                rx.vstack(
-                    _sidebar_title("Periods"),
-                    period_length_dropdown(),
-                    width="100%",
-                    spacing="2",
-                    align_items="start",
-                ),
-
-                # 6. Semesters
-                rx.vstack(
-                    _sidebar_title("Semesters"),
-                    semester_dropdown(),
-                    width="100%",
-                    spacing="2",
-                    align_items="start",
+                sidebar_group("Type", chip_group(FILTER_OPTIONS, ExploreState.selected_filters, ExploreState.toggle_filter)),
+                sidebar_group("Major", major_dropdown()),
+                sidebar_group(
+                    "Length",
+                    rx.flex(
+                        *[chip(p, ExploreState.selected_period_length.contains(p), ExploreState.toggle_period_length(p)) for p in PERIOD_LENGTH_OPTIONS],
+                        *[chip(m, ExploreState.selected_semesters.contains(m), ExploreState.toggle_semester(m)) for m in SEMESTER_OPTIONS],
+                        wrap="wrap",
+                        gap="8px",
+                        width="100%",
+                    ),
                 ),
 
                 align_items="start",
                 spacing="5",
-                padding="20px 16px",
+                padding="16px",
                 class_name="explore-sidebar-inner",   # width set in style.css
             ),
             class_name="sidebar-content",   # fade in/out lives in style.css

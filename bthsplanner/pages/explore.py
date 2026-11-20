@@ -8,6 +8,7 @@ from bthsplanner.components import (
     course_detail_panel,
     explore_sidebar,
     filters_button,
+    sort_select,
 )
 def meta_badge(content) -> rx.Component:
     # all card badges share one gray style
@@ -31,10 +32,12 @@ def explore_page() -> rx.Component:
                 background_color=theme.lighter_aa_blue,
                 class_name="search-bar",   # border removed in style.css
             ),
+            sort_select(),
             align_items="center",
             spacing="3",
             width="100%",
-            max_width="800px",
+            max_width="900px",
+            class_name="explore-toolbar",
             margin_top="12px",
             margin_bottom="10px",
         ),
