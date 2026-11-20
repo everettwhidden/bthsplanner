@@ -6,10 +6,24 @@ border = "var(--border)"
 gradient = "var(--gradient)"
 year_box = {
     "background_color": lighter_aa_blue,
-    "border": f"1px solid {border}",
+    "border": f"0px solid {border}",
     "border_radius": "11px",
     "padding": "10px",
 }
 
 period_color = "#EE3E5D"
 sem_color = "#17ba68"
+
+
+ICON_BTN_STYLE = {
+    "cursor": "pointer",
+    "color": text,
+    "background_color": "transparent",
+    "border": "none",
+    "box_shadow": "none",
+    "outline": "none",
+    "transition": "all 0s ease",
+    "_hover": {"background_color": "rgba(128, 128, 128, 0.25)"},
+}
+
+NAV_HEIGHT = "35px"

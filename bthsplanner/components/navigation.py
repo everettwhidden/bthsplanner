@@ -7,16 +7,7 @@ from bthsplanner.backend import PlannerState
 required_courses_labels = ["Major Course", "Required Course"]
 
 # shared look for the icon buttons (theme toggle, menu)
-ICON_BTN_STYLE = {
-    "cursor": "pointer",
-    "color": theme.text,
-    "background_color": "transparent",
-    "border": "none",
-    "box_shadow": "none",
-    "outline": "none",
-    "transition": "all 0s ease",
-    "_hover": {"background_color": "rgba(128, 128, 128, 0.25)"},
-}
+
 
 
 def nav_link(label: str, href: str) -> rx.Component:
@@ -49,8 +40,8 @@ def brand(text_size: str) -> rx.Component:
         rx.hstack(
             rx.image(
                 src="/header_logo.png",
-                width="40px",
-                height="40px",
+                width=theme.NAV_HEIGHT,
+                height=theme.NAV_HEIGHT,
                 object_fit="contain",
                 border_radius="4px",
             ),
@@ -82,7 +73,7 @@ def theme_toggle() -> rx.Component:
         variant="ghost",
         color_scheme="gray",
         size="2",
-        style=ICON_BTN_STYLE,
+        style=theme.ICON_BTN_STYLE,
     )
 
 
@@ -95,7 +86,7 @@ def mobile_menu() -> rx.Component:
                 variant="ghost",
                 color_scheme="gray",
                 size="2",
-                style=ICON_BTN_STYLE,
+                style=theme.ICON_BTN_STYLE,
                 class_name="menu-trigger",
             ),
         ),
@@ -120,7 +111,7 @@ def mobile_menu() -> rx.Component:
 
 def desktop_nav() -> rx.Component:
     return rx.hstack(
-        brand("6"),
+        brand("5"),
         rx.spacer(),
         rx.hstack(
             nav_link("Plan", "/plan"),
@@ -132,12 +123,7 @@ def desktop_nav() -> rx.Component:
         ),
         rx.hstack(
             theme_toggle(),
-            rx.button(
-                "Export to Excel",
-                on_click=PlannerState.export_to_excel,
-                color_scheme="blue",
-                size="2",
-            ),
+            #put sign in button herer one day
             spacing="3",
             align_items="center",
         ),
@@ -169,7 +155,7 @@ def navigation_layout(content: rx.Component, full_width: bool = False, zero_gap:
             top="0",
             z_index="100",
             background_color=theme.lighter_aa_blue,
-            border_bottom=f"1px solid {theme.border}" if show_border else "none",
+            border_bottom=f"0.5px solid {theme.border}" if show_border else "none",
             padding_x="16px",
             padding_y="8px",
             width="100%",

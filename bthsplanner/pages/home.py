@@ -1,6 +1,6 @@
 import reflex as rx
 
-from bthsplanner.theme import lighter_aa_blue, gradient, text, border
+from bthsplanner.theme import lighter_aa_blue, gradient, text, border, NAV_HEIGHT
 from bthsplanner.backend import PlannerState
 from bthsplanner.components import (
     navigation_layout,
@@ -46,7 +46,7 @@ def home_page() -> rx.Component:
                 f"linear-gradient(180deg in oklch, {lighter_aa_blue} 0%, {gradient} 70%, {gradient} 100%)",
             ),
             width="100vw",
-            height="calc(100vh - 55px)",
+            height=f"calc(100vh - {NAV_HEIGHT})",
             position="relative",
             overflow="hidden",
         ),

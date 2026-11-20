@@ -2,6 +2,7 @@ import reflex as rx
 
 import bthsplanner.theme as theme
 from bthsplanner.backend import PlannerState
+from bthsplanner.components import export_button
 
 from bthsplanner.components import (
     navigation_layout,
@@ -14,13 +15,22 @@ from .sophomore import sophomore_column
 from .junior import junior_column
 from .senior import senior_column
 
+
+
 @rx.page(route="/plan", title="BTHS Planner - Plan Your Courses", description="Simulate and plan your 4-year high school course schedule at Brooklyn Technical High School.", on_load=[PlannerState.change_tab("Plan"), PlannerState.close_course_details])
 def index() -> rx.Component:
     plan_content = rx.hstack(
+        
         plan_sidebar(),
         rx.box(
             rx.vstack(
-                rx.heading("Course Plan", font_size="30px", color=theme.text),
+                rx.hstack(
+                    rx.heading("Course Plan", font_size="25px", color=theme.text),
+                    rx.spacer(),
+                    export_button(),
+                    align_items="center",
+                    width="100%",
+                ),
                 rx.cond(
                     PlannerState.major_note != "",
                     rx.callout(rx.text(PlannerState.major_note, font_size="16px"), icon="info", color_scheme="blue"),
