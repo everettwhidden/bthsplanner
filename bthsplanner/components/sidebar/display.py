@@ -60,14 +60,14 @@ def plan_sidebar() -> rx.Component:
                         "here",
                         href="https://www.bths.edu/apps/pages/index.jsp?uREC_ID=222176&type=d&termREC_ID=&pREC_ID=1201473f",
                         is_external=True,
-                        color=theme.text,
+                        color=theme.text_dim,
                         text_decoration="underline",
                     ),
-                    color=theme.text,
-                    size="2",
-                    font_weight="600",
+                    color=theme.text_dim,
+                    font_size="12px",
+                    font_weight="500",
                 ),
-                rx.divider(border_color=theme.border),
+                
                 
 
                 sidebar_section_title("Middle school credits"),
@@ -76,7 +76,6 @@ def plan_sidebar() -> rx.Component:
                 pre_credit_checkbox("US History"),
                 pre_credit_checkbox("Biology/Living Environment"),
                 pre_language_checkbox(),
-                rx.divider(border_color=theme.border),
                 
                 sidebar_section_title("Legend"),
                 legend_list(),
@@ -103,12 +102,12 @@ def plan_sidebar() -> rx.Component:
         # width lives in style.css so it can change per screen size.
         # ends up as "plan-sidebar auto" / "plan-sidebar open" / "plan-sidebar closed"
         class_name="plan-sidebar " + PlannerState.sidebar_mode,
-        height="calc(100vh - 57px)",    # 57px is the nav bar height
+        height=f"calc(100vh - {theme.NAV_HEIGHT})",
         position="sticky",
-        top="57px",
+        top=theme.NAV_HEIGHT,
         align_self="flex-start",
         flex_shrink="0",
         overflow="hidden",
         background_color=theme.lighter_aa_blue,
-        border_right=f"1px solid {theme.border}",
+        border_right=f"0.5px solid {theme.border}",
     )

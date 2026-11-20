@@ -31,7 +31,7 @@ def legend_item(label: str, border_color: str) -> rx.Component:
             label,
             color=theme.text, 
             font_size="13.5px",
-            font_weight="600",
+            font_weight="500",
         ),
         align_items="center",
         spacing="2",
