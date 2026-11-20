@@ -2,13 +2,12 @@ import reflex as rx
 
 import bthsplanner.theme as theme
 from bthsplanner.backend import PlannerState
-from bthsplanner.components import export_button
-
 from bthsplanner.components import (
     navigation_layout,
     plan_sidebar,
     course_detail_modal,
-
+    export_button,
+    options_button,
 )
 from .freshman import freshman_column
 from .sophomore import sophomore_column
@@ -24,11 +23,17 @@ def index() -> rx.Component:
         plan_sidebar(),
         rx.box(
             rx.vstack(
-                rx.hstack(
+                rx.vstack(
                     rx.heading("Course Plan", font_size="25px", color=theme.text),
-                    rx.spacer(),
-                    export_button(),
-                    align_items="center",
+                    # toolbar: sidebar toggle on the left, export on the right
+                    rx.hstack(
+                        options_button(),
+                        rx.spacer(),
+                        export_button(),
+                        align_items="center",
+                        width="100%",
+                    ),
+                    spacing="3",
                     width="100%",
                 ),
                 rx.cond(
@@ -72,13 +77,11 @@ def index() -> rx.Component:
                 align_items="stretch",
             ),
             # these belong on the box, not the vstack
-                        # these belong on the box, not the vstack
             flex="1",
             class_name="plan-main",   # min width set in style.css
             padding_top="32px",       # gap between nav bar and the heading / cards
             padding_bottom="32px",
-            padding_left="20px",      # gap between sidebar and the cards
-            padding_right="20px",
+            padding_x=rx.breakpoints(initial="16px", sm="32px"),
         ),
         align="start",
         spacing="0",

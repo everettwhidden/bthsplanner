@@ -1,7 +1,7 @@
 import reflex as rx
 import bthsplanner.theme as theme
 from bthsplanner.backend import ExploreState, MAJOR_NAMES
-from .sidebar.display import sidebar_toggle_button
+from .sidebar.display import sidebar_close_button
 
 required_courses_labels = ["Major Course", "Required Course"]
 
@@ -246,7 +246,7 @@ def explore_sidebar() -> rx.Component:
                     ),
                     width="100%",
                     align_items="center",
-                    padding_right="44px",   # room for the toggle button
+                    class_name="sidebar-header",   # makes room for the close button on phones, see style.css
                 ),
 
                 # 1. Sort By
@@ -315,23 +315,12 @@ def explore_sidebar() -> rx.Component:
             width="100%",
             height="100%",
         ),
-        # toggle sits inside the sidebar, pinned to its right edge
-        rx.box(
-            sidebar_toggle_button(
-                ExploreState.toggle_filters,
-                open_icon="panel-left-close",
-                closed_icon="funnel",
-            ),
-            position="absolute",
-            top="12px",
-            right="5.5px", #sidebar width / button width = 44px/33px = 5.5
-            z_index="20",
-        ),
+        sidebar_close_button(ExploreState.toggle_filters),
         # width lives in style.css so it can change per screen size
         class_name="explore-sidebar " + ExploreState.filters_mode,
-        height="calc(100vh - 57px)",    # 57px is the nav bar height
+        height=f"calc(100vh - {theme.NAV_HEIGHT})",
         position="sticky",
-        top="57px",
+        top=theme.NAV_HEIGHT,
         align_self="flex-start",
         flex_shrink="0",
         overflow="hidden",

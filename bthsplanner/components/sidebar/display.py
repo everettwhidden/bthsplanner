@@ -16,33 +16,28 @@ def sidebar_section_title(label: str) -> rx.Component:
     return rx.text(label, font_weight="bold", color=theme.text, font_size="18px")
 
 
-def sidebar_toggle_button(
-    on_toggle,
-    open_icon: str = "panel-left-close",
-    closed_icon: str = "panel-left-open",
-) -> rx.Component:
-    # shared by the plan and explore sidebars, each passes its own handler and icons.
-    # both icons always render, style.css hides whichever one doesn't apply
-    return rx.icon_button(
-        rx.fragment(
-            rx.icon(open_icon, size=20, class_name="sidebar-icon-close"),
-            rx.icon(closed_icon, size=20, class_name="sidebar-icon-open"),
+def sidebar_close_button(on_close) -> rx.Component:
+    # only shows on phones, where the open sidebar covers the toolbar button (see style.css)
+    return rx.box(
+        rx.icon_button(
+            rx.icon("x", size=20),
+            on_click=on_close,
+            variant="ghost",
+            color_scheme="gray",
+            size="2",
+            style={
+                "cursor": "pointer",
+                "color": theme.text,
+                "background_color": "transparent",
+                "margin": "0 !important",
+                "_hover": {"background_color": "rgba(128, 128, 128, 0.25)"},
+            },
         ),
-        on_click=on_toggle,
-        variant="ghost",
-        color_scheme="gray",
-        size="2",
-        style={
-            "cursor": "pointer",
-            "color": theme.text,
-            "background_color": "transparent",
-            "border": "none",
-            "box_shadow": "none",
-            "outline": "none",
-            "border_radius": "0.5rem",
-            "margin": "0 !important",
-            "_hover": {"background_color": "rgba(128, 128, 128, 0.25)"},
-        },
+        class_name="sidebar-close",
+        position="absolute",
+        top="12px",
+        right="12px",
+        z_index="20",
     )
 
 
@@ -52,7 +47,7 @@ def plan_sidebar() -> rx.Component:
         rx.box(
             rx.vstack(
                 sidebar_section_title("Major selection"),
-                
+
                 styled_select(MAJORS, PlannerState.major, PlannerState.change_major, "15px", "100%"),
                 rx.text(
                     "View majors ",
@@ -67,8 +62,6 @@ def plan_sidebar() -> rx.Component:
                     font_size="12px",
                     font_weight="500",
                 ),
-                
-                
 
                 sidebar_section_title("Middle school credits"),
                 pre_credit_checkbox("Algebra I"),
@@ -76,7 +69,7 @@ def plan_sidebar() -> rx.Component:
                 pre_credit_checkbox("US History"),
                 pre_credit_checkbox("Biology/Living Environment"),
                 pre_language_checkbox(),
-                
+
                 sidebar_section_title("Legend"),
                 legend_list(),
                 align_items="start",
@@ -91,14 +84,7 @@ def plan_sidebar() -> rx.Component:
             width="100%",
             height="100%",
         ),
-        # toggle sits inside the sidebar, pinned to its right edge
-        rx.box(
-            sidebar_toggle_button(PlannerState.toggle_sidebar),
-            position="absolute",
-            top="12px",
-            right="5.5px",
-            z_index="20",
-        ),
+        sidebar_close_button(PlannerState.toggle_sidebar),
         # width lives in style.css so it can change per screen size.
         # ends up as "plan-sidebar auto" / "plan-sidebar open" / "plan-sidebar closed"
         class_name="plan-sidebar " + PlannerState.sidebar_mode,

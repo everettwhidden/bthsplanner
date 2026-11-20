@@ -3,6 +3,7 @@ import reflex as rx
 import bthsplanner.theme as theme
 from bthsplanner.backend import DropdownOptions, PlannerState
 from bthsplanner.components import (
+    year_stats,
     course_card,
     elective_card,
     dropdown_card,
@@ -15,16 +16,7 @@ def freshman_column():
     return (
         rx.vstack(
         rx.heading("Freshman", size="5", margin_bottom="2px", color=theme.text),
-        rx.hstack(
-            rx.text(PlannerState.freshman_course_count.to(str) + " courses", font_size="13px", color=theme.text, font_weight = "500"),
-            rx.text(PlannerState.freshman_periods.to(str) + "/10 periods", font_size="13px", color=theme.text, font_weight = "500"),
-            rx.text(PlannerState.freshman_ap_count.to(str) + "/3 APs", font_size="13px", color=rx.cond(PlannerState.freshman_ap_count >= 3, "#f87171", theme.text), font_weight = "500"),
-            width="95%",
-            justify="between",
-            wrap="wrap",
-            spacing="2",
-            margin_bottom="10px"
-        ),
+        year_stats(PlannerState.freshman_periods, PlannerState.freshman_ap_count),
 
         rx.tooltip(
             course_card("English", "English 9"),

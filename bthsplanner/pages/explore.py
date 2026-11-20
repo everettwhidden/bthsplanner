@@ -6,7 +6,8 @@ from bthsplanner.components import (
     navigation_layout,
     course_detail_modal,
     course_detail_panel,
-    explore_sidebar
+    explore_sidebar,
+    filters_button,
 )
 def meta_badge(content) -> rx.Component:
     # all card badges share one gray style
@@ -16,16 +17,24 @@ def meta_badge(content) -> rx.Component:
 def explore_page() -> rx.Component:
     explore_main = rx.vstack(
         rx.heading("Explore Courses", font_size="30px", margin_bottom="8px", color=theme.text),
-        rx.input(
-            placeholder="Search titles, descriptions or keywords...",
-            on_change=ExploreState.set_explore_search_query,
-            value=ExploreState.explore_search_query,
+        # toolbar: filters toggle next to the search bar
+        rx.hstack(
+            filters_button(),
+            rx.input(
+                placeholder="Search titles, descriptions or keywords...",
+                on_change=ExploreState.set_explore_search_query,
+                value=ExploreState.explore_search_query,
+                flex="1",
+                size="3",
+                background_color=theme.lighter_aa_blue,
+                class_name="search-bar",   # border removed in style.css
+            ),
+            align_items="center",
+            spacing="3",
             width="100%",
             max_width="800px",
             margin_top="12px",
             margin_bottom="10px",
-            size="3",
-            background_color=theme.lighter_aa_blue,
         ),
 
         rx.text(
@@ -80,7 +89,7 @@ def explore_page() -> rx.Component:
                     ),
                     on_click=PlannerState.open_explore_course(course["name"]),
                     class_name="explore-card",
-                    border=f"1px solid {theme.border}",
+                    border=f"0.5px solid {theme.border}",
                     border_radius="12px",
                     padding="24px",
                     padding_top = "15px",
@@ -129,7 +138,7 @@ def explore_page() -> rx.Component:
             flex="1",
             class_name="explore-main",   # min width set in style.css
             padding_x=rx.breakpoints(initial="16px", sm="32px"),
-            padding_y="25px",
+            padding_y="32px",
         ),
         align="start",
         spacing="0",

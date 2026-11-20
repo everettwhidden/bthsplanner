@@ -72,6 +72,14 @@ class ExploreState(rx.State):
         )
 
     @rx.var
+    def active_filter_count(self) -> int:
+        # sort order isn't a filter, so it doesn't count
+        return (
+            len(self.selected_grades) + len(self.selected_majors) + len(self.selected_filters)
+            + len(self.selected_period_length) + len(self.selected_semesters)
+        )
+
+    @rx.var
     def explore_catalog_count(self) -> int:
         return len(self.explore_catalog)
 

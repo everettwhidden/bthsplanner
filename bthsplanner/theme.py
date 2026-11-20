@@ -6,7 +6,7 @@ border = "var(--border)"
 gradient = "var(--gradient)"
 year_box = {
     "background_color": lighter_aa_blue,
-    "border": f"0px solid {border}",
+    "border": f"0.5px solid {border}",
     "border_radius": "11px",
     "padding": "10px",
 }
@@ -26,4 +26,4 @@ ICON_BTN_STYLE = {
     "_hover": {"background_color": "rgba(128, 128, 128, 0.25)"},
 }
 
-NAV_HEIGHT = "35px"
+NAV_HEIGHT = "var(--nav_height)"

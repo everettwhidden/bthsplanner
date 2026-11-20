@@ -1,25 +1,40 @@
-/* Global body layout colors */
+/* =============================== base =============================== */
+
 body {
     background-color: var(--illini-blue);
     color: var(--text);
     font-family: system-ui, -apple-system, sans-serif;
 }
 
-/* Outer separation constraint */
+/* reserve scrollbar space so pages don't shift between short and tall */
+html {
+    scrollbar-gutter: stable;
+}
+
+/* radix pads body when a dropdown/modal opens, the gutter already covers it */
+html body[data-scroll-locked] {
+    margin-right: 0 !important;
+    padding-right: 0 !important;
+}
+
+
+/* =========================== course cards =========================== */
+
 .card-spacing-wrapper {
     margin-bottom: 0px !important;
     display: block;
     width: 100%;
 }
 
-/* Shared container layout for BOTH static cards and dropdown wrappers */
-.course-card, .dropdown-card-wrapper {
+/* shared by static cards and dropdown cards */
+.course-card,
+.dropdown-card-wrapper {
     box-sizing: border-box;
     background-color: var(--illini-blue);
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 10px 14px;
-    min-height: 72px;             /* locks the outer frame sizes to match */
+    min-height: 72px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -31,13 +46,12 @@ body {
     padding-right: 44px;
 }
 
-/* lift + blue border when hovering over cards/dropdowns */
-.course-card:hover, .dropdown-card-wrapper:hover {
+.course-card:hover,
+.dropdown-card-wrapper:hover {
     transform: translateY(-2px);
     border-color: #4683e5;
 }
 
-/* Label text layout alignment */
 .card-label {
     font-size: 13px;
     color: var(--text);
@@ -47,7 +61,6 @@ body {
     letter-spacing: 0.5px;
 }
 
-/* Text styles for static course titles */
 .card-title {
     font-size: 15px;
     color: var(--text);
@@ -55,52 +68,53 @@ body {
     line-height: 1.2;
 }
 
-/* Custom Dropdown Select tuning over ghost variant */
+
+/* ============================ dropdowns ============================ */
+
 .reflex-dropdown-select {
     width: 100% !important;
     margin: 0 !important;
     cursor: pointer;
-
-    /* typography, matches the static card titles */
     font-family: system-ui, -apple-system, sans-serif !important;
     font-size: 15px !important;
     font-weight: 600 !important;
     color: var(--text) !important;
-
-    /* vertical positioning + padding reset */
     padding: 0px 24px 0px 0px !important;
     line-height: 1.2 !important;
     height: auto !important;
-
     -webkit-appearance: none !important;
     -moz-appearance: none !important;
     appearance: none !important;
 }
 
-
-
 .lang-select-bold {
     --font-weight-regular: 700 !important;
 }
 
-/* Overall popup menu container */
+/* popup menu */
 .rt-SelectContent {
-    font-size: 16px !important;      /* bumps text size for all options */
+    font-size: 16px !important;
     min-width: 180px !important;
-    max-width: 280px !important;     /* makes the popup wider */
+    max-width: 280px !important;
 }
 
-/* Each individual option row inside the popup */
+/* options in the popup, rows grow and wrap with long names */
 .rt-SelectItem {
     padding: 10px 22px !important;
     font-size: 16px !important;
-    height: auto !important;          /* let the row grow with its text */
+    height: auto !important;
     min-height: var(--select-item-height, 36px) !important;
     line-height: 1.3 !important;
-    white-space: normal !important;   /* allow wrapping */
+    white-space: normal !important;
 }
 
-/* Force Radix inner value containers to adopt the same style traits */
+.rt-SelectContent .rt-SelectItem:hover,
+.rt-SelectContent .rt-SelectItem[data-highlighted] {
+    background-color: var(--border) !important;
+    color: var(--text) !important;
+}
+
+/* dropdown text inside cards matches the static card titles */
 .dropdown-card-wrapper button,
 .dropdown-card-wrapper span {
     font-family: system-ui, -apple-system, sans-serif !important;
@@ -111,12 +125,13 @@ body {
     margin: 0 !important;
 }
 
+/* arrow stays next to the text */
 .dropdown-card-wrapper .rt-SelectTrigger {
     width: 100%;
     max-width: 100%;
     height: auto;
     text-align: left;
-    justify-content: flex-start;   /* keep the arrow next to the text */
+    justify-content: flex-start;
     gap: 6px;
 }
 
@@ -124,16 +139,7 @@ body {
     white-space: normal;
 }
 
-@media (hover: hover) {
-    /* see-through layer in the text color: lightens in dark mode, darkens in light mode */
-    .dropdown-card-wrapper .rt-SelectTrigger:hover {
-        background-color: color-mix(in srgb, var(--text) 10%, transparent);
-    }
-}
-
-/* ------------------- dropdown select/open focus overrides ------------------- */
-
-/* focused/open select trigger gets a grey border instead of the blue glow */
+/* grey border instead of the blue focus glow */
 .dropdown-card-wrapper .rt-SelectTrigger:focus,
 .dropdown-card-wrapper .rt-SelectTrigger:focus-within,
 .dropdown-card-wrapper .rt-SelectTrigger[data-state="open"] {
@@ -142,309 +148,371 @@ body {
     outline: none !important;
 }
 
-/* hover color inside the open dropdown list */
-.rt-SelectContent .rt-SelectItem:hover,
-.rt-SelectContent .rt-SelectItem[data-highlighted] {
-    background-color: var(--border) !important;
-    color: var(--text) !important;
+/* text-colored tint, lightens in dark mode and darkens in light mode */
+@media (hover: hover) {
+    .dropdown-card-wrapper .rt-SelectTrigger:hover {
+        background-color: color-mix(in srgb, var(--text) 10%, transparent);
+    }
 }
 
-/* ------------------------------ page layout ------------------------------ */
 
-/* reserve scrollbar space so pages don't shift between short and tall */
-html {
-  scrollbar-gutter: stable;
+/* ============================= sidebars =============================
+   plan + explore share these. python sets one of:
+   auto = screen width decides, open = user opened, closed = user closed */
+
+.plan-sidebar,
+.explore-sidebar {
+    width: 280px;
+    transition: width 0.25s ease;
 }
 
-/* radix adds padding/margin to body when a dropdown or modal opens,
-   the gutter already covers it so cancel it */
-html body[data-scroll-locked] {
-  margin-right: 0 !important;
-  padding-right: 0 !important;
+/* closed takes no space, the toolbar button reopens it */
+.plan-sidebar.closed,
+.explore-sidebar.closed {
+    width: 0;
+    border-right-color: transparent !important;
 }
 
-/* explore page cards */
+/* fixed width so content doesn't rewrap while sliding */
+.plan-sidebar-inner,
+.explore-sidebar-inner {
+    width: 280px;
+}
+
+.sidebar-content {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.2s ease;
+}
+
+.closed .sidebar-content {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* close button inside the sidebar, phones only (see small screens) */
+.sidebar-close {
+    display: none;
+}
+
+.plan-main,
+.explore-main {
+    min-width: 0;
+}
+
+
+/* ========================== toolbar buttons ========================== */
+
+.toolbar-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    background-color: var(--lighter-aa-blue);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* grey mixed into the button color, same as the explore cards */
+.toolbar-btn:hover {
+    background-color: color-mix(in srgb, var(--lighter-aa-blue) 88%, grey 12%);
+}
+
+/* match the search bar height on explore */
+.explore-main .toolbar-btn {
+    height: 40px;
+}
+
+/* sidebar toggle looks pressed while its sidebar is open (auto = open on desktop) */
+.plan-sidebar.open + .plan-main .sidebar-btn,
+.plan-sidebar.auto + .plan-main .sidebar-btn,
+.explore-sidebar.open + .explore-main .sidebar-btn,
+.explore-sidebar.auto + .explore-main .sidebar-btn {
+    background-color: color-mix(in srgb, var(--lighter-aa-blue) 80%, grey 20%);
+}
+
+/* filters are on, same blue as the nav underline */
+.toolbar-btn.has-filters {
+    color: #3b82f6;
+}
+
+/* explore search bar: no border at rest, blue glow while typing.
+   radix draws its border as an inset shadow and focus as an outline */
+.search-bar {
+    box-shadow: none !important;
+    transition: box-shadow 0.15s ease;
+}
+
+.search-bar:focus-within {
+    outline: none !important;
+    box-shadow: 0 0 0 0.5px rgba(59, 130, 246, 0.7) !important;
+}
+
+/* radix can also outline the inner input, kill it so there's only one ring */
+.search-bar input:focus,
+.search-bar input:focus-visible {
+    outline: none !important;
+}
+
+
+/* ============================ explore page ============================ */
+
 .explore-card {
     --card-bg: var(--lighter-aa-blue);
     background-color: var(--card-bg);
     cursor: pointer;
 }
 
-/* mixes a bit of grey into the card color, works in light and dark */
 .explore-card:hover {
     --card-bg: color-mix(in srgb, var(--lighter-aa-blue) 88%, grey 12%);
 }
 
-/* ------------------------- mobile nav menu ------------------------- */
-
-@keyframes menu-pop-in {
-  from { opacity: 0; transform: scale(0.85) translateY(-8px); filter: blur(6px); }
-  to   { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
-}
-
-@keyframes menu-pop-out {
-  from { opacity: 1; transform: scale(1); }
-  to   { opacity: 0; transform: scale(0.95) translateY(-4px); }
-}
-
-@keyframes menu-item-in {
-  from { opacity: 0; transform: translateX(12px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  /* grow out of the button instead of the center */
-  .mobile-menu {
-    transform-origin: var(--radix-dropdown-menu-content-transform-origin);
-  }
-
-  .mobile-menu[data-state="open"] {
-    animation: menu-pop-in 280ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .mobile-menu[data-state="closed"] {
-    animation: menu-pop-out 140ms ease-in forwards;
-  }
-
-  /* items slide in one after another (child 4 is the divider) */
-  .mobile-menu[data-state="open"] [role="menuitem"] {
-    animation: menu-item-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  .mobile-menu [role="menuitem"]:nth-child(1) { animation-delay: 40ms; }
-  .mobile-menu [role="menuitem"]:nth-child(2) { animation-delay: 80ms; }
-  .mobile-menu [role="menuitem"]:nth-child(3) { animation-delay: 120ms; }
-  .mobile-menu [role="menuitem"]:nth-child(5) { animation-delay: 160ms; }
-
-  /* spin the hamburger while open */
-  .menu-trigger svg {
-    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .menu-trigger[data-state="open"] svg {
-    transform: rotate(90deg);
-  }
-}
-
-/* the dropdown itself */
-.mobile-menu {
-  background-color: var(--lighter-aa-blue);
-  box-shadow: none;
-  border: 1px solid var(--border);
-}
-
-.mobile-menu [role="menuitem"] {
-  height: 60px;
-  font-size: 20px;
-  padding: 0 20px;
-  gap: 12px;
-  color: var(--text);
-}
-
-.mobile-menu [role="menuitem"] svg {
-  width: 22px;
-  height: 22px;
-}
-
-/* item under the mouse/finger */
-.mobile-menu [role="menuitem"][data-highlighted] {
-  background-color: rgba(128, 128, 128, 0.15);
-  color: var(--text);
-}
-
-/* breathing room at the top/bottom of the list */
-.mobile-menu .rt-DropdownMenuViewport {
-  padding: 12px 6px;
-}
-
-/* more space around the divider line */
-.mobile-menu [role="separator"] {
-  margin: 10px 12px;
-  background-color: var(--border);
-}
-
-/* ------------------------------ sidebars ------------------------------ */
-
-/* plan + explore share the same rules. the python sets one of three classes:
-   auto   = nobody has clicked the toggle yet, screen width decides (see @media below)
-   open   = user opened it
-   closed = user closed it */
-.plan-sidebar,
-.explore-sidebar {
-  width: 280px;
-  transition: width 0.25s ease;
-}
-.plan-sidebar.closed,
-.explore-sidebar.closed {
-  width: 44px;
-}
-
-/* fixed so it doesn't rewrap while sliding */
-.plan-sidebar-inner,
-.explore-sidebar-inner {
-  width: 280px;
-}
-
-/* content fades out when collapsed */
-.sidebar-content {
-  opacity: 1;
-  pointer-events: auto;
-  transition: opacity 0.2s ease;
-}
-.closed > .sidebar-content {
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* toggle button shows the icon for whatever clicking it will do */
-.sidebar-icon-open { display: none; }
-.closed .sidebar-icon-open { display: block; }
-.closed .sidebar-icon-close { display: none; }
-
-/* normal behavior: main content shrinks to fit next to the sidebar */
-.plan-main,
-.explore-main {
-  min-width: 0;
-}
-
-/* explore course grid, as many 300px+ columns as fit */
+/* as many 300px+ columns as fit */
 .explore-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
 }
 
-/* course details panel on the explore page, parked off the right edge until opened */
+/* course details panel, parked off the right edge until opened */
 .detail-panel {
-  position: fixed;
-  top: 57px;              /* nav bar height */
-  right: 0;
-  bottom: 0;
-  width: 480px;
-  z-index: 90;            /* under the nav bar (100) */
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 16px 24px 32px;
-  background-color: var(--lighter-aa-blue);
-  border-left: 1px solid var(--border);
-  transform: translateX(100%);
-  visibility: hidden;
-  /* wait for the slide out to finish before hiding */
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.3s;
+    position: fixed;
+    top: var(--nav_height);
+    right: 0;
+    bottom: 0;
+    width: 480px;
+    z-index: 90;    /* under the nav bar (100) */
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 16px 24px 32px;
+    background-color: var(--lighter-aa-blue);
+    border-left: 1px solid var(--border);
+    transform: translateX(100%);
+    visibility: hidden;
+    /* hide only after the slide out finishes */
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.3s;
 }
 
 .detail-panel.open {
-  transform: translateX(0);
-  visibility: visible;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
 }
 
-/* ------------------------- small screens (<= 600px) -------------------------
-   same number as SIDEBAR_BREAKPOINT in state.py */
-@media (max-width: 600px) {
-  /* auto = collapsed on small screens, same look as .closed */
-  .plan-sidebar.auto,
-  .explore-sidebar.auto {
-    width:44px;
-  }
-  .auto > .sidebar-content {
-    opacity: 0;
-    pointer-events: none;
-  }
-  .auto .sidebar-icon-open { display: block; }
-  .auto .sidebar-icon-close { display: none; }
 
-  /* an open sidebar takes the whole screen and the main content keeps
-     its width so it gets pushed off instead of squished */
-  .plan-sidebar.open,
-  .explore-sidebar.open {
-    width: 100vw;
-  }
-  .plan-sidebar-inner,
-  .explore-sidebar-inner {
-    width: 100vw;
-  }
-  .plan-main,
-  .explore-main {
-    min-width: calc(100vw - 44px);
-  }
+/* ========================== mobile nav menu ========================== */
 
-  /* one course per row */
-  .explore-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  /* details panel covers the whole screen */
-  .detail-panel {
-    width: 100vw;
-    border-left: none;
-  }
-
-  /* lock the page while a full-screen sidebar or the details panel is open.
-     html only, locking body too breaks the sticky sidebar */
-  html:has(.plan-sidebar.open),
-  html:has(.explore-sidebar.open),
-  html:has(.detail-panel.open) {
-    overflow: hidden;
-  }
+@keyframes menu-pop-in {
+    from { opacity: 0; transform: scale(0.85) translateY(-8px); filter: blur(6px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
 }
 
-/* ------------------------------ hover tooltip ------------------------------ */
+@keyframes menu-pop-out {
+    from { opacity: 1; transform: scale(1); }
+    to   { opacity: 0; transform: scale(0.95) translateY(-4px); }
+}
 
-/* dark tooltip in both modes instead of radix's inverted gray */
+@keyframes menu-item-in {
+    from { opacity: 0; transform: translateX(12px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+.mobile-menu {
+    background-color: var(--lighter-aa-blue);
+    box-shadow: none;
+    border: 1px solid var(--border);
+}
+
+.mobile-menu .rt-DropdownMenuViewport {
+    padding: 12px 6px;
+}
+
+.mobile-menu [role="menuitem"] {
+    height: 60px;
+    font-size: 20px;
+    padding: 0 20px;
+    gap: 12px;
+    color: var(--text);
+}
+
+.mobile-menu [role="menuitem"] svg {
+    width: 22px;
+    height: 22px;
+}
+
+.mobile-menu [role="menuitem"][data-highlighted] {
+    background-color: rgba(128, 128, 128, 0.15);
+    color: var(--text);
+}
+
+.mobile-menu [role="separator"] {
+    margin: 10px 12px;
+    background-color: var(--border);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* grow out of the button, not the center */
+    .mobile-menu {
+        transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+    }
+
+    .mobile-menu[data-state="open"] {
+        animation: menu-pop-in 280ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mobile-menu[data-state="closed"] {
+        animation: menu-pop-out 140ms ease-in forwards;
+    }
+
+    /* items slide in one by one (child 4 is the divider) */
+    .mobile-menu[data-state="open"] [role="menuitem"] {
+        animation: menu-item-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .mobile-menu [role="menuitem"]:nth-child(1) { animation-delay: 40ms; }
+    .mobile-menu [role="menuitem"]:nth-child(2) { animation-delay: 80ms; }
+    .mobile-menu [role="menuitem"]:nth-child(3) { animation-delay: 120ms; }
+    .mobile-menu [role="menuitem"]:nth-child(5) { animation-delay: 160ms; }
+
+    /* hamburger spins while open */
+    .menu-trigger svg {
+        transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .menu-trigger[data-state="open"] svg {
+        transform: rotate(90deg);
+    }
+}
+
+
+/* ============================== tooltip ============================== */
+
+/* dark in both modes instead of radix's inverted gray */
 .rt-TooltipContent {
-  background-color: var(--hover_color) !important;
-  border: none;
+    background-color: var(--hover_color) !important;
+    border: none;
 }
 
 .rt-TooltipText {
-  color: #ffffff !important;   /* --hover_color is dark in both modes, so white always works */
+    color: #ffffff !important;
 }
 
-/* the little arrow is an svg, so it uses fill instead of background */
+/* arrow is an svg, so fill instead of background */
 .rt-TooltipArrow {
-  fill: var(--hover_color) !important;
+    fill: var(--hover_color) !important;
 }
 
-/* --------------------------- light / dark mode --------------------------- */
 
-/* dark is the default look */
+/* ===================== small screens (<= 600px) =====================
+   same number as SIDEBAR_BREAKPOINT in state.py */
+
+@media (max-width: 600px) {
+    /* auto = collapsed, same as closed */
+    .plan-sidebar.auto,
+    .explore-sidebar.auto {
+        width: 0;
+        border-right-color: transparent !important;
+    }
+
+    .auto .sidebar-content {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    /* auto is closed here, so no pressed look */
+    .plan-sidebar.auto + .plan-main .sidebar-btn,
+    .explore-sidebar.auto + .explore-main .sidebar-btn {
+        background-color: var(--lighter-aa-blue);
+    }
+
+    /* open sidebar is full screen and covers the toolbar, so it needs its own close button */
+    .sidebar-close {
+        display: block;
+    }
+
+    /* keep the header clear of the close button */
+    .sidebar-header {
+        padding-right: 44px;
+    }
+
+    /* open sidebar is full screen, content keeps its width and gets pushed off */
+    .plan-sidebar.open,
+    .explore-sidebar.open,
+    .plan-sidebar-inner,
+    .explore-sidebar-inner {
+        width: 100vw;
+    }
+
+    .plan-main,
+    .explore-main {
+        min-width: 100vw;
+    }
+
+    .explore-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .detail-panel {
+        width: 100vw;
+        border-left: none;
+    }
+
+    /* lock scrolling under full-screen panels. html only, locking body breaks the sticky sidebar */
+    html:has(.plan-sidebar.open),
+    html:has(.explore-sidebar.open),
+    html:has(.detail-panel.open) {
+        overflow: hidden;
+    }
+}
+
+
+/* ========================= light / dark mode ========================= */
+
 :root, .dark {
-  --illini-blue: #16171a;
-  --lighter-aa-blue: #1e1e22;
-  --text: #fafafa;
-  --text-dim: rgb(220, 220, 220);
-  --border: #363a44;
-  --english_color : rgb(235, 192, 0);
-  --history_color :  #640cf1;
-  --science_color : rgb(0, 171, 46);
-  --math_color : rgb(0, 121, 249);
-  --lang_color : rgb(233, 97, 0);
-  --req_courses : rgb(210, 17, 91);
-  --elective_color : rgb(0, 224, 236);
-  --gym_lunch_color : #5e5e5e;
-  --gradient : #1D40AE;
-  --hover_color : #383838;
+    --illini-blue: #16171a;
+    --lighter-aa-blue: #1e1e22;
+    --text: #fafafa;
+    --text-dim: rgb(220, 220, 220);
+    --border: #363a44;
+    --english_color: rgb(235, 192, 0);
+    --history_color: #640cf1;
+    --science_color: rgb(0, 171, 46);
+    --math_color: rgb(0, 121, 249);
+    --lang_color: rgb(233, 97, 0);
+    --req_courses: rgb(210, 17, 91);
+    --elective_color: rgb(0, 224, 236);
+    --gym_lunch_color: #5e5e5e;
+    --gradient: #1D40AE;
+    --hover_color: #383838;
+    --nav_height : 35px;
 }
 
 .light {
-  --illini-blue: #f8f8f8;
-  --lighter-aa-blue: #ffffff;
-  --text: #050505;
-  --text-dim: rgb(35, 36, 39);
-  --border: #e2e5ee;
-  --english_color : rgb(234, 194, 17);
-  --history_color :  #a53effdb;
-  --science_color : rgb(41, 210, 86);
-  --math_color : rgb(7, 127, 255);
-  --lang_color : rgb(237, 119, 23);
-  --req_courses : rgb(205, 16, 88);
-  --elective_color : rgb(34, 195, 203);
-  --gym_lunch_color : #6b6767a3;
-  --gradient : #3C81F6;
-  --hover_color : #1e1e1e;
+    --illini-blue: #f8f8f8;
+    --lighter-aa-blue: #ffffff;
+    --text: #050505;
+    --text-dim: rgb(35, 36, 39);
+    --border: #e2e5ee;
+    --english_color: rgb(234, 194, 17);
+    --history_color: #a53effdb;
+    --science_color: rgb(41, 210, 86);
+    --math_color: rgb(7, 127, 255);
+    --lang_color: rgb(237, 119, 23);
+    --req_courses: rgb(205, 16, 88);
+    --elective_color: rgb(34, 195, 203);
+    --gym_lunch_color: #6b6767a3;
+    --gradient: #3C81F6;
+    --hover_color: #1e1e1e;
+    --nav_height : 35px;
 }
+    
 
-/* theme swap is instant (0s). bump these up if you want it to fade */
+/* theme swap is instant, raise the 0s to fade */
 * {
-  transition: background-color 0s ease, color 0s ease, border-color 0s ease;
+    transition: background-color 0s ease, color 0s ease, border-color 0s ease;
 }
