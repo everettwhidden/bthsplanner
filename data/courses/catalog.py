@@ -24,7 +24,9 @@ COURSE_CATALOG = {
         "credits": 1.0,
         "is_elective": True,
         "grades" : ["Freshman", "Junior", "Senior"],
-        "color" : science_color
+        "color" : science_color,
+        "fields" : ["bio_med"],
+        "adjacent_fields" : []
     },
     "AP Business with Personal Finance": {
         "description": "This course introduces students to core business principles and personal financial literacy, covering topics such as entrepreneurship, marketing, economics, budgeting, credit, investing, and financial planning. It prepares students for the AP exam while building practical skills for managing personal finances.",
@@ -39,7 +41,7 @@ COURSE_CATALOG = {
         "credits": 1.0,
         "is_elective": False,
         "grades": ["Junior", "Senior"],
-        "color" : math_color
+        "color" : math_color,
     },
     "AP Calculus BC": {
         "description": "This fast-paced, double-period course covers everything in AB Calculus plus additional integration techniques, sequences and series (including Taylor and Maclaurin series), and polar, parametric, and vector-valued functions. It corresponds to a full year of college calculus and is the accelerated math track for students moving on to Multivariable Calculus or Linear Algebra senior year.",
@@ -57,7 +59,8 @@ COURSE_CATALOG = {
         "credits": 1.0,
         "is_elective": True,
         "grades": ["Junior", "Senior"],
-        
+        "fields" : ["bio_med"],
+        "adjacent_fields" : ["engineering", "physics"],
     },
     "AP Chinese Language & Culture": {
         "description": "A rigorous, college-level immersion course designed to hone interpersonal, interpretive, and presentational communication skills in Mandarin. Students engage with authentic audio, visual, and written materials to explore contemporary societal issues, global challenges, and deep-rooted cultural values.",
@@ -81,7 +84,9 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": True,
-        "grades": ["Junior"]
+        "grades": ["Junior"],
+        "fields" : ["cs"],
+        "adjacent_fields" : ["math", "engineering", "physics"]
     },
     "AP Computer Science Principles": {
         "description": "This required underclassman course introduces the big ideas of computer science, including creative development, data and information, algorithms, computing systems, and the internet, alongside the social and ethical implications of computing. Using a block-based/visual language such as Snap!, students build programs, work with data, and complete a create performance task, laying the groundwork for later programming coursework and the AP CSP exam.",
@@ -97,6 +102,8 @@ COURSE_CATALOG = {
         "credits": 1.0,
         "is_elective": True,
         "grades": ["Junior", "Senior"],
+        "fields" : ["cs"],
+        "adjacent_fields" : ["math", "engineering"]
     },
     "AP English Language & Composition": {
         "description": "This college-level course focuses on rhetorical analysis and argumentative writing, primarily through nonfiction texts, speeches, and essays. Students practice synthesizing multiple sources, analyzing an author's rhetorical choices, and constructing their own persuasive, evidence-based essays under timed conditions in preparation for the AP exam.",
@@ -119,7 +126,9 @@ COURSE_CATALOG = {
         "periods": 2,
         "credits": 1.0,
         "is_elective": True,
-        "grades": ["Junior", "Senior"]
+        "grades": ["Junior", "Senior"],
+        "fields" : [],
+        "adjacent_fields" : ["bio_med", "law"]
     },
     "AP European History": {
         "description": "This college-level course surveys European political, economic, social, and intellectual history from roughly 1450 to the present, examining developments such as the Renaissance, Reformation, Enlightenment, industrialization, and the World Wars. Students practice document-based and long-essay historical argumentation in preparation for the AP exam.",
@@ -172,7 +181,8 @@ COURSE_CATALOG = {
         "credits": 2.0,
         "is_elective": True,
         "available_grades" : ["Senior"],
-        "color" : history_color
+        "color" : history_color,
+ 
     },
     "AP Physics C: Electricity & Magnetism": {
         "description": "This calculus-based, double-period senior course covers the AP Physics C: Mechanics curriculum during the first semester, and the AP Physics C: Electricity & Magnetism curriculum during the second semester. The E&M curriculum covers electrostatics, conductors and capacitors, dielectrics, DC and RC circuits, magnetic fields, and electromagnetic induction. This course corresponds to a first and second-semester calculus-based college physics course. This course is viewed as the gold standard for students looking to go into engineering. Seats are limited, with physics majors getting automatic priority seating and very few non-physics major spots available.",
@@ -186,7 +196,9 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": True,
-        "available_grades" : ["Senior"]
+        "available_grades" : ["Senior"],
+        "fields" : ["physics", "engineering"],
+        "adjacent_fields" : ["math", "bio_med"]
     },
     "AP Physics I": {
         "description": "This algebra-based, double-period, college-level course covers Newtonian mechanics in depth, including kinematics, dynamics, circular motion and gravitation, energy, momentum, simple harmonic motion, torque and rotational motion, and an introduction to fluid mechanics. The course is inquiry-based, with students designing and running their own lab investigations to build and test physical models.",

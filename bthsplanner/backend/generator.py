@@ -26,7 +26,7 @@ if __name__ == "__main__":
     goals = {
         
         "field" : "engineering",
-        "target_courses" : ["AP Computer Science Applications", "AP Calculus BC"],
+        "target_courses" : ["AP Physics C: Mechanics"],
         "ap_intensity" : "high"
     }
-    print(score("AP Computer Science Applications", goals))
+    print(score("AP Physics C: Mechanics", goals))
