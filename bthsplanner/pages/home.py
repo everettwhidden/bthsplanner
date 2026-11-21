@@ -55,7 +55,7 @@ def mobile_extras() -> rx.Component:
             stat(str(MAJOR_COUNT), "majors"),
             rx.cond(
                 HomeState.student_count != "",
-                stat(HomeState.student_count, "plans"),
+                stat(HomeState.student_count, "users"),
             ),
             width="100%",
             justify="between",
