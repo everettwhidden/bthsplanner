@@ -449,6 +449,100 @@ body:has(.explore-sidebar.auto) .top-nav::before {
 }
 
 
+/* ========================== phone home page ==========================
+   only shows under 768px (see the media query). desktop keeps the old hero */
+
+.home-mobile-hero,
+.home-mobile-extras {
+    display: none !important;
+}
+
+.home-mobile-hero {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    background: linear-gradient(180deg in oklch, var(--illini-blue) 0%, var(--gradient) 70%, var(--gradient) 100%);
+}
+
+.home-hero-text {
+    position: absolute;
+    top: 64px;
+    left: 24px;
+    right: 24px;
+    z-index: 1;
+}
+
+.home-phrase {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--text);   /* top of the gradient is the page color, so follow the theme */
+    max-width: 280px;
+}
+
+.home-go-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--illini-blue);   /* flips with the theme like the phrase */
+    background-color: var(--text);
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+/* always the full screen width, height follows the image's shape */
+.home-building {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    max-width: none;
+}
+
+.home-scroll-hint {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    opacity: 0.7;
+    z-index: 1;
+}
+
+.home-mobile-extras {
+    padding: 28px 18px 8px;
+}
+
+.home-stat-num {
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--text);
+}
+
+.home-stat-label {
+    font-size: 12px;
+    color: var(--text-dim);
+}
+
+.home-section-label {
+    font-size: 13px;
+    color: var(--text-dim);
+}
+
+.home-explore-btn {
+    width: 100%;
+    justify-content: center;
+    height: 44px;
+}
+
+
 /* ============================ page titles ============================
    the nav underline (desktop) or bottom tabs (phones) already show the page,
    so the title is hidden but kept for screen readers and search engines */
@@ -535,6 +629,42 @@ body:has(.explore-sidebar.auto) .top-nav::before {
 /* phones and small tablets (under 768px): bottom tabs, compact toolbar.
    matches reflex's sm breakpoint the nav uses in navigation.py */
 @media (max-width: 47.99em) {
+    /* phone home: new hero + extras, old hero hidden */
+    .home-desktop-hero {
+        display: none !important;
+    }
+
+    .home-mobile-hero {
+        display: block !important;
+        height: calc(100vh - var(--nav_height) - var(--tabs_height) - var(--tabs_bottom_gap));
+    }
+
+    .home-mobile-extras {
+        display: flex !important;
+    }
+
+    /* about reads like a paragraph on phones, contact stays centered */
+    .home-about {
+        padding: 28px 18px 32px !important;
+    }
+
+    .home-about-title {
+        align-self: stretch;
+        text-align: left;
+        font-size: 18px !important;
+        margin-bottom: 0 !important;
+    }
+
+    .home-about-text {
+        align-self: stretch;
+        text-align: left !important;
+        font-size: 13px !important;
+        font-weight: 400 !important;
+        line-height: 1.6 !important;
+        color: var(--text-dim);
+        margin-bottom: 0 !important;
+    }
+
     .bottom-tabs {
         display: flex;
     }

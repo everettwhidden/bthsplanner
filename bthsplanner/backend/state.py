@@ -550,6 +550,11 @@ class PlannerState(rx.State):
             callback=PlannerState.pick_detail_view,
         )
 
+    def open_course_panel(self, name: str):
+        # phone home page: straight to the slide-in panel
+        self._load_course(name)
+        self.is_panel_open = True
+
     def pick_detail_view(self, columns: int):
         if columns <= 1:
             self.is_panel_open = True

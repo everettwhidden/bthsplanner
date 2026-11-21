@@ -1,17 +1,112 @@
 import reflex as rx
 
 from bthsplanner.theme import illini_blue, gradient, text, border, NAV_HEIGHT
-from bthsplanner.backend import PlannerState
+from bthsplanner.backend import PlannerState, HomeState
 from bthsplanner.components import (
     navigation_layout,
+    course_detail_panel,
 )
+from data.courses import COURSE_CATALOG, MAJORS
+
+# phone home counters, pulled from the data so they stay right
+COURSE_COUNT = len(COURSE_CATALOG)
+MAJOR_COUNT = len(MAJORS)
+
+
+def stat(number: str, label: str) -> rx.Component:
+    return rx.vstack(
+        rx.text(number, class_name="home-stat-num"),
+        rx.text(label, class_name="home-stat-label"),
+        spacing="0",
+        align_items="start",
+    )
+
+
+def mobile_hero() -> rx.Component:
+    # phones only (see style.css): full screen, phrase + button up top, building along the bottom
+    return rx.box(
+        rx.vstack(
+            rx.text(HomeState.hero_phrase, class_name="home-phrase"),
+            rx.link(
+                rx.el.button(
+                    rx.text.span("Go to plan"),
+                    rx.icon("arrow-right", size=18),
+                    class_name="home-go-btn",
+                ),
+                href="/plan",
+                underline="none",
+            ),
+            spacing="4",
+            align_items="start",
+            class_name="home-hero-text",
+        ),
+        rx.image(src="building.png", class_name="home-building"),
+        rx.icon("chevron-down", size=22, class_name="home-scroll-hint"),
+        class_name="home-mobile-hero",
+    )
+
+
+def mobile_extras() -> rx.Component:
+    # phones only: counters + random courses, sits between the hero and about
+    return rx.vstack(
+        rx.hstack(
+            stat(str(COURSE_COUNT), "courses"),
+            stat(str(MAJOR_COUNT), "majors"),
+            stat("4", "years"),
+            width="100%",
+            justify="between",
+        ),
+        rx.vstack(
+            rx.hstack(
+                rx.text("Discover a course", class_name="home-section-label"),
+                rx.spacer(),
+                rx.icon_button(
+                    rx.icon("refresh-cw", size=14),
+                    on_click=HomeState.shuffle_courses,
+                    variant="ghost",
+                    color_scheme="gray",
+                    size="1",
+                    aria_label="Shuffle courses",
+                    style={"color": text, "margin": "0", "cursor": "pointer"},
+                ),
+                width="100%",
+                align_items="center",
+            ),
+            # tapping one opens the same details panel explore uses
+            rx.flex(
+                rx.foreach(
+                    HomeState.discover_courses,
+                    lambda c: rx.el.button(c, on_click=PlannerState.open_course_panel(c), class_name="chip"),
+                ),
+                wrap="wrap",
+                gap="8px",
+                width="100%",
+            ),
+            spacing="2",
+            width="100%",
+        ),
+        rx.link(
+            rx.el.button(
+                rx.icon("telescope", size=16),
+                rx.text.span("Explore courses"),
+                class_name="toolbar-btn home-explore-btn",
+            ),
+            href="/explore",
+            underline="none",
+            width="100%",
+        ),
+        spacing="6",
+        width="100%",
+        class_name="home-mobile-extras",
+    )
 
 
 
-@rx.page(route="/", title="BTHS Planner", description="Brooklyn Tech's Course Planner", on_load=PlannerState.change_tab("Home"))
+@rx.page(route="/", title="BTHS Planner", description="Brooklyn Tech's Course Planner", on_load=[PlannerState.change_tab("Home"), PlannerState.close_course_details, HomeState.on_load])
 def home_page() -> rx.Component:
     home_page_content = rx.box(
-        # --- HERO SECTION ---
+        mobile_hero(),
+        # --- HERO SECTION (desktop) ---
         rx.box(
             # text takes whatever width the image leaves, so it wraps instead of overlapping
             rx.vstack(
@@ -49,13 +144,15 @@ def home_page() -> rx.Component:
             height=f"calc(100vh - {NAV_HEIGHT})",
             position="relative",
             overflow="hidden",
+            class_name="home-desktop-hero",   # hidden on phones, see style.css
         ),
+        mobile_extras(),
 
         # --- ABOUT SECTION ---
         rx.box(
             rx.container(
                 rx.vstack(
-                    rx.heading("About", font_size = "40px", margin_bottom="1rem",),
+                    rx.heading("About", font_size = "40px", margin_bottom="1rem", class_name="home-about-title"),
                     rx.text(
                         "BTHS Planner is built specifically for Brooklyn Technical High School students to map out their high school career. Whether you are navigating your major courses, electives, AP requirements, this platform makes planning seamless and intuitive."
                         ,
@@ -64,6 +161,7 @@ def home_page() -> rx.Component:
                         margin_bottom="1rem",
                         text_align="center",
                         font_weight="500",
+                        class_name="home-about-text",
                     ),
                     rx.text(
                         "BTHS Planner is currently in Beta, which means it is still developing, may contain bugs, and is provided as is. We are always open to feedback and suggestions to improve the platform.", 
@@ -71,7 +169,8 @@ def home_page() -> rx.Component:
                         line_height="1.7",
                         margin_bottom="1rem",
                         font_weight="500",
-                        text_align="center"),
+                        text_align="center",
+                        class_name="home-about-text"),
                     rx.divider(border_color= border),
                     rx.spacer(),
                     rx.heading("Contact", font_size = "15px", margin_bottom = "5px",),
@@ -131,9 +230,11 @@ def home_page() -> rx.Component:
                     margin_x="auto"
                 ),
                 padding_y="6rem",
+                class_name="home-about",
             ),
             width="100%",
         ),
+        course_detail_panel(),   # opened by the discover pills on phones
         width="100%",
         overflow_x="hidden",
     )

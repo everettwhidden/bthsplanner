@@ -13,3 +13,16 @@ AP_LOTES = ["AP Chinese Language & Culture", "AP French Language & Culture", "AP
 
 # sidebars start collapsed at or below this width. same number as the @media rule in style.css
 SIDEBAR_BREAKPOINT = 600
+
+# phone home page headline, one is picked at random on each visit. 
+HERO_PHRASES = [
+    "Plan your future",
+    "No more guessing",
+    "Made for Tech students",
+]
+
+# how many random courses the phone home page shows under "Discover a course"
+DISCOVER_COURSE_COUNT = 6
+
+# catalog entries that aren't real classes, never shown under "Discover a course"
+DISCOVER_SKIP = {"Lunch", "Physical Education"}
