@@ -417,12 +417,17 @@ body:has(.explore-sidebar.auto) .top-nav::before {
     text-decoration: none !important;
 }
 
-.bottom-tab:focus,
-.bottom-tab:focus-visible,
-.bottom-tab *:focus,
-.bottom-tab *:focus-visible {
+/* kill every kind of tap/focus box on the tabs and anything inside them */
+.bottom-tabs,
+.bottom-tabs *,
+.bottom-tabs *:focus,
+.bottom-tabs *:focus-visible,
+.bottom-tabs *:active {
+    -webkit-tap-highlight-color: transparent !important;
+    -webkit-touch-callout: none;
     outline: none !important;
     box-shadow: none !important;
+    user-select: none;
 }
 
 /* current page: full text color (white in dark, black in light) with a bolder icon */

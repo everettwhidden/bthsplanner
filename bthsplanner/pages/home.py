@@ -52,7 +52,10 @@ def mobile_extras() -> rx.Component:
         rx.hstack(
             stat(str(COURSE_COUNT), "courses"),
             stat(str(MAJOR_COUNT), "majors"),
-            stat("4", "years"),
+            rx.cond(
+                HomeState.student_count != "",
+                stat(HomeState.student_count, "plans"),
+            ),
             width="100%",
             justify="between",
         ),
