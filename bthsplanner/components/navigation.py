@@ -91,7 +91,7 @@ FILLED_ICONS = {
     # house filled, door drawn on top in the bar color so it reads as a cutout
     "house": _SVG_OPEN + """
         <path fill="currentColor" d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-        <path style="stroke: var(--lighter-aa-blue)" d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
+        <path style="stroke: var(--illini-blue)" d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
     </svg>""",
     # tube closed into one shape so it can fill, lens + mount filled, legs stay lines.
     # detail lines (tube band, lens edge, mount ring) redrawn in the bar color on top
@@ -101,7 +101,7 @@ FILLED_ICONS = {
         <path d="m16 21-3.105-6.21"/>
         <path d="m8 21 3.105-6.21"/>
         <circle fill="currentColor" cx="12" cy="13" r="2"/>
-        <g style="stroke: var(--lighter-aa-blue)" stroke-width="1.5">
+        <g style="stroke: var(--illini-blue)" stroke-width="1.5">
             <path d="m6.158 8.633 1.114 4.456"/>
             <path d="M16.485 5.94l1.091 4.365"/>
             <circle cx="12" cy="13" r="1"/>

@@ -6,9 +6,11 @@ body {
     font-family: system-ui, -apple-system, sans-serif;
 }
 
-/* reserve scrollbar space so pages don't shift between short and tall */
+/* reserve scrollbar space so pages don't shift between short and tall.
+   tap highlight off everywhere, phones flash a box over anything tapped otherwise */
 html {
     scrollbar-gutter: stable;
+    -webkit-tap-highlight-color: transparent;
 }
 
 /* radix pads body when a dropdown/modal opens, the gutter already covers it */
@@ -388,7 +390,7 @@ body:has(.explore-sidebar.auto) .top-nav::before {
     z-index: 100;
     height: calc(var(--tabs_height) + var(--tabs_bottom_gap));
     padding-bottom: var(--tabs_bottom_gap);
-    background-color: var(--lighter-aa-blue);
+    background-color: var(--illini-blue);
     border-top: 0.5px solid var(--border);
 }
 
@@ -416,9 +418,11 @@ body:has(.explore-sidebar.auto) .top-nav::before {
 }
 
 .bottom-tab:focus,
-.bottom-tab:focus-visible {
-    outline: none;
-    box-shadow: none;
+.bottom-tab:focus-visible,
+.bottom-tab *:focus,
+.bottom-tab *:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
 }
 
 /* current page: full text color (white in dark, black in light) with a bolder icon */
@@ -441,7 +445,7 @@ body:has(.explore-sidebar.auto) .top-nav::before {
 }
 
 .tab-info.active svg path {
-    stroke: var(--lighter-aa-blue);
+    stroke: var(--illini-blue);
 }
 
 
