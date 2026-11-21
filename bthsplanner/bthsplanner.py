@@ -12,6 +12,8 @@ app = rx.App(
         rx.el.meta(name="twitter:card", content="summary_large_image"),
         rx.el.meta(name="twitter:image", content="https://bthsplanner.com/preview.png"),
         rx.el.link(rel="icon", type="image/png", href="/favicon.ico"),
+        # makes sure ios treats the home screen version as an app, not a browser tab
+        rx.el.meta(name="apple-mobile-web-app-capable", content="yes"),
         rx.el.script(
             src="https://umami-production-07b7.up.railway.app/script.js",
             defer=True,

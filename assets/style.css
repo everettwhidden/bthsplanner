@@ -397,6 +397,14 @@ body:has(.explore-sidebar.auto) .top-nav::before {
     --tabs_bottom_gap: max(env(safe-area-inset-bottom), 20px);
 }
 
+/* in the safari tab (not the home screen app) safari's own toolbar already
+   clears the home bar, so the extra gap just floats the tabs up */
+@media (display-mode: browser) {
+    :root {
+        --tabs_bottom_gap: 4px;
+    }
+}
+
 .bottom-tabs {
     display: none;
     position: fixed;
