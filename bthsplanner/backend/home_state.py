@@ -12,6 +12,7 @@ class HomeState(rx.State):
     student_count: str = ""
     hero_phrase: str = HERO_PHRASES[0]
     discover_courses: list[str] = []
+    _phrase_picked: bool = False
 
     def on_load(self):
         # visitor count from umami, empty if it couldn't be fetched
@@ -19,9 +20,10 @@ class HomeState(rx.State):
         if count is not None:
             self.student_count = f"{count:,}"
 
-        # new phrase + new courses every visit
-        self.hero_phrase = random.choice(HERO_PHRASES)
-        self.shuffle_courses()
+        if not self._phrase_picked:
+            self.hero_phrase = random.choice(HERO_PHRASES)
+            self._phrase_picked = True
+            self.shuffle_courses()
 
     def shuffle_courses(self):
         pool = [c for c in COURSE_CATALOG if c not in DISCOVER_SKIP]
