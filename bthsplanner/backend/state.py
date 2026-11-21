@@ -534,12 +534,26 @@ class PlannerState(rx.State):
         self._last_dropdown_change = time.time()
 
     def open_course_details(self, name: str):
-        # plan page, always the pop-up
+        # always the pop-up. used by the course search modal so it stacks on top
         # skip the leftover click right after picking from a dropdown
         if time.time() - self._last_dropdown_change < 0.6:
             return
         self._load_course(name)
         self.is_detail_open = True
+
+    def open_plan_course(self, name: str):
+        # plan page course cards: side panel on phones, pop-up everywhere else.
+        # backend doesn't know the screen size, so ask the browser
+        if time.time() - self._last_dropdown_change < 0.6:
+            return
+        self._load_course(name)
+        return rx.call_script("window.innerWidth", callback=PlannerState.pick_detail_by_width)
+
+    def pick_detail_by_width(self, width: int):
+        if width <= SIDEBAR_BREAKPOINT:
+            self.is_panel_open = True
+        else:
+            self.is_detail_open = True
 
     def open_explore_course(self, name: str):
         # explore page: ask the browser how many columns the grid has right now,

@@ -7,9 +7,10 @@ def toolbar_button(label, icon: str, on_click, class_name: str = "") -> rx.Compo
     # plain html button so radix doesn't fight the styling, look lives in style.css
     return rx.el.button(
         rx.icon(icon, size=16),
-        rx.text.span(label),
+        # label hides on phones, see style.css
+        rx.text.span(label, class_name="toolbar-label"),
         on_click=on_click,
-        class_name="toolbar-btn " + class_name,
+        class_name="toolbar-btn icon-only-btn " + class_name,
     )
 
 
@@ -31,5 +32,5 @@ def filters_button() -> rx.Component:
         rx.text.span("Filters", class_name="toolbar-label"),
         rx.cond(count > 0, rx.text.span("(" + count.to_string() + ")")),
         on_click=ExploreState.toggle_filters,
-        class_name=rx.cond(count > 0, "toolbar-btn sidebar-btn has-filters", "toolbar-btn sidebar-btn"),
+        class_name=rx.cond(count > 0, "toolbar-btn icon-only-btn sidebar-btn has-filters", "toolbar-btn icon-only-btn sidebar-btn"),
     )

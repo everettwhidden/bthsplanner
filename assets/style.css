@@ -450,19 +450,18 @@ body:has(.explore-sidebar.auto) .top-nav::before {
 /* ============================ bottom tabs ============================
    page tabs along the bottom on phones/small tablets, replaces the nav links */
 
+/* in a safari tab, safari's own toolbar already clears the home bar,
+   so the tabs only need a tiny gap */
 :root {
     --tabs_height: 60px;
-    /* space under the tabs so the iphone home bar doesn't cover them.
-       env() is 0 unless the site uses viewport-fit=cover, so 20px is the floor */
-    --tabs_bottom_gap: max(env(safe-area-inset-bottom), 20px);
+    --tabs_bottom_gap: 4px;
 }
 
-/* in the safari tab (not the home screen app) safari's own toolbar already
-   clears the home bar, so the extra gap just floats the tabs up */
-@media (display-mode: browser) {
-    :root {
-        --tabs_bottom_gap: 4px;
-    }
+/* home screen app: no safari toolbar, so leave room for the iphone home bar.
+   env() is 0 unless the site uses viewport-fit=cover, so 20px is the floor.
+   "standalone" class gets added by the script in bthsplanner.py */
+html.standalone {
+    --tabs_bottom_gap: max(env(safe-area-inset-bottom), 20px);
 }
 
 .bottom-tabs {
@@ -476,6 +475,18 @@ body:has(.explore-sidebar.auto) .top-nav::before {
     padding-bottom: var(--tabs_bottom_gap);
     background-color: var(--illini-blue);
     border-top: 0.5px solid var(--border);
+}
+
+/* some browsers (chrome on iphone) let the page show through under the tabs,
+   so paint the tab color down past the bottom edge to cover it */
+.bottom-tabs::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 100px;
+    background-color: var(--illini-blue);
 }
 
 .bottom-tab {
@@ -704,13 +715,14 @@ body:has(.explore-sidebar.auto) .top-nav::before {
     transform: translateX(100%);
     visibility: hidden;
     /* hide only after the slide out finishes */
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.3s;
+    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0.3s;
+    will-change: transform;
 }
 
 .detail-panel.open {
     transform: translateX(0);
     visibility: visible;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s;
 }
 
 
@@ -840,6 +852,34 @@ body:has(.explore-sidebar.auto) .top-nav::before {
         display: none;
     }
 
+    /* toolbar buttons on phones (options, export, filters, sort): just the icon,
+       no box at rest. the grey box still shows on hover and while open */
+    .toolbar-btn.icon-only-btn,
+    .plan-sidebar.auto + .plan-main .toolbar-btn.icon-only-btn,
+    .explore-sidebar.auto + .explore-main .toolbar-btn.icon-only-btn {
+        background-color: transparent;
+        padding: 0 8px;
+    }
+
+    /* hover only on real mice, phones would keep it stuck on after a tap */
+    @media (hover: hover) {
+        .toolbar-btn.icon-only-btn:hover {
+            background-color: color-mix(in srgb, var(--lighter-aa-blue) 88%, grey 12%);
+        }
+    }
+
+    /* same pressed look as the full buttons while the sidebar is open */
+    .plan-sidebar.open + .plan-main .toolbar-btn.icon-only-btn.sidebar-btn,
+    .explore-sidebar.open + .explore-main .toolbar-btn.icon-only-btn.sidebar-btn {
+        background-color: color-mix(in srgb, var(--lighter-aa-blue) 80%, grey 20%);
+    }
+
+    /* bigger icons since there's no text next to them, same size as the bottom tabs */
+    .toolbar-btn.icon-only-btn svg {
+        width: 22px;
+        height: 22px;
+    }
+
     .sort-full {
         display: none;
     }
@@ -956,6 +996,13 @@ body:has(.explore-sidebar.auto) .top-nav::before {
     .plan-sidebar.open,
     .explore-sidebar.open {
         transform: translateX(0);
+    }
+
+    /* same color as the page on phones. !important beats the inline color */
+    .plan-sidebar,
+    .explore-sidebar,
+    .detail-panel {
+        background-color: var(--illini-blue) !important;
     }
 
     /* content rides along with the slide instead of fading */

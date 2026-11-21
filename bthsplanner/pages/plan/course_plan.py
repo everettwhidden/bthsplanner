@@ -6,6 +6,7 @@ from bthsplanner.components import (
     navigation_layout,
     plan_sidebar,
     course_detail_modal,
+    course_detail_panel,
     export_button,
     options_button,
 )
@@ -82,7 +83,8 @@ def index() -> rx.Component:
                     margin_top="16px",
                     class_name="plan-disclaimer",   # shrinks with the grid on phones
                 ),
-                course_detail_modal(),
+                course_detail_modal(),   # bigger screens
+                course_detail_panel(),   # phones
                 spacing="5",
                 width="100%",
                 align_items="stretch",

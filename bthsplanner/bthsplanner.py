@@ -14,8 +14,12 @@ app = rx.App(
         rx.el.link(rel="icon", type="image/png", href="/favicon.ico"),
         # makes sure ios treats the home screen version as an app, not a browser tab
         rx.el.meta(name="apple-mobile-web-app-capable", content="yes"),
-        # haptic tap on sidebar open/close, see assets/haptics.js
-        rx.el.script(src="/haptics.js", defer=True),
+        # tags <html> as "standalone" when opened from the home screen, before the
+        # page draws. style.css uses it for the bottom tab spacing
+        rx.el.script(
+            "if (navigator.standalone || matchMedia('(display-mode: standalone)').matches)"
+            " document.documentElement.classList.add('standalone');"
+        ),
         rx.el.script(
             src="https://umami-production-07b7.up.railway.app/script.js",
             defer=True,

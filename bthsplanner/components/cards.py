@@ -30,7 +30,7 @@ def course_card(label: str, course_name: str) -> rx.Component:
                 "border": card_border(color),
             },
         ),
-        on_click=PlannerState.open_course_details(course_name),
+        on_click=PlannerState.open_plan_course(course_name),
         style={"cursor": "pointer"},
         class_name="card-spacing-wrapper",
     )
@@ -59,7 +59,7 @@ def elective_card(label: str, year: str) -> rx.Component:
                 width="100%",
             ),
             class_name="course-card", 
-            on_click=PlannerState.open_course_details(label), 
+            on_click=PlannerState.open_plan_course(label), 
             style={"cursor": "pointer", "background_color": card_tint(color), "border": card_border(color)},
         ),
         class_name="card-spacing-wrapper", 
@@ -89,7 +89,7 @@ def dropdown_card(label: str, options: list[str], value: rx.Var, on_change: any)
                 "border": card_border(color)
             }
         ),
-        on_click=PlannerState.open_course_details(value),
+        on_click=PlannerState.open_plan_course(value),
         style={"cursor": "pointer"}, class_name="card-spacing-wrapper",
     )
 
