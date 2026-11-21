@@ -276,6 +276,35 @@ body:has(.explore-sidebar.auto) .top-nav::before {
     min-width: 0;
 }
 
+/* plan page: 4 year columns side by side. when the screen can't fit them at
+   --plan_col_min each, this box scrolls left/right instead of wrapping */
+:root {
+    --plan_col_min: 200px;
+}
+
+/* phones: shrink the whole grid (text, cards, everything) so 2 columns fit
+   on an iphone. zoom also scales the 200px min, so it's 170px on screen */
+@media (max-width: 500px) {
+    .plan-grid,
+    .plan-disclaimer {
+        zoom: 0.85;
+    }
+}
+
+.plan-grid-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+}
+
+.plan-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(var(--plan_col_min), 1fr));
+    gap: 12px;
+}
+
 
 /* =============================== chips ===============================
    pill toggles for plan credits and explore filters */
@@ -907,6 +936,53 @@ body:has(.explore-sidebar.auto) .top-nav::before {
     .detail-panel {
         width: 100vw;
         border-left: none;
+    }
+
+    /* slide in/out like an ios drawer instead of growing the width.
+       full width the whole time and moved off screen when closed, transform
+       animates way smoother than width on phones. same curve ios uses */
+    .plan-sidebar,
+    .explore-sidebar,
+    .plan-sidebar.auto,
+    .explore-sidebar.auto,
+    .plan-sidebar.closed,
+    .explore-sidebar.closed {
+        width: min(300px, 85vw);
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+        will-change: transform;
+    }
+
+    .plan-sidebar.open,
+    .explore-sidebar.open {
+        transform: translateX(0);
+    }
+
+    /* content rides along with the slide instead of fading */
+    .closed .sidebar-content,
+    .auto .sidebar-content {
+        opacity: 1;
+        transition: none;
+    }
+
+    /* backdrop fades instead of popping in */
+    .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        top: var(--nav_height);
+        left: 0;
+        right: 0;
+        bottom: calc(var(--tabs_height) + var(--tabs_bottom_gap));
+        z-index: 140;
+        background-color: rgba(0, 0, 0, 0.3);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    .sidebar-backdrop.open {
+        opacity: 1;
+        pointer-events: auto;
     }
 
     /* lock scrolling under open panels. html only, locking body breaks the sticky sidebar */

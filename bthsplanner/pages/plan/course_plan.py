@@ -48,15 +48,17 @@ def index() -> rx.Component:
                         font_size="13px",
                     ),
                 ),
-                rx.grid(
-                    freshman_column(),
-                    sophomore_column(),
-                    junior_column(),
-                    senior_column(),
-            
-                    columns={"initial": "1", "sm": "2", "md": "2", "lg": "4"},
-                    spacing="3",
-                    width="100%",
+                # always 4 columns. once they hit their min width the grid
+                # scrolls sideways instead of wrapping, see style.css
+                rx.box(
+                    rx.box(
+                        freshman_column(),
+                        sophomore_column(),
+                        junior_column(),
+                        senior_column(),
+                        class_name="plan-grid",
+                    ),
+                    class_name="plan-grid-scroll",
                 ),
                 rx.text(
                     "All course information and data is found through online sources or from personal knowledge. Please contact your guidance counselor if you are unsure about any course data. Additionally, AI was used to summarize each course and create its description. Because AI can make mistakes, some descriptions may be incorrect or inaccurate. ",
@@ -78,6 +80,7 @@ def index() -> rx.Component:
                     max_width="600px",
                     margin_x="0px",
                     margin_top="16px",
+                    class_name="plan-disclaimer",   # shrinks with the grid on phones
                 ),
                 course_detail_modal(),
                 spacing="5",
