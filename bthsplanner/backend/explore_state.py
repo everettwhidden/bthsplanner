@@ -16,6 +16,7 @@ class ExploreState(rx.State):
     order: str = "A-Z"
     selected_grades: list[str] = []
     selected_majors: list[str] = []
+    selected_subjects: list[str] = []
     selected_filters: list[str] = []
     selected_period_length: list[str] = []
     selected_semesters: list[str] = []
@@ -34,6 +35,7 @@ class ExploreState(rx.State):
         self.order = "A-Z"
         self.selected_grades = []
         self.selected_majors = []
+        self.selected_subjects = []
         self.selected_filters = []
         self.selected_period_length = []
         self.selected_semesters = []
@@ -53,6 +55,9 @@ class ExploreState(rx.State):
     def toggle_major(self, major: str):
         _toggle(self.selected_majors, major)
 
+    def toggle_subject(self, subject: str):
+        _toggle(self.selected_subjects, subject)
+
     def toggle_period_length(self, period_length: str):
         _toggle(self.selected_period_length, period_length)
 
@@ -66,6 +71,7 @@ class ExploreState(rx.State):
             order=self.order,
             grades=self.selected_grades,
             majors=self.selected_majors,
+            subjects=self.selected_subjects,
             filters=self.selected_filters,
             period_lengths=self.selected_period_length,
             semesters=self.selected_semesters,
@@ -75,7 +81,8 @@ class ExploreState(rx.State):
     def active_filter_count(self) -> int:
         # sort order isn't a filter, so it doesn't count
         return (
-            len(self.selected_grades) + len(self.selected_majors) + len(self.selected_filters)
+            len(self.selected_grades) + len(self.selected_majors) + len(self.selected_subjects)
+            + len(self.selected_filters)
             + len(self.selected_period_length) + len(self.selected_semesters)
         )
 
@@ -91,6 +98,7 @@ class ExploreState(rx.State):
             order="A-Z",
             grades=[],
             majors=[],
+            subjects=[],
             filters=[],
             period_lengths=[],
             semesters=[],

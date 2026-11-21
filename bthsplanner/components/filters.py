@@ -1,6 +1,7 @@
 import reflex as rx
 import bthsplanner.theme as theme
 from bthsplanner.backend import ExploreState, MAJOR_NAMES
+from bthsplanner.backend.course_page import SUBJECTS
 from .sidebar.display import sidebar_backdrop, sidebar_group, sidebar_section_title
 from .sidebar.styled_select import styled_select
 from .chips import chip
@@ -124,16 +125,22 @@ def filter_dropdown(trigger_label: rx.Component | str, *items: rx.Component, fon
         ),
     )
 
-def major_dropdown() -> rx.Component:
-    count = ExploreState.selected_majors.length()
-    label = rx.cond(count > 0, "Majors (" + count.to_string() + ")", "Any major")
+def checkbox_dropdown(options: list[str], selected, toggle, plural: str, empty_label: str) -> rx.Component:
+    # dropdown of checkboxes, label shows how many are picked
+    count = selected.length()
+    label = rx.cond(count > 0, plural + " (" + count.to_string() + ")", empty_label)
     return filter_dropdown(
         label,
-        *[
-            checkbox_option(m, ExploreState.selected_majors.contains(m), ExploreState.toggle_major(m), "14px")
-            for m in MAJOR_NAMES
-        ],
+        *[checkbox_option(o, selected.contains(o), toggle(o), "14px") for o in options],
     )
+
+
+def major_dropdown() -> rx.Component:
+    return checkbox_dropdown(MAJOR_NAMES, ExploreState.selected_majors, ExploreState.toggle_major, "Majors", "Any major")
+
+
+def subject_dropdown() -> rx.Component:
+    return checkbox_dropdown(SUBJECTS, ExploreState.selected_subjects, ExploreState.toggle_subject, "Subjects", "Any subject")
 def chip_group(options: list[str], selected, toggle) -> rx.Component:
     # one chip per option, selected is the state list, toggle is the handler
     return rx.flex(
@@ -224,6 +231,7 @@ def _explore_sidebar_panel() -> rx.Component:
                     align_items="start",
                 ),
                 sidebar_group("Type", chip_group(FILTER_OPTIONS, ExploreState.selected_filters, ExploreState.toggle_filter)),
+                sidebar_group("Subject", subject_dropdown()),
                 sidebar_group("Major", major_dropdown()),
                 sidebar_group(
                     "Length",

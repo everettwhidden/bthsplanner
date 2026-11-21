@@ -4,8 +4,6 @@ import bthsplanner.theme as theme
 from bthsplanner.backend import ExploreState, PlannerState
 from bthsplanner.components import (
     navigation_layout,
-    course_detail_modal,
-    course_detail_panel,
     explore_sidebar,
     filters_button,
     sort_select,
@@ -28,7 +26,7 @@ def meta_badge(content) -> rx.Component:
     # all card badges share one gray style
     return rx.badge(content, color_scheme="gray", variant="soft", radius="full")
 
-@rx.page(route="/explore", title="BTHS Planner - Explore Courses", description="Explore all of the course offerings at Brooklyn Technical High School.", on_load=[PlannerState.change_tab("Explore"), PlannerState.close_course_details])
+@rx.page(route="/explore", title="BTHS Planner - Explore Courses", description="Explore all of the course offerings at Brooklyn Technical High School.", on_load=[PlannerState.change_tab("Explore"), PlannerState.reset_course_nav])
 def explore_page() -> rx.Component:
     explore_main = rx.vstack(
         rx.heading("Explore Courses", font_size="25px", margin_bottom="8px", color=theme.text, class_name="page-title"),   # phones only, see style.css
@@ -153,8 +151,6 @@ def explore_page() -> rx.Component:
             margin_x="0px",
             margin_top="16px",
         ),
-        course_detail_modal(),   # 2+ columns
-        course_detail_panel(),   # 1 column
         
         align_items="start",
         width="100%"

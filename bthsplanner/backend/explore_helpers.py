@@ -8,6 +8,7 @@ def filter_explore_catalog(
     order: str,
     grades: list[str],
     majors: list[str],
+    subjects: list[str],
     filters: list[str],
     period_lengths: list[str],
     semesters: list[str],
@@ -46,6 +47,9 @@ def filter_explore_catalog(
             course_majors = majors_for_course(name)
             if not any(m in course_majors for m in majors):
                 continue
+
+        if subjects and data.get("subject", "Other") not in subjects:
+            continue
 
         if period_lengths:
             periods = data.get("periods", 1)

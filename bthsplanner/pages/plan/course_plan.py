@@ -5,8 +5,6 @@ from bthsplanner.backend import PlannerState
 from bthsplanner.components import (
     navigation_layout,
     plan_sidebar,
-    course_detail_modal,
-    course_detail_panel,
     export_button,
     options_button,
 )
@@ -17,7 +15,7 @@ from .senior import senior_column
 
 
 
-@rx.page(route="/plan", title="BTHS Planner - Plan Your Courses", description="Simulate and plan your 4-year high school course schedule at Brooklyn Technical High School.", on_load=[PlannerState.change_tab("Plan"), PlannerState.close_course_details])
+@rx.page(route="/plan", title="BTHS Planner - Plan Your Courses", description="Simulate and plan your 4-year high school course schedule at Brooklyn Technical High School.", on_load=[PlannerState.change_tab("Plan"), PlannerState.on_plan_load])
 def index() -> rx.Component:
     plan_content = rx.hstack(
         
@@ -83,8 +81,6 @@ def index() -> rx.Component:
                     margin_top="16px",
                     class_name="plan-disclaimer",   # shrinks with the grid on phones
                 ),
-                course_detail_modal(),   # bigger screens
-                course_detail_panel(),   # phones
                 spacing="5",
                 width="100%",
                 align_items="stretch",

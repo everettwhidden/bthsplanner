@@ -4,7 +4,6 @@ from bthsplanner.theme import gradient, text, border
 from bthsplanner.backend import PlannerState, HomeState
 from bthsplanner.components import (
     navigation_layout,
-    course_detail_panel,
 )
 from data.courses import COURSE_CATALOG, MAJORS
 
@@ -107,7 +106,7 @@ def mobile_extras() -> rx.Component:
 
 
 
-@rx.page(route="/", title="BTHS Planner", description="Brooklyn Tech's Course Planner", on_load=[PlannerState.change_tab("Home"), PlannerState.close_course_details, HomeState.on_load])
+@rx.page(route="/", title="BTHS Planner", description="Brooklyn Tech's Course Planner", on_load=[PlannerState.change_tab("Home"), PlannerState.reset_course_nav, HomeState.on_load])
 def home_page() -> rx.Component:
     home_page_content = rx.box(
         mobile_hero(),
@@ -199,7 +198,6 @@ def home_page() -> rx.Component:
             ),
             width="100%",
         ),
-        course_detail_panel(),   # opened by the discover pills on phones
         width="100%",
         overflow_x="hidden",
     )

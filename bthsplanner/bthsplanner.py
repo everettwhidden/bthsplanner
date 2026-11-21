@@ -20,6 +20,13 @@ app = rx.App(
             "if (navigator.standalone || matchMedia('(display-mode: standalone)').matches)"
             " document.documentElement.classList.add('standalone');"
         ),
+        # esc on a course page clicks its back button. lives here so it's added once,
+        # not again every time a course page opens
+        rx.el.script(
+            "document.addEventListener('keydown', (e) => {"
+            " if (e.key === 'Escape' && location.pathname.startsWith('/course/'))"
+            " document.getElementById('course-back')?.click(); });"
+        ),
         rx.el.script(
             src="https://umami-production-07b7.up.railway.app/script.js",
             defer=True,

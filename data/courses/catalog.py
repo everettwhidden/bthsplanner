@@ -15,6 +15,7 @@ COURSE_CATALOG = {
             "periods": 1,
             "credits": 1.0,
             "is_elective": False,
+            "subject": "History & Social Science",
             "grades" : ["Junior"],
             "color" : history_color
         },
@@ -23,6 +24,7 @@ COURSE_CATALOG = {
         "periods": 2,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "Science",
         "grades" : ["Freshman", "Junior", "Senior"],
         "color" : science_color
     },
@@ -31,6 +33,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "Business & Finance",
         "grades": ["Junior", "Senior"],
     },
     "AP Calculus AB": {
@@ -38,6 +41,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Math",
         "grades": ["Junior", "Senior"],
         "color" : math_color
     },
@@ -46,6 +50,7 @@ COURSE_CATALOG = {
         "periods": 2,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Math",
         "grades": ["Junior", "Senior"],
         "color" : math_color
     },
@@ -56,6 +61,7 @@ COURSE_CATALOG = {
         "periods": 2,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "Science",
         "grades": ["Junior", "Senior"],
         
     },
@@ -64,6 +70,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "World Languages",
         "grades": ["Junior", "Senior"],
         
     },
@@ -72,6 +79,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "History & Social Science",
         "grades": [ "Senior"],
         "semesters" : 1,
         "color" : history_color
@@ -81,6 +89,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "Computer Science",
         "grades": ["Junior"]
     },
     "AP Computer Science Principles": {
@@ -88,6 +97,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Computer Science",
         "grades" : ["Sophomore"],
         "color" : req_courses
     },
@@ -96,6 +106,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "Computer Science",
         "grades": ["Junior", "Senior"],
     },
     "AP English Language & Composition": {
@@ -103,6 +114,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "English",
         "grades" : ["Junior"],
         "color": english_color
     },
@@ -111,6 +123,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "English",
         "grades" : ["Senior"],
         "color": english_color
     },
@@ -119,6 +132,7 @@ COURSE_CATALOG = {
         "periods": 2,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "Science",
         "grades": ["Junior", "Senior"]
     },
     "AP European History": {
@@ -126,6 +140,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "History & Social Science",
         "grades" : ["Sophomore"],
         "color" : history_color
     },
@@ -134,6 +149,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "World Languages",
         "grades": ["Senior"]
     },
     "AP German Language & Culture": {
@@ -141,6 +157,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "World Languages",
         "grades": ["Senior"]
     },
     "AP Human Geography": {
@@ -148,6 +165,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "History & Social Science",
         "grades" : ["Junior", "Senior"],
         "color" : history_color
     },
@@ -156,6 +174,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "World Languages",
         "grades": ["Senior"]
     },
     "AP Macroeconomics / AP Microeconomics": {
@@ -163,6 +182,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Business & Finance",
         "grades": ["Junior"],
         
     },
@@ -171,6 +191,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 2.0,
         "is_elective": True,
+        "subject": "History & Social Science",
         "available_grades" : ["Senior"],
         "color" : history_color
     },
@@ -179,6 +200,7 @@ COURSE_CATALOG = {
         "periods": 2,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "Science",
         "available_grades" : ["Senior"]
     },
     "AP Physics C: Mechanics": {
@@ -186,6 +208,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "Science",
         "available_grades" : ["Senior"]
     },
     "AP Physics I": {
@@ -193,6 +216,7 @@ COURSE_CATALOG = {
         "periods": 2,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "Science",
         "grades": ["Junior", "Senior"],
         "color" : science_color
     },
@@ -201,6 +225,7 @@ COURSE_CATALOG = {
         "periods": 2,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "Science",
         "available_grades" : ["Senior"]
     },
     "AP Psychology": {
@@ -208,6 +233,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "History & Social Science",
         "available_grades" : ["Senior"]
     },
     "AP Capstone Research": {
@@ -215,6 +241,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "History & Social Science",
         "grades" : ["Senior"],
         "color": english_color
     },
@@ -223,6 +250,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "History & Social Science",
         "grades" : ["Sophomore"],
         "color": english_color
     },
@@ -231,6 +259,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "World Languages",
         "grades": ["Senior"]
     },
     "AP Statistics": {
@@ -238,6 +267,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "Math",
         "grades": ["Senior"]
     },
     "AP Studio Art 2D": {
@@ -245,6 +275,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "Art & Media",
         "grades": ["Senior"]
     },
     "AP US Government": {
@@ -253,6 +284,7 @@ COURSE_CATALOG = {
         "credits": 1.0,
         "semesters": 1,
         "is_elective": False,
+        "subject": "History & Social Science",
         "available_grades" : ["Senior"],
         "color" : history_color,
 
@@ -262,6 +294,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "History & Social Science",
         "grades" : ["Junior"],
         "color" : history_color
     },
@@ -271,6 +304,7 @@ COURSE_CATALOG = {
         "credits": 1.0,
         "semesters": 2,
         "is_elective": False,
+        "subject": "History & Social Science",
         "available_grades" : ["Sophomore"],
         "color" : history_color
     },
@@ -279,6 +313,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Art & Media",
         "grades" : ["Senior"]
     },
     "Adobe Visual Design & Print Production": {
@@ -286,6 +321,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Art & Media",
         "grades" : ["Junior"]
     },
     "Advanced Modeling": {
@@ -293,6 +329,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Engineering",
         "grades" : ["Senior"]
     },
     "Advanced Spanish": {
@@ -300,6 +337,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "World Languages",
         "grades": ["Junior","Senior"]
     },
     "Algebra II": {
@@ -307,6 +345,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Math",
         "grades": ["Sophomore"],
         "color" : math_color
     },
@@ -315,6 +354,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Math",
         "grades": ["Freshman"],
         "color": math_color
     },
@@ -323,6 +363,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Engineering",
         "grades" : ["Senior"]
     },
     "Analog Electronics": {
@@ -330,6 +371,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "Engineering",
         "grades": ["Senior"]
     },
     "Architectural Design & Modeling": {
@@ -337,6 +379,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Engineering",
         "grades": ["Senior"]
     },
     "Architectural Drawing with AutoCAD": {
@@ -344,6 +387,7 @@ COURSE_CATALOG = {
         "periods": 2,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Engineering",
         "grades": ["Junior"]
     },
     "Astronomy & Astrophysics": {
@@ -351,6 +395,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "Science",
         "grades": ["Junior"]
     },
     "AutoCAD Certification": {
@@ -358,6 +403,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Engineering",
         "grades": ["Senior"]
     },
     "Band": {
@@ -365,6 +411,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 0.0,
         "is_elective": True,
+        "subject": "Music & Theater",
         "available_grades": ["Freshman", "Sophomore", "Junior", "Senior"],
         "allow_multiple": True
     },
@@ -374,6 +421,7 @@ COURSE_CATALOG = {
         "credits": 1.0,
         "semesters": 1,
         "is_elective": False,
+        "subject": "Science",
         "grades": ["Senior"]
     },
     "Bioorganic Chemistry": {
@@ -381,6 +429,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Science",
         "grades": ["Senior"]
     },
     "Building Materials & Fabrication": {
@@ -388,6 +437,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Engineering",
         "grades": ["Senior"]
     },
 
@@ -396,6 +446,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "World Languages",
         "grades": ["Freshman", "Junior", "Senior"],
         "color" : lang_color
     },
@@ -404,6 +455,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "World Languages",
         "grades": ["Freshman", "Sophomore"],
         "color" : lang_color
     },
@@ -412,6 +464,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "World Languages",
         "grades": ["Sophomore", "Junior"],
         "color" : lang_color
     },
@@ -420,6 +473,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 0.0,
         "is_elective": True,
+        "subject": "Music & Theater",
         "available_grades": ["Freshman", "Sophomore", "Junior", "Senior"],
         "allow_multiple": True
     },
@@ -428,6 +482,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Law",
         "grades": ["Senior"]
     },
     "AP US Government / Constitutional Law": {
@@ -436,6 +491,7 @@ COURSE_CATALOG = {
         "credits": 2.0,
         "semesters" : 2,
         "is_elective": False,
+        "subject": "Law",
         "grades": ["Junior"]
     },
     "Constitutional Law II / Legal Research": {
@@ -443,6 +499,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Law",
         "grades": ["Senior"]
     },
     "Criminal Law": {
@@ -450,6 +507,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Law",
         "grades": ["Junior"]
     },
     "Cultural & Physical Anthropology": {
@@ -457,6 +515,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "History & Social Science",
         "grades": ["Senior"]
     },
     "Creative Writing": {
@@ -464,6 +523,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "English",
         "grades": ["Senior"],
         "color" : english_color
     },  
@@ -473,6 +533,7 @@ COURSE_CATALOG = {
         "credits": 1.0,
         "semesters": 1,
         "is_elective": False,
+        "subject": "Computer Science",
         "grades": ["Senior"]
     },
     "Design & Drafting for Production (DDP)": {
@@ -480,6 +541,7 @@ COURSE_CATALOG = {
         "periods": 2,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Engineering",
         "grades": ["Freshman"],
         "color" : req_courses
     },
@@ -488,6 +550,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Art & Media",
         "grades": ["Senior"]
     },
     "Digital Design": {
@@ -495,6 +558,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Art & Media",
         "grades": ["Senior"]
     },
     "Digital Media Arts & Adobe Photoshop": {
@@ -502,6 +566,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Art & Media",
         "grades": ["Junior"]
     },
     "Digital Photography": {
@@ -509,6 +574,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Art & Media",
         "grades": ["Senior"]
     },
     "Digital Systems Design (Stony Brook Accredited)": {
@@ -516,6 +582,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Engineering",
         "grades": ["Senior"]
     },
     "Drama": {
@@ -523,6 +590,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Music & Theater",
         "grades": ["Senior"],
         "color" : english_color
     },
@@ -532,6 +600,7 @@ COURSE_CATALOG = {
         "credits" : 1.0,
         "semesters" : 1,
         "is_elective" : False,
+        "subject": "History & Social Science",
         "grades": ["Senior"],
         "color" : history_color
     },
@@ -540,6 +609,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Engineering",
         "grades": ["Junior"]
     },
     "English 11": {
@@ -547,6 +617,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "English",
         "grades": ["Junior"],
         "color": english_color
     },
@@ -555,6 +626,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "English",
         "grades": ["Sophomore"],
         "color": english_color
     },
@@ -563,6 +635,7 @@ COURSE_CATALOG = {
         "periods": 2,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "English",
         "grades": ["Freshman"],
         "color": english_color
     },
@@ -571,6 +644,7 @@ COURSE_CATALOG = {
         "periods": 2,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Science",
         "grades": ["Senior"]
     },
     "Film & Literature": {
@@ -578,6 +652,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "English",
         "grades": ["Senior"],
         "color": english_color
     },  
@@ -586,6 +661,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Business & Finance",
         "grades": ["Senior"]
     },
     "Flight School": {
@@ -593,6 +669,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Engineering",
         "grades": ["Senior"]
     },
     "Forensic Criminology": {
@@ -600,6 +677,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Law",
         "grades": ["Senior"]
     },
     "French I": {
@@ -607,6 +685,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "World Languages",
         "grades": ["Freshman",  "Junior", "Senior"],
         "color" : lang_color
     },
@@ -615,6 +694,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "World Languages",
         "grades": ["Freshman", "Sophomore"],
         "color" : lang_color
     },
@@ -623,6 +703,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "World Languages",
         "grades": ["Sophomore", "Junior"],
         "color" : lang_color
     },
@@ -632,6 +713,7 @@ COURSE_CATALOG = {
         "semesters" : 1,
         "credits": 0.5,
         "is_elective": False,
+        "subject": "Computer Science",
         "grades": ["Junior"]
     },
     "Big Data: Warehousing and Analytics": {
@@ -640,6 +722,7 @@ COURSE_CATALOG = {
         "semesters" : 1,
         "credits": 0.5,
         "is_elective": False,
+        "subject": "Computer Science",
         "grades": ["Junior"]
     },
     "Fundamentals of Product Design": {
@@ -647,6 +730,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Engineering",
         "grades": ["Junior"]
     },
     "Genetics": {
@@ -655,6 +739,7 @@ COURSE_CATALOG = {
         "credits": 1.0,
         "semesters": 1,
         "is_elective": False,
+        "subject": "Science",
         "grades": ["Senior"]
     },
     "Geometry": {
@@ -662,6 +747,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Math",
         "grades": ["Freshman"],
         "color" : math_color
     },
@@ -670,6 +756,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "World Languages",
         "grades": ["Freshman", "Junior", "Senior"],
         "color" : lang_color
     },
@@ -678,6 +765,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "World Languages",
         "grades": ["Freshman", "Sophomore"],
         "color" : lang_color
     },
@@ -686,6 +774,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "World Languages",
         "grades": ["Sophomore", "Junior"],
         "color" : lang_color
     },
@@ -695,6 +784,7 @@ COURSE_CATALOG = {
         "credits": 2.0,
         "semesters" : 2,
         "is_elective": False,
+        "subject": "Math",
         "grades": ["Junior"]
     },
     "Graphic Novels": {
@@ -702,6 +792,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "English",
         "grades": ["Senior"],
         "color" : english_color
     },
@@ -711,6 +802,7 @@ COURSE_CATALOG = {
         "credits": 0.5,
         "semesters": 1,
         "is_elective": False,
+        "subject": "Health & PE",
         "grades": ["Sophomore"],
         "color" : req_courses
     },
@@ -720,6 +812,7 @@ COURSE_CATALOG = {
         "credits": 1.0,
         "semesters": 1,
         "is_elective": False,
+        "subject": "Science",
         "grades": ["Senior"]
     },
     "Introduction to Business Law": {
@@ -727,6 +820,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Law",
         "grades": ["Senior"]
     },
     "Math Research & Python Programming": {
@@ -734,6 +828,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Math",
         "grades": ["Junior"]
     },
     "Introduction to Neuroscience": {
@@ -741,6 +836,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Science",
         "grades": ["Senior"]
     },
     "Inventor Certification": {
@@ -748,6 +844,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Engineering",
         "grades": ["Senior"]
     },
     "Italian I": {
@@ -755,6 +852,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "World Languages",
         "grades": ["Freshman",  "Junior", "Senior"],
         "color" : lang_color
     },
@@ -763,6 +861,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "World Languages",
         "grades": ["Freshman", "Sophomore"],
         "color" : lang_color
     },
@@ -771,6 +870,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "World Languages",
         "grades": ["Sophomore", "Junior"],
         "color" : lang_color
     },
@@ -779,6 +879,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "English",
         "grades": ["Senior"],
         "color" : english_color
     },  
@@ -787,6 +888,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "Math",
         "available_grades": ["Senior"],
         "color" : math_color
     },
@@ -795,6 +897,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "English",
         "grades": ["Senior"],
         "color" : english_color
     },  
@@ -803,6 +906,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 0.0,
         "is_elective": True,
+        "subject": "Math",
         "available_grades": ["Freshman", "Sophomore", "Junior", "Senior"],
         "allow_multiple": True
     },
@@ -811,6 +915,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Engineering",
         "grades": ["Senior"]
     },
     "Methods of Fabrication": {
@@ -818,6 +923,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Engineering",
         "grades": ["Junior"]
     },
     "Mobile Application Development": {
@@ -825,6 +931,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Computer Science",
         "grades": ["Senior"]
     },
     "Modern Instrumental Chemical Analysis": {
@@ -833,6 +940,7 @@ COURSE_CATALOG = {
         "credits": 1.0,
         "semesters": 1,
         "is_elective": False,
+        "subject": "Science",
         "grades": ["Senior"]
     },
     "Modern Physics": {
@@ -840,6 +948,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "Science",
         "grades": ["Junior","Senior"]
     },
     "Multivariable Calculus": {
@@ -847,6 +956,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "Math",
         "available_grades": ["Senior"],
         "color" : math_color
         
@@ -856,6 +966,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "English",
         "grades": ["Senior"],
         "color" : english_color
     },  
@@ -864,6 +975,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 0.0,
         "is_elective": True,
+        "subject": "Music & Theater",
         "available_grades": ["Freshman", "Sophomore", "Junior", "Senior"],
         "allow_multiple": True
     },
@@ -873,6 +985,7 @@ COURSE_CATALOG = {
         "credits": 1.0,
         "semesters": 1,
         "is_elective": False,
+        "subject": "Science",
         "grades": ["Senior"]
     },
     "Organic Chemistry Pharmacy Seminar": {
@@ -880,6 +993,7 @@ COURSE_CATALOG = {
         "periods": 2,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Science",
         "grades": ["Senior"]
     },
     "PLTW Aerospace Engineering": {
@@ -887,6 +1001,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Engineering",
         "grades": ["Senior"]
     },
     "PLTW Civil Engineering & Architecture": {
@@ -894,6 +1009,7 @@ COURSE_CATALOG = {
         "periods": 2,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Engineering",
         "grades": ["Junior"]
     },
     "PLTW Computer Integrated Manufacturing": {
@@ -901,6 +1017,7 @@ COURSE_CATALOG = {
         "periods": 2,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Engineering",
         "grades": ["Senior"]
     },
     "PLTW Digital Electronics": {
@@ -908,6 +1025,7 @@ COURSE_CATALOG = {
         "periods": 2,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Engineering",
         "grades": ["Junior", "Senior"]
     },
     "PLTW Principles of Engineering": {
@@ -915,6 +1033,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Engineering",
         "grades": ["Junior"]
     },
     "Participation in Government": {
@@ -923,6 +1042,7 @@ COURSE_CATALOG = {
         "credits" : 1.0,
         "semesters" : 1,
         "is_elective" : False,
+        "subject": "History & Social Science",
         "grades": ["Senior"],
         "color" : history_color
     },
@@ -931,6 +1051,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Math",
         "grades": ["Sophomore","Junior"],
         "color" : math_color
     },
@@ -939,6 +1060,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "History & Social Science",
         "grades": ["Freshman"],
         "color" : history_color
     },
@@ -947,6 +1069,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Business & Finance",
         "grades": ["Junior"]
     },
     "Quantitative Analysis": {
@@ -955,6 +1078,7 @@ COURSE_CATALOG = {
         "credits": 1.0,
         "semesters": 1,
         "is_elective": False,
+        "subject": "Science",
         "grades": ["Senior"]
     },
     "Regents Biology": {
@@ -962,6 +1086,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Science",
         "grades": ["Freshman"],
         "color" : science_color
     },
@@ -970,6 +1095,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Science",
         "grades": ["Sophomore"],
         "color" : science_color
     },
@@ -978,6 +1104,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "History & Social Science",
         "grades": ["Freshman"],
         "color" : history_color
     },
@@ -986,6 +1113,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Science",
         "grades": ["Freshman", "Junior"],
         "color" : science_color
     },
@@ -994,6 +1122,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "History & Social Science",
         "grades": ["Junior"],
         "color" : history_color
     },
@@ -1002,6 +1131,7 @@ COURSE_CATALOG = {
         "periods": 2,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Engineering",
         "grades": ["Junior"]
     },
     "Science Fiction & Fantasy": {
@@ -1009,6 +1139,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "English",
         "grades": ["Senior"],
         "color" : english_color
     },  
@@ -1017,6 +1148,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "History & Social Science",
         "grades": ["Senior"]
     },
     "Sociology": {
@@ -1024,6 +1156,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "History & Social Science",
         "grades": ["Junior"]
     },
     "Spanish I": {
@@ -1031,6 +1164,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "World Languages",
         "grades": ["Freshman", "Junior", "Senior"],
         "color" : lang_color
     },
@@ -1039,6 +1173,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "World Languages",
         "grades": ["Freshman", "Sophomore"],
         "color" : lang_color
     },
@@ -1047,6 +1182,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "World Languages",
         "grades": ["Sophomore", "Junior"],
         "color" : lang_color
     },
@@ -1055,6 +1191,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 0.0,
         "is_elective": True,
+        "subject": "Other",
         "available_grades": ["Freshman", "Sophomore", "Junior", "Senior"],
         "allow_multiple": True
     },
@@ -1063,6 +1200,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "Art & Media",
         "grades": ["Junior","Senior"]
     },
     "Surveying Certification": {
@@ -1070,6 +1208,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Engineering",
         "grades": ["Senior"]
     },
     "Video Game Design with Unity": {
@@ -1077,6 +1216,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Computer Science",
         "grades": ["Junior"]
     },
     "Virtual Enterprise": {
@@ -1084,6 +1224,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": True,
+        "subject": "Business & Finance",
         "grades": ["Junior", "Senior"]
     },
     "Web Development": {
@@ -1092,6 +1233,7 @@ COURSE_CATALOG = {
         "credits": 1.0,
         "semesters": 1,
         "is_elective": False,
+        "subject": "Computer Science",
         "grades": ["Senior"]
     },
     "Weston Research": {
@@ -1099,6 +1241,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 0.0,
         "is_elective": True,
+        "subject": "Science",
         "available_grades": ["Sophomore", "Junior", "Senior"],
         "allow_multiple": True
     },
@@ -1107,6 +1250,7 @@ COURSE_CATALOG = {
         "periods": 1,
         "credits": 1.0,
         "is_elective": False,
+        "subject": "Art & Media",
         "grades": ["Senior"],
         "color" : english_color
     },  
@@ -1116,6 +1260,7 @@ COURSE_CATALOG = {
         "periods" : 1,
         "credits" : 0.0,
         "is_elective" : False,
+        "subject": "Health & PE",
         "grades" : ["Freshman", "Sophomore", "Junior", "Senior"],
         "color" : gym_lunch_color,
         "lunch_or_gym" : True,
@@ -1126,6 +1271,7 @@ COURSE_CATALOG = {
         "periods" : 1,
         "credits" : 0.0,
         "is_elective" : False,
+        "subject": "Health & PE",
         "grades" : ["Freshman", "Sophomore", "Junior", "Senior"],
         "color" : gym_lunch_color,
         "lunch_or_gym" : True,

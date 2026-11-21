@@ -1,17 +1,16 @@
 import reflex as rx
 import time
 
-from data.courses import COURSE_CATALOG, MAJORS, SUMMARIES, double_alternates
+from data.courses import COURSE_CATALOG, MAJORS, double_alternates
 
 from .catalog_search import search_electives
 from .constants import SENIOR_GOV_COURSES, SIDEBAR_BREAKPOINT
+from .course_page import SLUG_TO_COURSE, course_page_data, related_courses, slugify
 from .export import build_plan_xlsx
 from .helpers import (
     build_partner_map,
     calculate_total_periods,
-    grade_badges,
     next_lang_level,
-    majors_for_course
 )
 
     
@@ -188,20 +187,27 @@ class PlannerState(rx.State):
 
     search_query: str = ""             # Live search text string
 
-    # every key the details view reads, so it can render before any course is picked
-    active_modal_course: dict = {
+    # every key the course page reads, so it can render before a course is loaded
+    course_page: dict = {
         "name": "",
+        "slug": "",
+        "summary": "",
         "description": "",
         "periods": "",
+        "semesters": "",
         "credits": "",
         "is_elective": False,
-        "semesters": "",
+        "is_ap": False,
         "grade_badges": [],
         "majors": [],
-        "summary": "",
-    }     # Holds the course info for detail popup
-    is_detail_open: bool = False       # Controls the visibility of the global detail modal
-    is_panel_open: bool = False        # explore page slide-in panel, used instead of the modal at 1 column
+        "subject": "",
+    }
+    related: list[dict] = []
+    course_not_found: bool = False
+    course_back_label: str = "Explore"   # where the back link on the course page goes
+    _course_from_app: bool = False       # got to the course page by clicking, so history.back() stays on the site
+    is_search_open: bool = False         # add course pop-up, which grade is in current_modal_grade
+    _back_to_search: bool = False        # course page was opened from the add course pop-up, reopen it on the way back
     
     _last_dropdown_change: float = 0.0 
 
@@ -506,78 +512,84 @@ class PlannerState(rx.State):
     def set_search_query(self, val: str):
         self.search_query = val
 
-    def close_course_details(self):
-        self.is_detail_open = False
-        self.is_panel_open = False
+    def _go_to_course(self, name: str):
+        path = self.router.url.path.rstrip("/") or "/"
+        if path.startswith("/course"):
+            # related course, swap the page instead of stacking history
+            # so back still goes to wherever they came from
+            return rx.redirect(f"/course/{slugify(name)}", replace=True)
+        labels = {"/": "Home", "/plan": "Plan", "/explore": "Explore", "/help": "Help"}
+        self.course_back_label = labels.get(path, "Back")
+        self._course_from_app = True
+        return rx.redirect(f"/course/{slugify(name)}")
 
-    def _load_course(self, name: str):
-        # fills in the course info without opening anything
-        data = COURSE_CATALOG.get(name, {})
-        self.active_modal_course = {
-            "name": name,
-            "description": data.get("description", "No description available for this course yet."),
-            "periods": str(data.get("periods", 1)),
-            "credits": str(data.get("credits", 1.0)),
-            "is_elective": data.get("is_elective", False),
-            "semesters": str(data.get("semesters", 2)),
-            "grade_badges": grade_badges(
-                data.get("is_elective", False),
-                data.get("grades", []),
-                data.get("available_grades", [])
-            ),
-            "majors": majors_for_course(name),
-            "summary": SUMMARIES.get(name, ""),
-        }
+    def load_course_page(self):
+        # on_load for /course/[slug]
+        # url looks like /course/ap-physics-c-mechanics
+        slug = self.router.url.path.rstrip("/").split("/")[-1]
+        name = SLUG_TO_COURSE.get(slug)
+        if name is None:
+            self.course_not_found = True
+            return
+        self.course_not_found = False
+        self.course_page = course_page_data(name)
+        self.related = related_courses(name)
+
+    def course_go_back(self):
+        if self._course_from_app:
+            self._course_from_app = False
+            return rx.call_script("window.history.back()")
+        # opened from a shared link, there's nothing on the site to go back to
+        return rx.redirect("/explore")
+
+    def open_related_course(self, slug: str):
+        return rx.redirect(f"/course/{slug}", replace=True)
+
+    def on_plan_load(self):
+        # coming back from a course opened in the add course pop-up, reopen it
+        self.is_search_open = self._back_to_search
+        self._back_to_search = False
+        self._course_from_app = False
+
+    def reset_course_nav(self):
+        self.is_search_open = False
+        self._back_to_search = False
+        self._course_from_app = False
 
     def mark_dropdown_change(self):
         # phones send a leftover click to whatever is under the dropdown after picking an option
         self._last_dropdown_change = time.time()
 
     def open_course_details(self, name: str):
-        # always the pop-up. used by the course search modal so it stacks on top
+        # course clicked inside the add course pop-up
+        if time.time() - self._last_dropdown_change < 0.6:
+            return
+        self.is_search_open = False
+        self._back_to_search = True
+        return self._go_to_course(name)
+
+    def open_plan_course(self, name: str):
+        # plan page course cards
         # skip the leftover click right after picking from a dropdown
         if time.time() - self._last_dropdown_change < 0.6:
             return
-        self._load_course(name)
-        self.is_detail_open = True
-
-    def open_plan_course(self, name: str):
-        # plan page course cards: side panel on phones, pop-up everywhere else.
-        # backend doesn't know the screen size, so ask the browser
-        if time.time() - self._last_dropdown_change < 0.6:
-            return
-        self._load_course(name)
-        return rx.call_script("window.innerWidth", callback=PlannerState.pick_detail_by_width)
-
-    def pick_detail_by_width(self, width: int):
-        if width <= SIDEBAR_BREAKPOINT:
-            self.is_panel_open = True
-        else:
-            self.is_detail_open = True
+        return self._go_to_course(name)
 
     def open_explore_course(self, name: str):
-        # explore page: ask the browser how many columns the grid has right now,
-        # then pick_detail_view decides pop-up vs side panel
-        self._load_course(name)
-        return rx.call_script(
-            "getComputedStyle(document.querySelector('.explore-grid')).gridTemplateColumns.split(' ').length",
-            callback=PlannerState.pick_detail_view,
-        )
+        return self._go_to_course(name)
 
     def open_course_panel(self, name: str):
-        # phone home page: straight to the slide-in panel
-        self._load_course(name)
-        self.is_panel_open = True
-
-    def pick_detail_view(self, columns: int):
-        if columns <= 1:
-            self.is_panel_open = True
-        else:
-            self.is_detail_open = True
+        # home page discover pills
+        return self._go_to_course(name)
 
     def open_search_for_grade(self, grade_name: str):
         self.current_modal_grade = grade_name
         self.search_query = ""
+        self.is_search_open = True
+
+    def set_search_open(self, is_open: bool):
+        # radix calls this on esc, clicking outside, or the x
+        self.is_search_open = is_open
 
     def add_course(self, course_name: str, target_year: str):
         if target_year == "Freshman" and course_name not in self.freshman_electives:

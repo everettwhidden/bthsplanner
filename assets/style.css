@@ -699,30 +699,118 @@ html.standalone {
     gap: 24px;
 }
 
-/* course details panel, parked off the right edge until opened */
-.detail-panel {
-    position: fixed;
-    top: var(--nav_height);
-    right: 0;
-    bottom: 0;
-    width: 480px;
-    z-index: 90;    /* under the nav bar (100) */
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: 16px 24px 32px;
-    background-color: var(--lighter-aa-blue);
-    border-left: 1px solid var(--border);
-    transform: translateX(100%);
-    visibility: hidden;
-    /* hide only after the slide out finishes */
-    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0.3s;
-    will-change: transform;
+/* ============================== course page ============================== */
+
+.course-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    padding: 6px 10px 6px 6px;
+    margin-left: -6px;
+    border-radius: 8px;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 16px;
+    cursor: pointer;
 }
 
-.detail-panel.open {
-    transform: translateX(0);
-    visibility: visible;
-    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s;
+.course-back:hover {
+    background-color: rgba(128, 128, 128, 0.2);
+}
+
+/* description + details on the left, grades/majors/subject on the right */
+.course-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 64px;
+    padding-top: 28px;
+}
+
+.course-title {
+    font-size: 28px;
+}
+
+.course-subtitle {
+    font-size: 16px;
+}
+
+/* "link copied" toast: dark pill, info icon on the left, x on the right */
+.link-toast {
+    background-color: #2a2a2c !important;
+    color: #f2f2f2 !important;
+    border: 0.5px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 14px !important;
+    padding: 14px 16px !important;
+    gap: 14px !important;
+    font-size: 16px !important;
+}
+
+.link-toast [data-icon] {
+    color: #a1a1a6;
+}
+
+/* sonner parks the x in the top left corner, move it into the row on the right */
+.link-toast [data-close-button] {
+    position: static !important;
+    transform: none !important;
+    order: 3;
+    margin-left: auto;
+    width: 24px;
+    height: 24px;
+    background: transparent !important;
+    border: none !important;
+    color: #f2f2f2 !important;
+    opacity: 1 !important;
+}
+
+.link-toast [data-close-button] svg {
+    width: 16px;
+    height: 16px;
+}
+
+.related-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
+    width: 100%;
+}
+
+.related-course {
+    padding: 16px 8px;
+    margin: 0 -8px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.related-course:hover {
+    background-color: rgba(128, 128, 128, 0.12);
+}
+
+/* phones: everything in one column */
+@media (max-width: 47.99em) {
+    .course-columns,
+    .related-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .related-grid {
+        gap: 0;
+    }
+
+    .course-back {
+        margin-bottom: 20px;
+    }
+
+    .course-title {
+        font-size: 22px;
+    }
+
+    .course-subtitle {
+        font-size: 14px;
+    }
 }
 
 
@@ -840,11 +928,6 @@ html.standalone {
     /* room at the bottom so the tabs don't cover the end of the page */
     body {
         padding-bottom: calc(var(--tabs_height) + var(--tabs_bottom_gap));
-    }
-
-    /* details panel stops above the tabs */
-    .detail-panel {
-        bottom: calc(var(--tabs_height) + var(--tabs_bottom_gap));
     }
 
     /* toolbar goes icon-only so the search bar keeps its room */
@@ -973,11 +1056,6 @@ html.standalone {
         gap: 16px;
     }
 
-    .detail-panel {
-        width: 100vw;
-        border-left: none;
-    }
-
     /* slide in/out like an ios drawer instead of growing the width.
        full width the whole time and moved off screen when closed, transform
        animates way smoother than width on phones. same curve ios uses */
@@ -1000,8 +1078,7 @@ html.standalone {
 
     /* same color as the page on phones. !important beats the inline color */
     .plan-sidebar,
-    .explore-sidebar,
-    .detail-panel {
+    .explore-sidebar {
         background-color: var(--illini-blue) !important;
     }
 
@@ -1034,8 +1111,7 @@ html.standalone {
 
     /* lock scrolling under open panels. html only, locking body breaks the sticky sidebar */
     html:has(.plan-sidebar.open),
-    html:has(.explore-sidebar.open),
-    html:has(.detail-panel.open) {
+    html:has(.explore-sidebar.open) {
         overflow: hidden;
     }
 }
