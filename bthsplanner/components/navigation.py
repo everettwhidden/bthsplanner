@@ -80,14 +80,54 @@ def theme_toggle() -> rx.Component:
     )
 
 
+# filled versions of lucide icons for the active bottom tab. hand-made because
+# css can't reorder the shapes inside lucide's svgs (house door would get painted over)
+_SVG_OPEN = (
+    '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" '
+    'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+)
+
+FILLED_ICONS = {
+    # house filled, door drawn on top in the bar color so it reads as a cutout
+    "house": _SVG_OPEN + """
+        <path fill="currentColor" d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <path style="stroke: var(--lighter-aa-blue)" d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
+    </svg>""",
+    # tube closed into one shape so it can fill, lens + mount filled, legs stay lines.
+    # detail lines (tube band, lens edge, mount ring) redrawn in the bar color on top
+    "telescope": _SVG_OPEN + """
+        <path fill="currentColor" d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44L17.892 10.823L13.56 11.747z"/>
+        <path fill="currentColor" d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z"/>
+        <path d="m16 21-3.105-6.21"/>
+        <path d="m8 21 3.105-6.21"/>
+        <circle fill="currentColor" cx="12" cy="13" r="2"/>
+        <g style="stroke: var(--lighter-aa-blue)" stroke-width="1.5">
+            <path d="m6.158 8.633 1.114 4.456"/>
+            <path d="M16.485 5.94l1.091 4.365"/>
+            <circle cx="12" cy="13" r="1"/>
+        </g>
+    </svg>""",
+}
+
+
 def tab_link(label: str, href: str, icon: str) -> rx.Component:
     # one tab in the bottom bar, current page is full color
-    is_active = PlannerState.router.page.path == href
+    path = PlannerState.router.page.path
+    if href == "/":
+        # reflex stores the home route as "index", not "/"
+        is_active = (path == "/") | (path == "/index") | (path == "index")
+    else:
+        is_active = path == href
+    if icon in FILLED_ICONS:
+        icon_el = rx.cond(is_active, rx.html(FILLED_ICONS[icon], line_height="0"), rx.icon(icon, size=22))
+    else:
+        icon_el = rx.icon(icon, size=22)
     return rx.link(
-        rx.icon(icon, size=22),
+        icon_el,
         rx.text(label),
         href=href,
-        class_name=rx.cond(is_active, "bottom-tab active", "bottom-tab"),
+        # tab-<icon> lets style.css fill each icon its own way
+        class_name=rx.cond(is_active, f"bottom-tab tab-{icon} active", f"bottom-tab tab-{icon}"),
         underline="none",
     )
 

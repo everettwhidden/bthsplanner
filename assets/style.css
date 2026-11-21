@@ -374,6 +374,9 @@ body:has(.explore-sidebar.auto) .top-nav::before {
 
 :root {
     --tabs_height: 60px;
+    /* space under the tabs so the iphone home bar doesn't cover them.
+       env() is 0 unless the site uses viewport-fit=cover, so 20px is the floor */
+    --tabs_bottom_gap: max(env(safe-area-inset-bottom), 20px);
 }
 
 .bottom-tabs {
@@ -383,8 +386,8 @@ body:has(.explore-sidebar.auto) .top-nav::before {
     right: 0;
     bottom: 0;
     z-index: 100;
-    height: calc(var(--tabs_height) + env(safe-area-inset-bottom));
-    padding-bottom: env(safe-area-inset-bottom);   /* clears the iphone home bar */
+    height: calc(var(--tabs_height) + var(--tabs_bottom_gap));
+    padding-bottom: var(--tabs_bottom_gap);
     background-color: var(--lighter-aa-blue);
     border-top: 0.5px solid var(--border);
 }
@@ -402,9 +405,43 @@ body:has(.explore-sidebar.auto) .top-nav::before {
     text-decoration: none;
 }
 
-/* current page */
-.bottom-tab.active {
-    color: #3b82f6;
+/* no tap flash, focus box, or radix link blue when tapping a tab.
+   !important beats radix's link colors on hover/active */
+.bottom-tab,
+.bottom-tab:hover,
+.bottom-tab:active {
+    -webkit-tap-highlight-color: transparent;
+    color: var(--text-dim) !important;
+    text-decoration: none !important;
+}
+
+.bottom-tab:focus,
+.bottom-tab:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+/* current page: full text color (white in dark, black in light) with a bolder icon */
+.bottom-tab.active,
+.bottom-tab.active:hover,
+.bottom-tab.active:active {
+    color: var(--text) !important;
+}
+
+/* route is open lines, so just bolder */
+.tab-route.active svg {
+    stroke-width: 2.75;
+}
+
+/* house + telescope: filled versions are their own svgs in navigation.py */
+
+/* info: fill the circle, the "i" flips to the bar color */
+.tab-info.active svg circle {
+    fill: currentColor;
+}
+
+.tab-info.active svg path {
+    stroke: var(--lighter-aa-blue);
 }
 
 
@@ -500,12 +537,12 @@ body:has(.explore-sidebar.auto) .top-nav::before {
 
     /* room at the bottom so the tabs don't cover the end of the page */
     body {
-        padding-bottom: calc(var(--tabs_height) + env(safe-area-inset-bottom));
+        padding-bottom: calc(var(--tabs_height) + var(--tabs_bottom_gap));
     }
 
     /* details panel stops above the tabs */
     .detail-panel {
-        bottom: calc(var(--tabs_height) + env(safe-area-inset-bottom));
+        bottom: calc(var(--tabs_height) + var(--tabs_bottom_gap));
     }
 
     /* toolbar goes icon-only so the search bar keeps its room */
@@ -536,11 +573,6 @@ body:has(.explore-sidebar.auto) .top-nav::before {
    same number as SIDEBAR_BREAKPOINT in state.py */
 
 @media (max-width: 600px) {
-    /* lighter nav bar on phones. !important beats the inline background */
-    .top-nav {
-        background-color: var(--lighter-aa-blue) !important;
-    }
-
     /* auto = collapsed, same as closed */
     .plan-sidebar.auto,
     .explore-sidebar.auto {
@@ -575,7 +607,7 @@ body:has(.explore-sidebar.auto) .top-nav::before {
         position: fixed !important;
         top: var(--nav_height) !important;
         left: 0;
-        height: calc(100vh - var(--nav_height) - var(--tabs_height) - env(safe-area-inset-bottom)) !important;
+        height: calc(100vh - var(--nav_height) - var(--tabs_height) - var(--tabs_bottom_gap)) !important;
         z-index: 150;
     }
 
@@ -596,7 +628,7 @@ body:has(.explore-sidebar.auto) .top-nav::before {
         top: var(--nav_height);
         left: 0;
         right: 0;
-        bottom: calc(var(--tabs_height) + env(safe-area-inset-bottom));
+        bottom: calc(var(--tabs_height) + var(--tabs_bottom_gap));
         z-index: 140;
         background-color: rgba(0, 0, 0, 0.3);
     }
