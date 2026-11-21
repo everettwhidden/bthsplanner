@@ -80,41 +80,33 @@ def theme_toggle() -> rx.Component:
     )
 
 
-def mobile_menu() -> rx.Component:
-    # hamburger dropdown with the pages + export
-    return rx.menu.root(
-        rx.menu.trigger(
-            rx.icon_button(
-                rx.icon("menu", size=22),
-                variant="ghost",
-                color_scheme="gray",
-                size="2",
-                style=theme.ICON_BTN_STYLE,
-                class_name="menu-trigger",
-            ),
-        ),
-        rx.menu.content(
-            rx.menu.item("Plan", on_click=rx.redirect("/plan")),
-            rx.menu.item("Explore", on_click=rx.redirect("/explore")),
-            rx.menu.item("Help", on_click=rx.redirect("/help")),
-            rx.menu.separator(),
-            rx.menu.item(
-                rx.icon("download", size=16),
-                "Export to Excel",
-                on_click=PlannerState.export_to_excel,
-            ),
-            align="end",
-            class_name="mobile-menu",
-            size="2",
-        
-            
-        ),
+def tab_link(label: str, href: str, icon: str) -> rx.Component:
+    # one tab in the bottom bar, current page is full color
+    is_active = PlannerState.router.page.path == href
+    return rx.link(
+        rx.icon(icon, size=22),
+        rx.text(label),
+        href=href,
+        class_name=rx.cond(is_active, "bottom-tab active", "bottom-tab"),
+        underline="none",
+    )
+
+
+def bottom_tabs() -> rx.Component:
+    # phones and small tablets get page tabs at the bottom instead of nav links up top.
+    # shown under 768px, see style.css
+    return rx.box(
+        tab_link("Home", "/", "house"),
+        tab_link("Plan", "/plan", "route"),
+        tab_link("Explore", "/explore", "telescope"),
+        tab_link("Help", "/help", "info"),
+        class_name="bottom-tabs",
     )
 
 
 def desktop_nav() -> rx.Component:
     return rx.hstack(
-        brand("5"),
+        brand("4"),
         rx.spacer(),
         rx.hstack(
             nav_link("Plan", "/plan"),
@@ -140,7 +132,6 @@ def mobile_nav() -> rx.Component:
         brand("4"),
         rx.spacer(),
         theme_toggle(),
-        mobile_menu(),
         spacing="3",
         align_items="center",
         width="100%",
@@ -152,8 +143,10 @@ def navigation_layout(content: rx.Component, full_width: bool = False, zero_gap:
         # Navigation Bar
         rx.box(
             # only one of these is visible at a time, depending on screen width
-            rx.desktop_only(desktop_nav(), width="100%"),
-            rx.mobile_and_tablet(mobile_nav(), width="100%"),
+            # full nav at 768px and up, logo + bottom tabs below. reflex's sm = 48em = 768px.
+            # keep in sync with the 47.99em media query in style.css
+            rx.box(desktop_nav(), width="100%", display=rx.breakpoints(initial="none", sm="block")),
+            rx.box(mobile_nav(), width="100%", display=rx.breakpoints(initial="block", sm="none")),
             class_name="top-nav",   # sidebar color extends up behind the logo, see style.css
             position="sticky",
             top="0",
@@ -177,6 +170,7 @@ def navigation_layout(content: rx.Component, full_width: bool = False, zero_gap:
             max_width="none" if full_width else "1400px",
             margin="0" if full_width else "0 auto",
         ),
+        bottom_tabs(),
         width="100%",
         min_height="100vh",
         background_color=theme.illini_blue,

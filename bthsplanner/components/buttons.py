@@ -23,12 +23,13 @@ def options_button() -> rx.Component:
 
 
 def filters_button() -> rx.Component:
-    # shows the active filter count so people know filters are on with the panel closed
+    # count stays visible so people know filters are on with the panel closed.
+    # the word "Filters" hides under 768px, see style.css
     count = ExploreState.active_filter_count
-    label = rx.cond(count > 0, "Filters (" + count.to_string() + ")", "Filters")
-    return toolbar_button(
-        label,
-        "funnel",
-        ExploreState.toggle_filters,
-        rx.cond(count > 0, "sidebar-btn has-filters", "sidebar-btn"),
+    return rx.el.button(
+        rx.icon("funnel", size=16),
+        rx.text.span("Filters", class_name="toolbar-label"),
+        rx.cond(count > 0, rx.text.span("(" + count.to_string() + ")")),
+        on_click=ExploreState.toggle_filters,
+        class_name=rx.cond(count > 0, "toolbar-btn sidebar-btn has-filters", "toolbar-btn sidebar-btn"),
     )

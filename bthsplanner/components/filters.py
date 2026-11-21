@@ -1,7 +1,7 @@
 import reflex as rx
 import bthsplanner.theme as theme
 from bthsplanner.backend import ExploreState, MAJOR_NAMES
-from .sidebar.display import sidebar_close_button, sidebar_group, sidebar_section_title
+from .sidebar.display import sidebar_backdrop, sidebar_group, sidebar_section_title
 from .sidebar.styled_select import styled_select
 from .chips import chip
 
@@ -145,18 +145,59 @@ def chip_group(options: list[str], selected, toggle) -> rx.Component:
 
 
 def sort_select() -> rx.Component:
-    # lives in the explore toolbar, not the sidebar. sort isn't a filter
-    return styled_select(
-        ORDER_OPTIONS,
-        ExploreState.order,
-        ExploreState.set_order,
-        "14px",
-        "150px",
-        labels=["Sort: " + o for o in ORDER_OPTIONS],
+    # lives in the explore toolbar, not the sidebar. sort isn't a filter.
+    # full dropdown on desktop, icon-only menu under 768px (style.css swaps them)
+    full = rx.box(
+        styled_select(
+            ORDER_OPTIONS,
+            ExploreState.order,
+            ExploreState.set_order,
+            "14px",
+            "150px",
+            labels=["Sort: " + o for o in ORDER_OPTIONS],
+        ),
+        class_name="sort-full",
     )
+    compact = rx.box(
+        rx.dropdown_menu.root(
+            rx.dropdown_menu.trigger(
+                rx.el.button(
+                    rx.icon("arrow-down-up", size=16),
+                    class_name="toolbar-btn",
+                    aria_label="Sort",
+                ),
+            ),
+            rx.dropdown_menu.content(
+                *[
+                    rx.dropdown_menu.item(
+                        rx.hstack(
+                            rx.text(o),
+                            rx.spacer(),
+                            rx.cond(ExploreState.order == o, rx.icon("check", size=14)),
+                            width="100%",
+                            align_items="center",
+                        ),
+                        on_click=ExploreState.set_order(o),
+                    )
+                    for o in ORDER_OPTIONS
+                ],
+                align="end",
+                class_name="sort-menu",   # styled like the mobile nav menu, see style.css
+            ),
+        ),
+        class_name="sort-icon",
+    )
+    return rx.fragment(full, compact)
 
 
 def explore_sidebar() -> rx.Component:
+    return rx.fragment(
+        sidebar_backdrop(ExploreState.filters_mode, ExploreState.toggle_filters),
+        _explore_sidebar_panel(),
+    )
+
+
+def _explore_sidebar_panel() -> rx.Component:
     return rx.box(
         # content fades out when collapsed
         rx.box(
@@ -176,7 +217,6 @@ def explore_sidebar() -> rx.Component:
                         ),
                         width="100%",
                         align_items="center",
-                        class_name="sidebar-header",   # makes room for the close button on phones, see style.css
                     ),
                     chip_group(GRADE_OPTIONS, ExploreState.selected_grades, ExploreState.toggle_grade),
                     spacing="2",
@@ -208,7 +248,6 @@ def explore_sidebar() -> rx.Component:
             width="100%",
             height="100%",
         ),
-        sidebar_close_button(ExploreState.toggle_filters),
         # width lives in style.css so it can change per screen size
         class_name="explore-sidebar " + ExploreState.filters_mode,
         height=f"calc(100vh - {theme.NAV_HEIGHT})",

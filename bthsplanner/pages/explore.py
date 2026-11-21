@@ -10,6 +10,20 @@ from bthsplanner.components import (
     filters_button,
     sort_select,
 )
+def search_input(placeholder: str, size_class: str) -> rx.Component:
+    return rx.input(
+        # icon sits inside the bar, left of the text
+        rx.input.slot(rx.icon("search", size=16, color=theme.text_dim)),
+        placeholder=placeholder,
+        on_change=ExploreState.set_explore_search_query,
+        value=ExploreState.explore_search_query,
+        flex="1",
+        size="3",
+        background_color=theme.lighter_aa_blue,
+        class_name="search-bar " + size_class,   # border removed in style.css
+    )
+
+
 def meta_badge(content) -> rx.Component:
     # all card badges share one gray style
     return rx.badge(content, color_scheme="gray", variant="soft", radius="full")
@@ -21,17 +35,10 @@ def explore_page() -> rx.Component:
         # toolbar: filters toggle next to the search bar
         rx.hstack(
             filters_button(),
-            rx.input(
-                # icon sits inside the bar, left of the text
-                rx.input.slot(rx.icon("search", size=16, color=theme.text_dim)),
-                placeholder="Search titles, descriptions or keywords...",
-                on_change=ExploreState.set_explore_search_query,
-                value=ExploreState.explore_search_query,
-                flex="1",
-                size="3",
-                background_color=theme.lighter_aa_blue,
-                class_name="search-bar",   # border removed in style.css
-            ),
+            # two copies with different placeholders, style.css shows one.
+            # both use the same state so typing carries over if the screen resizes
+            search_input("Search titles, descriptions or keywords...", "search-full"),
+            search_input("Search", "search-short"),
             sort_select(),
             align_items="center",
             spacing="3",

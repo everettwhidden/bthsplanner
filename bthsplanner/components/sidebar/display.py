@@ -27,32 +27,20 @@ def sidebar_group(title: str, *children) -> rx.Component:
     )
 
 
-def sidebar_close_button(on_close) -> rx.Component:
-    # only shows on phones, where the open sidebar covers the toolbar button (see style.css)
-    return rx.box(
-        rx.icon_button(
-            rx.icon("x", size=20),
-            on_click=on_close,
-            variant="ghost",
-            color_scheme="gray",
-            size="2",
-            style={
-                "cursor": "pointer",
-                "color": theme.text,
-                "background_color": "transparent",
-                "margin": "0 !important",
-                "_hover": {"background_color": "rgba(128, 128, 128, 0.25)"},
-            },
-        ),
-        class_name="sidebar-close",
-        position="absolute",
-        top="12px",
-        right="12px",
-        z_index="20",
-    )
+def sidebar_backdrop(mode, on_close) -> rx.Component:
+    # phones only: dims the page next to the open sidebar, tap it to close (see style.css).
+    # sits before the sidebar so the "sidebar + main" css selectors still work
+    return rx.box(class_name="sidebar-backdrop " + mode, on_click=on_close)
 
 
 def plan_sidebar() -> rx.Component:
+    return rx.fragment(
+        sidebar_backdrop(PlannerState.sidebar_mode, PlannerState.toggle_sidebar),
+        _plan_sidebar_panel(),
+    )
+
+
+def _plan_sidebar_panel() -> rx.Component:
     return rx.box(
         # content fades out when collapsed
         rx.box(
@@ -93,7 +81,6 @@ def plan_sidebar() -> rx.Component:
             width="100%",
             height="100%",
         ),
-        sidebar_close_button(PlannerState.toggle_sidebar),
         # width lives in style.css so it can change per screen size.
         # ends up as "plan-sidebar auto" / "plan-sidebar open" / "plan-sidebar closed"
         class_name="plan-sidebar " + PlannerState.sidebar_mode,
