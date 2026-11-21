@@ -7,6 +7,7 @@ from bthsplanner.components import (
     plan_sidebar,
     export_button,
     options_button,
+    add_course_panel,
 )
 from .freshman import freshman_column
 from .sophomore import sophomore_column
@@ -92,6 +93,7 @@ def index() -> rx.Component:
             padding_bottom="32px",
             padding_x=rx.breakpoints(initial="16px", sm="32px"),
         ),
+        add_course_panel(),
         align="start",
         spacing="0",
         width="100%",

@@ -7,7 +7,7 @@ from bthsplanner.components import (
     course_card,
     elective_card,
     dropdown_card,
-    course_search_modal,
+    open_slot,
     render_major_course,
     senior_physics_cards,
     toggle_dropdown_card
@@ -86,13 +86,20 @@ def senior_column():
                 ),
             course_card("Phys Ed/Lunch", "Physical Education"),
             course_card("Phys Ed/Lunch", "Lunch"),
-            course_search_modal(PlannerState.senior_periods, "Senior"),
+            open_slot(PlannerState.senior_periods, "Senior"),
             width="100%", 
             spacing="3",
             margin_top="0px"
         ),
         align_items="stretch",
         spacing="3",
+        id="year-senior",
+        # outlined while the add course panel is adding to this year
+        class_name=rx.cond(
+            PlannerState.is_search_open & (PlannerState.current_modal_grade == "Senior"),
+            "year-col target",
+            "year-col",
+        ),
         **theme.year_box
     ),
 )

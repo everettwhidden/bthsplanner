@@ -306,6 +306,223 @@ body:has(.explore-sidebar.auto) .top-nav::before {
 }
 
 
+/* ========================== add course panel ==========================
+   right side of the plan page on desktop, bottom sheet on phones */
+
+:root {
+    --library-width: 380px;
+}
+
+.library-panel {
+    position: sticky;
+    top: var(--nav_height);
+    height: calc(100vh - var(--nav_height));
+    align-self: flex-start;
+    flex-shrink: 0;
+    overflow: hidden;
+    width: var(--library-width);
+    background-color: var(--lighter-aa-blue);
+    border-left: 0.5px solid var(--border);
+    transition: width 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* when the year columns are cut off and scroll sideways, run the grid right up to
+   the panel instead of stopping at the page padding. -32px cancels plan-main's
+   right padding. "overflowing" is set by a script in bthsplanner.py */
+body:has(.library-panel.open) .plan-grid-scroll.overflowing {
+    margin-right: -32px;
+    width: calc(100% + 32px);
+}
+
+/* gap after senior when scrolled all the way right, so it doesn't hug the panel.
+   padding on the scroll box gets ignored when grid columns spill out of it, so
+   the grid itself is made wide enough for 4 min-width columns + 3 gaps + the margin */
+body:has(.library-panel.open) .plan-grid-scroll.overflowing .plan-grid {
+    box-sizing: border-box;
+    min-width: calc(4 * var(--plan_col_min) + 3 * 12px + 24px);
+    padding-right: 24px;
+}
+
+/* closed takes no space */
+.library-panel.closed {
+    width: 0;
+    border-left-color: transparent;
+}
+
+/* fixed width so the content doesn't rewrap while it slides */
+.library-inner {
+    width: var(--library-width);
+    opacity: 1;
+    transition: opacity 0.15s ease;
+}
+
+.library-panel.closed .library-inner {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* phones only */
+.library-backdrop,
+.library-grabber {
+    display: none;
+}
+
+.library-row {
+    padding: 12px 0;
+    border-bottom: 0.5px solid var(--border);
+}
+
+.library-row.dimmed {
+    opacity: 0.55;
+}
+
+.library-add-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #3b82f6;
+    background-color: rgba(59, 130, 246, 0.12);
+    cursor: pointer;
+}
+
+.library-add-btn:hover {
+    background-color: rgba(59, 130, 246, 0.22);
+}
+
+.library-show-more {
+    padding: 14px 0;
+    border: none;
+    background: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: #3b82f6;
+    cursor: pointer;
+}
+
+/* bottom of each year column: how much room is left, opens the panel */
+.open-slot {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    background-color: transparent;
+    color: #3b82f6;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.open-slot:hover {
+    background-color: rgba(59, 130, 246, 0.08);
+    border-color: rgba(59, 130, 246, 0.5);
+}
+
+.open-slot.active {
+    border-style: solid;
+    border-color: #3b82f6;
+    background-color: rgba(59, 130, 246, 0.12);
+}
+
+.open-slot-count {
+    color: var(--text-dim);
+    padding-left: 20px;   /* lines up under "Add course", past the plus */
+}
+
+.open-slot.full {
+    justify-content: center;
+    color: var(--text-dim);
+    cursor: default;
+}
+
+.open-slot.full:hover {
+    background-color: transparent;
+    border-color: var(--border);
+}
+
+/* the year the panel is adding to */
+.year-col {
+    transition: box-shadow 0.15s ease;
+}
+
+/* inset so it's drawn inside the column. the grid's scroll box clips anything
+   outside it, which was cutting off the top of the outline */
+.year-col.target {
+    box-shadow: inset 0 0 0 2px #3b82f6;
+}
+
+@media (max-width: 600px) {
+    /* slides up from the bottom like an ios sheet, covers the tab bar.
+       full width the whole time and moved off screen when closed */
+    .library-panel,
+    .library-panel.closed {
+        position: fixed;
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 85dvh;
+        z-index: 300;
+        border-left: none;
+        border-top: 0.5px solid var(--border);
+        border-radius: 16px 16px 0 0;
+        background-color: var(--illini-blue);
+        transform: translateY(100%);
+        transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+        will-change: transform;
+    }
+
+    .library-panel.open {
+        transform: translateY(0);
+    }
+
+    /* stays visible while it slides away */
+    .library-inner,
+    .library-panel.closed .library-inner {
+        width: 100%;
+        height: calc(100% - 17px) !important;
+        opacity: 1;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .library-grabber {
+        display: block;
+        width: 36px;
+        height: 5px;
+        margin: 8px auto 4px;
+        border-radius: 3px;
+        background-color: var(--border);
+    }
+
+    .library-backdrop.open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 290;
+        background-color: rgba(0, 0, 0, 0.3);
+    }
+
+    /* page behind doesn't scroll while the sheet is up */
+    html:has(.library-panel.open) {
+        overflow: hidden;
+    }
+
+    /* the sheet is the page color on phones, so flip the search bar to stand out.
+       !important beats the inline color */
+    .library-search {
+        background-color: var(--lighter-aa-blue) !important;
+    }
+}
+
+
 /* =============================== chips ===============================
    pill toggles for plan credits and explore filters */
 

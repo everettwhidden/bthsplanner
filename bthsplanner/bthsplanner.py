@@ -20,12 +20,31 @@ app = rx.App(
             "if (navigator.standalone || matchMedia('(display-mode: standalone)').matches)"
             " document.documentElement.classList.add('standalone');"
         ),
-        # esc on a course page clicks its back button. lives here so it's added once,
-        # not again every time a course page opens
+        # esc on a course page clicks its back button, on the plan page it closes the
+        # add course panel. lives here so it's added once, not on every page load
         rx.el.script(
             "document.addEventListener('keydown', (e) => {"
-            " if (e.key === 'Escape' && location.pathname.startsWith('/course/'))"
-            " document.getElementById('course-back')?.click(); });"
+            " if (e.key !== 'Escape') return;"
+            " if (location.pathname.startsWith('/course/')) document.getElementById('course-back')?.click();"
+            " else if (document.querySelector('.library-panel.open')) document.getElementById('library-close')?.click(); });"
+        ),
+        # tags the plan grid with "overflowing" while it's too wide and scrolls sideways,
+        # so css can tell (style.css uses it to stretch the grid up to the add course panel).
+        # rechecks on resize, after sidebar animations, and whenever the page changes.
+        # once on, it only turns off when the grid fits with 40px to spare. stretching
+        # the grid can make it fit, and without the buffer it would flip on/off forever
+        rx.el.script(
+            "(() => {"
+            " const check = () => document.querySelectorAll('.plan-grid-scroll').forEach((g) => {"
+            "  const on = g.classList.contains('overflowing');"
+            "  const over = on ? g.scrollWidth > g.clientWidth - 40 : g.scrollWidth > g.clientWidth + 1;"
+            "  if (on !== over) g.classList.toggle('overflowing', over);"
+            " });"
+            " addEventListener('resize', check);"
+            " document.addEventListener('transitionend', check);"
+            " new MutationObserver(check).observe(document.documentElement,"
+            "  {subtree: true, childList: true, attributes: true, attributeFilter: ['class']});"
+            "})();"
         ),
         rx.el.script(
             src="https://umami-production-07b7.up.railway.app/script.js",

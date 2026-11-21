@@ -184,16 +184,19 @@ def course_page() -> rx.Component:
         rx.cond(
             PlannerState.course_not_found,
             not_found(),
-            rx.box(
-                header(),
+            # blank until the course loads, so the last one never flashes
+            rx.cond(
+                course["name"] != "",
                 rx.box(
-                    main_column(),
-                    side_column(),
-                    class_name="course-columns",   # two columns on desktop, stacked on phones
+                    header(),
+                    rx.box(
+                        main_column(),
+                        side_column(),
+                        class_name="course-columns",   # two columns on desktop, stacked on phones
+                    ),
+                    related_section(),
+                    notice_an_issue(),
                 ),
-                related_section(),
-                notice_an_issue(),
-
             ),
         ),
         width="100%",

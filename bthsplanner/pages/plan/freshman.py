@@ -7,7 +7,7 @@ from bthsplanner.components import (
     course_card,
     elective_card,
     dropdown_card,
-    course_search_modal,
+    open_slot,
 
 )
 
@@ -46,12 +46,19 @@ def freshman_column():
                 ),
             course_card("Phys Ed/Lunch", "Physical Education"),
             course_card("Phys Ed/Lunch", "Lunch"),                            
-            course_search_modal(PlannerState.freshman_periods, "Freshman"),
+            open_slot(PlannerState.freshman_periods, "Freshman"),
             width="100%", 
             spacing="3",
             margin_top="0px"
         ),
         align_items="stretch",
+        id="year-freshman",
+        # outlined while the add course panel is adding to this year
+        class_name=rx.cond(
+            PlannerState.is_search_open & (PlannerState.current_modal_grade == "Freshman"),
+            "year-col target",
+            "year-col",
+        ),
         **theme.year_box
         ),
     )

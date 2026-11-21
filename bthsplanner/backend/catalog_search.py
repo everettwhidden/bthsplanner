@@ -96,6 +96,9 @@ def search_electives(
 
         periods = data.get("periods", 1)
         too_large = periods > available_headroom
+        ap_blocked = "AP" in name and ap_limit_reached
+        # why it can't be added right now, empty if it can
+        reason = "No room" if too_large else ("AP limit reached" if ap_blocked else "")
         results.append({
             "name": name,
             "summary": SUMMARIES.get(name, ""),
@@ -104,7 +107,10 @@ def search_electives(
             "semesters": data.get("semesters", 2),
             "credits": f"{float(data.get('credits', 1.0)):.1f}",
             "is_elective": data.get("is_elective", False),
-            "disabled": too_large or ("AP" in name and ap_limit_reached),
+            "disabled": too_large or ap_blocked,
+            "reason": reason,
+            "subject": data.get("subject", "Other"),
+            "is_ap": "AP" in name,
             "grade_badges": grade_badges(
                 data.get("is_elective", False),
                 data.get("grades", []),
