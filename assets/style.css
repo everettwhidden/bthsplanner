@@ -13,6 +13,22 @@ html {
     -webkit-tap-highlight-color: transparent;
 }
 
+/* inherited isn't always enough, some components set their own, so force it on
+   anything tappable */
+a,
+button,
+[role="button"] {
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+/* no focus ring after a click or tap. keyboard focus (tab key) still shows one
+   since that's :focus-visible */
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible) {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
 /* radix pads body when a dropdown/modal opens, the gutter already covers it */
 html body[data-scroll-locked] {
     margin-right: 0 !important;
@@ -545,6 +561,23 @@ body:has(.explore-sidebar.auto) .top-nav::before {
     width: 100%;
     justify-content: center;
     height: 44px;
+}
+
+/* home buttons + their links: no box when tapped/clicked, any focus state */
+.home-mobile-hero a,
+.home-mobile-hero button,
+.home-mobile-extras a,
+.home-mobile-extras button,
+.home-mobile-hero a:focus,
+.home-mobile-hero button:focus,
+.home-mobile-extras a:focus,
+.home-mobile-extras button:focus,
+.home-mobile-hero a:focus-visible,
+.home-mobile-hero button:focus-visible,
+.home-mobile-extras a:focus-visible,
+.home-mobile-extras button:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
 }
 
 
