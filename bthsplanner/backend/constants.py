@@ -21,8 +21,9 @@ HERO_PHRASES = [
     "Made for Tech students",
 ]
 
-# how many random courses the phone home page shows under "Discover a course"
-DISCOVER_COURSE_COUNT = 6
+# how many random courses the home page picks under "Discover a course".
+# phones only show the first 6 (see .home-discover in style.css)
+DISCOVER_COURSE_COUNT = 12
 
 # catalog entries that aren't real classes, never shown under "Discover a course"
 DISCOVER_SKIP = {"Lunch", "Physical Education"}

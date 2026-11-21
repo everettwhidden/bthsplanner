@@ -454,18 +454,15 @@ body:has(.explore-sidebar.auto) .top-nav::before {
 }
 
 
-/* ========================== phone home page ==========================
-   only shows under 768px (see the media query). desktop keeps the old hero */
-
-.home-mobile-hero,
-.home-mobile-extras {
-    display: none !important;
-}
+/* ============================= home page =============================
+   same layout everywhere. phones: building full width along the bottom.
+   desktop (see the min-width query): building in the bottom right corner */
 
 .home-mobile-hero {
     position: relative;
     overflow: hidden;
     width: 100%;
+    height: calc(100vh - var(--nav_height));
     background: linear-gradient(180deg in oklch, var(--illini-blue) 0%, var(--gradient) 70%, var(--gradient) 100%);
 }
 
@@ -522,7 +519,10 @@ body:has(.explore-sidebar.auto) .top-nav::before {
 
 .home-mobile-extras {
     padding: 28px 18px 8px;
+    max-width: 720px;
+    margin: 0 auto;
 }
+
 
 .home-stat-num {
     font-size: 28px;
@@ -631,24 +631,69 @@ body:has(.explore-sidebar.auto) .top-nav::before {
 }
 
 
-/* phones and small tablets (under 768px): bottom tabs, compact toolbar.
-   matches reflex's sm breakpoint the nav uses in navigation.py */
-@media (max-width: 47.99em) {
-    /* phone home: new hero + extras, old hero hidden */
-    .home-desktop-hero {
-        display: none !important;
+/* desktop home (768px and up): building in the bottom right corner like the
+   old hero, bigger headline */
+@media (min-width: 48em) {
+    .home-building {
+        left: auto;
+        right: 0;
+        width: auto;
+        height: 110%;
+        max-width: 55%;
+        object-fit: contain;
+        object-position: bottom right;
     }
 
-    .home-mobile-hero {
-        display: block !important;
-        height: calc(100vh - var(--nav_height) - var(--tabs_height) - var(--tabs_bottom_gap));
+    .home-hero-text {
+        top: 18vh;
+        left: 48px;
+        right: auto;
+    }
+
+    .home-phrase {
+        font-size: 64px;
+        max-width: 480px;
     }
 
     .home-mobile-extras {
-        display: flex !important;
+        padding: 56px 24px 8px;
+        max-width: 900px;
     }
 
-    /* about reads like a paragraph on phones, contact stays centered */
+    .home-stat-num {
+        font-size: 48px;
+    }
+
+    .home-stat-label {
+        font-size: 15px;
+    }
+
+    .home-section-label {
+        font-size: 16px;
+    }
+
+    .home-discover .chip {
+        padding: 8px 16px;
+        font-size: 15px;
+    }
+
+    .home-explore-btn {
+        height: 48px;
+        font-size: 15px;
+    }
+}
+
+
+/* phones and small tablets (under 768px): bottom tabs, compact toolbar.
+   matches reflex's sm breakpoint the nav uses in navigation.py */
+@media (max-width: 47.99em) {
+    /* home hero leaves room for the bottom tabs */
+    .home-mobile-hero {
+        height: calc(100vh - var(--nav_height) - var(--tabs_height) - var(--tabs_bottom_gap));
+    }
+
+    /* about reads like a paragraph on phones, contact stays centered.
+       desktop keeps the original about */
     .home-about {
         padding: 28px 18px 32px !important;
     }
@@ -668,6 +713,11 @@ body:has(.explore-sidebar.auto) .top-nav::before {
         line-height: 1.6 !important;
         color: var(--text-dim);
         margin-bottom: 0 !important;
+    }
+
+    /* 6 courses on phones, 12 on desktop */
+    .home-discover > :nth-child(n + 7) {
+        display: none;
     }
 
     .bottom-tabs {

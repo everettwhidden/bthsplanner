@@ -1,6 +1,6 @@
 import reflex as rx
 
-from bthsplanner.theme import illini_blue, gradient, text, border, NAV_HEIGHT
+from bthsplanner.theme import gradient, text, border
 from bthsplanner.backend import PlannerState, HomeState
 from bthsplanner.components import (
     navigation_layout,
@@ -8,7 +8,7 @@ from bthsplanner.components import (
 )
 from data.courses import COURSE_CATALOG, MAJORS
 
-# phone home counters, pulled from the data so they stay right
+# home counters, pulled from the data so they stay right
 COURSE_COUNT = len(COURSE_CATALOG)
 MAJOR_COUNT = len(MAJORS)
 
@@ -23,7 +23,8 @@ def stat(number: str, label: str) -> rx.Component:
 
 
 def mobile_hero() -> rx.Component:
-    # phones only (see style.css): full screen, phrase + button up top, building along the bottom
+    # full screen, phrase + button up top. building is full width on phones,
+    # bottom right corner on desktop (see style.css)
     return rx.box(
         rx.vstack(
             rx.text(HomeState.hero_phrase, class_name="home-phrase"),
@@ -47,7 +48,7 @@ def mobile_hero() -> rx.Component:
 
 
 def mobile_extras() -> rx.Component:
-    # phones only: counters + random courses, sits between the hero and about
+    # counters + random courses, sits between the hero and about
     return rx.vstack(
         rx.hstack(
             stat(str(COURSE_COUNT), "courses"),
@@ -84,6 +85,7 @@ def mobile_extras() -> rx.Component:
                 wrap="wrap",
                 gap="8px",
                 width="100%",
+                class_name="home-discover",
             ),
             spacing="2",
             width="100%",
@@ -109,46 +111,6 @@ def mobile_extras() -> rx.Component:
 def home_page() -> rx.Component:
     home_page_content = rx.box(
         mobile_hero(),
-        # --- HERO SECTION (desktop) ---
-        rx.box(
-            # text takes whatever width the image leaves, so it wraps instead of overlapping
-            rx.vstack(
-                rx.heading(
-                    "Planning at scale for the nation's largest high school",
-                    font_size="45px",
-                    color="white",
-                    weight="bold",
-                    line_height="1.1",
-                    text_wrap="balance",
-                ),
-                align_items="start",
-                flex="1",
-                min_width="0",
-                padding_left="3rem",
-                padding_bottom="3rem",
-            ),
-            rx.image(
-                src="building.png",
-                height="120%",          # same size the old scale(1.2) gave
-                width="auto",
-                max_width="55%",        # image never takes more than 55% so the text always has room
-                flex_shrink="0",
-                object_fit="contain",
-                object_position="bottom right",
-            ),
-            display="flex",
-            align_items="flex-end",     # both sit at the bottom
-            justify_content="space-between",
-            background=rx.color_mode_cond(
-                f"linear-gradient(180deg in oklch, {illini_blue} 0%, {gradient} 70%, {gradient} 100%)",
-                f"linear-gradient(180deg in oklch, {illini_blue} 0%, {gradient} 70%, {gradient} 100%)",
-            ),
-            width="100vw",
-            height=f"calc(100vh - {NAV_HEIGHT})",
-            position="relative",
-            overflow="hidden",
-            class_name="home-desktop-hero",   # hidden on phones, see style.css
-        ),
         mobile_extras(),
 
         # --- ABOUT SECTION ---
