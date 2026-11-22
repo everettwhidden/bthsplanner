@@ -157,6 +157,11 @@ class RulesMixin(rx.State, mixin=True):
         return self.major == "Finance" and self.j_his == "Participation in Government"
 
     @rx.var(cache=True)
+    def chose_pig_jr(self) -> bool:
+        # non-finance kids who took gov junior year, econ comes with it
+        return self.j_his == "Participation in Government" and not self.has_econ_gov_conflict
+
+    @rx.var(cache=True)
     def needs_sn_ec(self) -> bool:
         # senior year economics dropdown only shows up when a gov course is the senior history pick
         if self.has_macro or self.chose_economics_jr or self.chose_government_jr:
@@ -264,6 +269,9 @@ class RulesMixin(rx.State, mixin=True):
                 "AP Macroeconomics / AP Microeconomics (One Semester each)" in self.junior_electives
             )) and not self.has_econ_gov_conflict and not self.chose_government_jr and not self.has_gov_conflict:
                 courses.append(self.sn_gov)
+
+            if self.chose_pig_jr:
+                courses.append("Economics")
             
             if self.junior_math_override != "":
                 courses.extend(self.filtered_junior_major_courses)
@@ -296,9 +304,10 @@ class RulesMixin(rx.State, mixin=True):
                 if math and self.sn_math_active:
                     courses.append(math)
             # only track senior history rules if they didn't choose economics in junior year
+                        # only track senior history rules if econ/gov wasn't already done junior year
             if self.has_macro:
                 pass
-            elif not self.chose_economics_jr:
+            elif not self.chose_economics_jr and not self.chose_pig_jr:
                 if self.chose_government_jr:
                     courses.append("Economics")
                 else:
@@ -352,7 +361,7 @@ class RulesMixin(rx.State, mixin=True):
     def _enforce_ap_limits(self):
         if self.junior_ap_count > 3:
             if "AP" in self.j_eng: self.j_eng = "English 11"
-            if "AP" in self.j_his: self.j_his = "Regents US History"
+            if "AP" in self.j_his: self.j_his = self._default_j_his()
             if "AP" in self.j_phys: self.j_phys = "Regents Physics"
             if "AP" in self.j_math and not self.math_is_accelerated: self.j_math = "Pre-Calculus"
             while self.junior_ap_count > 3:

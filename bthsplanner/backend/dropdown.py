@@ -60,22 +60,26 @@ class DropdownOptions(PlannerState):
     
     @rx.var
     def j_his_opts(self) -> list[str]:
-        if self.has_econ_gov_conflict: #finance majors have econ gov conflict, macro/micro leaves gov to be taken later or in the same year
-            opts = ["AP US History", "Regents US History", "Participation in Government", "AP African American Studies", "None (free period, gov senior year)"]
-        else:
-            opts = ["AP US History", "Regents US History", "Economics", "AP African American Studies", "None (free period, econ senior year)"]
         if self.has_econ_gov_conflict:
-            opts = [o for o in opts if o not in ("Economics",)]
+            # finance, macro/micro covers econ so gov can go junior or senior year
+            opts = ["AP US History", "Regents US History", "Participation in Government", "AP African American Studies", "None (free period, gov senior year)"]
+        elif self.has_gov_conflict:
+            # law & society, gov is covered by the major so econ is the junior pick
+            opts = ["AP US History", "Regents US History", "Economics", "AP African American Studies", "None (free period, econ senior year)"]
+        else:
+            opts = ["AP US History", "Regents US History", "Participation in Government", "AP African American Studies", "None (free period, econ senior year)"]
 
         if not self.pre_credits.get("US History", False):
             if self.major != "Finance":
                 opts = [o for o in opts if o not in ("Participation in Government", "Economics", "None (free period, econ senior year)")]
             else:
-                opts = [o for o in opts if o not in ("Participation in Government", "Economics", "None (free period, gov senior year)")]
-        else: opts = [o for o in opts if o not in ("Regents US History")]
-        
+                opts = [o for o in opts if o not in ("Economics", "None (free period, gov senior year)")]
+        else:
+            opts = [o for o in opts if o != "Regents US History"]
+
         prior = self._courses_for_year("Freshman") | self._courses_for_year("Sophomore")
-        return _filter(opts, self.j_his, self.junior_ap_count ,prior)
+        return _filter(opts, self.j_his, self.junior_ap_count, prior)
+
     
     @rx.var
     def j_math_opts(self) -> list[str]:
@@ -118,9 +122,11 @@ class DropdownOptions(PlannerState):
             opts = ["AP Macroeconomics with Government", "Economics", "AP US Government", "Participation in Government", "AP Comparative Government"]
             if self.pre_credits.get("US History", False):
                 opts.append("None (free period, econ junior year)")
-            
             if self.major == "Law & Society":
                 opts.remove("AP US Government")
+            # econ only needs to be picked when gov is already covered
+            if not (self.has_gov_conflict or self.chose_government_jr):
+                opts.remove("Economics")
         if self.chose_government_jr:
             opts = [o for o in opts if o not in ("Participation in Government", "AP Comparative Government")]
 

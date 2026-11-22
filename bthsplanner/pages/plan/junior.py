@@ -35,6 +35,10 @@ def junior_column():
             course_card("Social Studies", "Participation in Government")
         ),
         rx.cond(
+            PlannerState.chose_pig_jr,
+            course_card("Economics", "Economics")
+        ),
+        rx.cond(
             PlannerState.need_regents_physics_junior,
             rx.cond(
                 PlannerState.junior_ap_room_for_physics,

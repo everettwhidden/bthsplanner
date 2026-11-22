@@ -28,19 +28,11 @@ class ChoicesMixin(rx.State, mixin=True):
             else:
                 self.j_math = "Pre-Calculus"
                 self.sn_math = "AP Calculus BC"
+        
         if credit == "US History":
-            if checked:
-                if self.major == "Finance":
-                    self.j_his = "Participation in Government"
-                else:
-                    self.j_his = "Economics"
-                    
-            elif self.j_his == "Economics":
-                self.j_his = "Regents US History"
-            elif self.j_his == "Participation in Government":
-                self.j_his = "Regents US History"
-            else:
-                self.j_his = "Regents US History"
+            self.j_his = self._default_j_his()
+            self.sn_his = self._default_sn_his()
+
         if credit == "Language":
             if checked:
                 self.f_lang = next_lang_level(self.pre_language)
@@ -75,9 +67,17 @@ class ChoicesMixin(rx.State, mixin=True):
         # what junior history should default to, based on the US History credit
         if not self.pre_credits.get("US History", False):
             return "Regents US History"
-        if self.major == "Finance" or self.has_econ_gov_conflict:
-            return "Participation in Government"
-        return "Economics"
+        if self.has_gov_conflict:
+            # gov is covered by the major (law & society), so just econ
+            return "Economics"
+        return "Participation in Government"
+
+    
+    def _default_sn_his(self) -> str:
+        # gov already covered (law & society, ap gov), so econ is the senior pick
+        if self.has_gov_conflict or self.chose_government_jr:
+            return "Economics"
+        return "Participation in Government"
 
     def _default_f_sci(self) -> str:
         if not self.pre_credits.get("Biology/Living Environment", False):
@@ -172,13 +172,13 @@ class ChoicesMixin(rx.State, mixin=True):
 
     def change_major(self, val: str):
         self.major = val
-        #reset junior and senior courses
+        # reset junior and senior courses
         self.j_eng = "English 11"
-        self.j_his = self._default_j_his() 
+        self.j_his = self._default_j_his()
         self.j_phys = "Regents Physics"
         self.j_math = self.j_math if self.math_is_accelerated else "Pre-Calculus"
         self.sn_eng = "Creative Writing"
-        self.sn_his = "Participation in Government" if self.major != "Law & Society" else "Economics"
+        self.sn_his = self._default_sn_his()
         self.sn_ec = "Economics"
         self.sn_gov = "Participation in Government"
         self.junior_electives = []
