@@ -90,7 +90,9 @@ COURSE_CATALOG = {
         "credits": 1.0,
         "is_elective": True,
         "subject": "Computer Science",
-        "grades": ["Junior"]
+        "grades": ["Junior"],
+        "fields" : ["cs"],
+        "adjacent" : ["engineering", "math"]
     },
     "AP Computer Science Principles": {
         "description": "This required underclassman course introduces the big ideas of computer science, including creative development, data and information, algorithms, computing systems, and the internet, alongside the social and ethical implications of computing. Using a block-based/visual language such as Snap!, students build programs, work with data, and complete a create performance task, laying the groundwork for later programming coursework and the AP CSP exam.",
@@ -201,7 +203,9 @@ COURSE_CATALOG = {
         "credits": 1.0,
         "is_elective": True,
         "subject": "Science",
-        "available_grades" : ["Senior"]
+        "available_grades" : ["Senior"],
+        "fields" : ["physics", "engineering"],
+        "adjacent" : ["math", "bio_med"]
     },
     "AP Physics C: Mechanics": {
         "description": "This calculus-based senior-year physics course, popular among engineering-track majors, covers kinematics, Newton's laws, work and energy, linear and angular momentum, rotational motion, and oscillations using derivatives and integrals. It corresponds to an introductory calculus-based college mechanics course.",
@@ -1290,7 +1294,7 @@ AP_COURSES = [
     "AP Chemistry",
     "AP Chinese Language & Culture",
     "AP Comparative Government",
-    "AP Computer Science Applications - JAVA",
+    "AP Computer Science Applications",
     "AP Computer Science Principles",
     "AP Cybersecurity",
     "AP English Language & Composition",

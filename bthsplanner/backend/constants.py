@@ -28,3 +28,5 @@ DISCOVER_COURSE_COUNT = 6
 
 # catalog entries that aren't real classes, never shown under "Discover a course"
 DISCOVER_SKIP = {"Lunch", "Physical Education"}
+
+FIELDS = ["cs", "engineering", "math", "physics", "bio_med", "business_finance", "humanities", "arts", "law"]
