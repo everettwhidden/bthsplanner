@@ -10,15 +10,16 @@ from .content import HELP_SECTIONS
 def help_section(section: dict) -> rx.Component:
     is_desc = section.get("desc", False)
     return rx.vstack(
+        # font sizes live in style.css so they can shrink on phones
         rx.heading(
             section["heading"],
-            font_size="22px" if is_desc else "28px",
             color=theme.text,
             margin_bottom="8px",
+            class_name="help-subheading" if is_desc else "help-heading",
         ),
         rx.text(section["body"], color=theme.text) if section["body"] else rx.fragment(),
         align_items="start",
-        font_size = "20px",
+        class_name="help-body",
         spacing="1",
         width="100%",
         white_space="pre-line",

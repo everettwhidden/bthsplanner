@@ -1129,9 +1129,36 @@ html.standalone {
 }
 
 
+/* help page text */
+.help-heading {
+    font-size: 28px !important;
+}
+
+.help-subheading {
+    font-size: 22px !important;
+}
+
+.help-body {
+    font-size: 20px;
+}
+
+
 /* phones and small tablets (under 768px): bottom tabs, compact toolbar.
    matches reflex's sm breakpoint the nav uses in navigation.py */
 @media (max-width: 47.99em) {
+    /* help page: smaller text once the nav collapses */
+    .help-heading {
+        font-size: 22px !important;
+    }
+
+    .help-subheading {
+        font-size: 18px !important;
+    }
+
+    .help-body {
+        font-size: 16px;
+    }
+
     /* home hero leaves room for the bottom tabs */
     .home-mobile-hero {
         height: calc(100vh - var(--nav_height) - var(--tabs_height) - var(--tabs_bottom_gap));
