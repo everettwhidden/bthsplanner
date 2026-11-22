@@ -19,6 +19,7 @@ HERO_PHRASES = [
     "Plan your future",
     "No more guessing",
     "Made for Tech students",
+    ""
 ]
 
 # how many random courses the home page picks under "Discover a course".

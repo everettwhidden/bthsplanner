@@ -78,7 +78,8 @@ class CourseNavMixin(rx.State, mixin=True):
         return rx.redirect(f"/course/{slug}", replace=True)
 
     def on_plan_load(self):
-        # coming back from a course opened in the add course pop-up, reopen it
+        # coming back from a course opened in the add course panel: the panel never
+        # closed, so it's already open when the plan shows up. anything else closes it
         self.is_search_open = self._back_to_search
         self._back_to_search = False
         self._course_from_app = False
@@ -89,12 +90,16 @@ class CourseNavMixin(rx.State, mixin=True):
         self._course_from_app = False
 
     def open_course_details(self, name: str):
-        # course clicked inside the add course pop-up
+        # course clicked inside the add course panel. the panel stays open (is_search_open
+        # isn't touched) so coming back doesn't replay its opening slide
         if time.time() - self._last_dropdown_change < 0.6:
             return
-        self.is_search_open = False
         self._back_to_search = True
-        return self._go_to_course(name)
+        # remember the plan's sideways scroll, the script in bthsplanner.py puts it back
+        return [
+            rx.call_script("window.__planScroll = document.querySelector('.plan-grid-scroll')?.scrollLeft ?? null"),
+            self._go_to_course(name),
+        ]
 
     def open_plan_course(self, name: str):
         # plan page course cards

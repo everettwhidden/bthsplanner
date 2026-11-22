@@ -367,6 +367,32 @@ body:has(.library-panel.open) .plan-grid-scroll.overflowing .plan-grid {
     display: none;
 }
 
+/* subject dropdown in the panel: no border, page color so it stands out like the
+   search bar. !important beats the inline styles from filter_dropdown */
+.library-subject {
+    border: none !important;
+    background-color: var(--illini-blue) !important;
+}
+
+/* while export.js takes the plan picture: no "adding to this year" outline and no
+   dropdown arrows. transition off so the outline is gone instantly, not mid-fade */
+.exporting .year-col {
+    transition: none !important;
+}
+
+.exporting .year-col.target {
+    box-shadow: none !important;
+}
+
+.exporting .plan-grid .rt-SelectIcon {
+    display: none;
+}
+
+/* year switcher: no divider lines between the years, the highlight is enough */
+.library-years .rt-SegmentedControlItemSeparator {
+    display: none;
+}
+
 .library-row {
     padding: 12px 0;
     border-bottom: 0.5px solid var(--border);
@@ -517,7 +543,8 @@ body:has(.library-panel.open) .plan-grid-scroll.overflowing .plan-grid {
 
     /* the sheet is the page color on phones, so flip the search bar to stand out.
        !important beats the inline color */
-    .library-search {
+    .library-search,
+    .library-subject {
         background-color: var(--lighter-aa-blue) !important;
     }
 }

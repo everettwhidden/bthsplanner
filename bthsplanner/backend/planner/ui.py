@@ -1,3 +1,4 @@
+import json
 import reflex as rx
 import time
 
@@ -8,7 +9,7 @@ from ..export import build_plan_xlsx
 
 
 class UiMixin(rx.State, mixin=True):
-    # plan page chrome: sidebar toggle, active tab, excel export, misc helpers.
+    # plan page chrome: sidebar toggle, active tab, downloads, misc helpers.
 
     active_tab: str = "Plan"
 
@@ -53,6 +54,10 @@ class UiMixin(rx.State, mixin=True):
             },
         )
         return rx.download(data=data, filename="brooklyn_tech_plan.xlsx")
+
+    def export_plan_picture(self, file_format: str):
+        # png or pdf. made in the browser from the plan grid, see assets/export.js
+        return rx.call_script(f"exportPlan({json.dumps(file_format)}, {json.dumps(self.major)})")
 
     def mark_dropdown_change(self):
         # phones send a leftover click to whatever is under the dropdown after picking an option

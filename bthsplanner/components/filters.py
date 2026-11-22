@@ -83,7 +83,8 @@ def filter_popover(trigger_label, *items) -> rx.Component:
         ),
     )
 
-def filter_dropdown(trigger_label: rx.Component | str, *items: rx.Component, font: str = "14px", width: str = "100%") -> rx.Component:
+def filter_dropdown(trigger_label: rx.Component | str, *items: rx.Component, font: str = "14px", width: str = "100%", class_name: str = "") -> rx.Component:
+    # class_name goes on the trigger button, for restyling one dropdown in css
     return rx.popover.root(
         rx.popover.trigger(
             rx.button(
@@ -107,6 +108,7 @@ def filter_dropdown(trigger_label: rx.Component | str, *items: rx.Component, fon
                     "cursor": "pointer",
                     "_hover": {"background_color": "rgba(128, 128, 128, 0.25) !important"},
                 },
+                class_name=class_name,
             )
         ),
         rx.popover.content(
@@ -125,13 +127,14 @@ def filter_dropdown(trigger_label: rx.Component | str, *items: rx.Component, fon
         ),
     )
 
-def checkbox_dropdown(options: list[str], selected, toggle, plural: str, empty_label: str) -> rx.Component:
+def checkbox_dropdown(options: list[str], selected, toggle, plural: str, empty_label: str, class_name: str = "") -> rx.Component:
     # dropdown of checkboxes, label shows how many are picked
     count = selected.length()
     label = rx.cond(count > 0, plural + " (" + count.to_string() + ")", empty_label)
     return filter_dropdown(
         label,
         *[checkbox_option(o, selected.contains(o), toggle(o), "14px") for o in options],
+        class_name=class_name,
     )
 
 

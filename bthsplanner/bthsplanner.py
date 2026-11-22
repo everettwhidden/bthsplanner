@@ -39,6 +39,12 @@ app = rx.App(
             "  const on = g.classList.contains('overflowing');"
             "  const over = on ? g.scrollWidth > g.clientWidth - 40 : g.scrollWidth > g.clientWidth + 1;"
             "  if (on !== over) g.classList.toggle('overflowing', over);"
+            # back from a course opened in the add course panel: put the sideways scroll
+            # back where it was. runs as soon as the grid exists, before it's drawn
+            "  if (window.__planScroll != null && document.querySelector('.library-panel.open')) {"
+            "   g.scrollLeft = window.__planScroll;"
+            "   window.__planScroll = null;"
+            "  }"
             " });"
             " addEventListener('resize', check);"
             " document.addEventListener('transitionend', check);"
@@ -46,6 +52,10 @@ app = rx.App(
             "  {subtree: true, childList: true, attributes: true, attributeFilter: ['class']});"
             "})();"
         ),
+        # swipe the add course bottom sheet down to close it on phones
+        rx.el.script(src="/sheet.js", defer=True),
+        # pdf/png plan downloads
+        rx.el.script(src="/export.js", defer=True),
         rx.el.script(
             src="https://umami-production-07b7.up.railway.app/script.js",
             defer=True,

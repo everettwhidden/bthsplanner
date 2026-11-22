@@ -1,5 +1,7 @@
 import reflex as rx
 
+import bthsplanner.theme as theme
+
 from bthsplanner.backend import PlannerState, ExploreState
 
 
@@ -14,8 +16,42 @@ def toolbar_button(label, icon: str, on_click, class_name: str = "") -> rx.Compo
     )
 
 
+def _download_option(label: str, detail: str, icon: str, on_click) -> rx.Component:
+    return rx.dropdown_menu.item(
+        rx.hstack(
+            rx.icon(icon, size=16),
+            rx.text(label),
+            rx.spacer(),
+            rx.text(detail, color=theme.text_dim, font_size="13px"),
+            width="100%",
+            align_items="center",
+            spacing="2",
+        ),
+        on_click=on_click,
+    )
+
+
 def export_button() -> rx.Component:
-    return toolbar_button("Export to Excel", "file-down", PlannerState.export_to_excel)
+    # menu with the three download types. excel is built on the server,
+    # pdf and png are made in the browser (assets/export.js)
+    return rx.dropdown_menu.root(
+        rx.dropdown_menu.trigger(
+            rx.el.button(
+                rx.icon("file-down", size=16),
+                rx.text.span("Download plan", class_name="toolbar-label"),   # hides on phones
+                class_name="toolbar-btn icon-only-btn",
+                aria_label="Download plan",
+            ),
+        ),
+        rx.dropdown_menu.content(
+            _download_option("Excel", ".xlsx", "sheet", PlannerState.export_to_excel),
+            _download_option("PDF", ".pdf", "file-text", PlannerState.export_plan_picture("pdf")),
+            _download_option("Image", ".png", "image", PlannerState.export_plan_picture("png")),
+            align="end",
+            min_width="200px",
+            class_name="sort-menu",   # same look as the explore sort menu
+        ),
+    )
 
 
 def options_button() -> rx.Component:

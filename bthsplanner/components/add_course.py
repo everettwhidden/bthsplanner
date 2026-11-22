@@ -107,6 +107,7 @@ def _header() -> rx.Component:
             on_change=PlannerState.set_library_year,
             size="1",
             width="100%",
+            
             class_name="library-years",
         ),
         rx.text(
@@ -138,6 +139,7 @@ def _header() -> rx.Component:
                     PlannerState.toggle_library_subject,
                     "Subjects",
                     "Any subject",
+                    class_name="library-subject",   # no border, see style.css
                 ),
                 flex="1",
             ),
@@ -184,6 +186,7 @@ def _results() -> rx.Component:
         ),
         flex="1",
         overflow_y="auto",
+        class_name="library-results",   # sheet.js checks its scroll before dragging
         overscroll_behavior="contain",
         padding="4px 16px 16px",
     )
