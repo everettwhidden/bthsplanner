@@ -17,9 +17,12 @@ SIDEBAR_BREAKPOINT = 600
 # phone home page headline, one is picked at random on each visit. 
 HERO_PHRASES = [
     "Plan your future",
-    "No more guessing",
     "Made for Tech students",
-    ""
+    "Know before you pick",
+    "Start planning now",
+    "Own your schedule",
+    "Skip the notes app",
+    "Meet every requirement",
 ]
 
 # how many random courses the home page picks under "Discover a course".
