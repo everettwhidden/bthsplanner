@@ -1129,36 +1129,89 @@ html.standalone {
 }
 
 
-/* help page text */
-.help-heading {
-    font-size: 28px !important;
+/* help page, type matches the course pages (title and subtitle reuse .course-title/.course-subtitle) */
+.help-group-label {
+    font-size: 14px;
+    font-weight: 500;
+    padding-left: 2px;
 }
 
-.help-subheading {
-    font-size: 22px !important;
+.help-accordion {
+    border: 0.5px solid var(--border);
+    border-radius: 11px;
+    overflow: hidden;
+    background-color: var(--lighter-aa-blue);
 }
 
-.help-body {
-    font-size: 20px;
+.help-item {
+    border-bottom: 0.5px solid var(--border);
+    transition: background-color 0.2s ease;
+}
+
+.help-item:last-child {
+    border-bottom: none;
+}
+
+/* same text-colored tint the dropdown cards use */
+@media (hover: hover) {
+    .help-item:hover {
+        background-color: color-mix(in srgb, var(--text) 4%, transparent);
+    }
+}
+
+.help-item[data-state="open"] {
+    background-color: color-mix(in srgb, var(--text) 5%, transparent);
+}
+
+.help-item[data-state="open"] .help-question {
+    font-weight: 600;
+}
+
+/* reflex's own chevron, quieter and a slower spin */
+.help-item svg {
+    color: var(--text-dim);
+    opacity: 0.6;
+    transition: transform 0.25s ease;
+}
+
+.help-question {
+    font-size: 16px;
+    font-weight: 500;
+    text-align: left;
+}
+
+.help-answer {
+    padding-bottom: 8px;
+}
+
+/* long lines are hard to read, the table gets the full width */
+.help-answer > p {
+    max-width: 60ch;
+}
+
+/* credits table */
+.help-table-row {
+    font-size: 15px;
+    font-weight: 500;
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--border);
+}
+
+.help-table-num {
+    font-variant-numeric: tabular-nums;
+}
+
+.help-table-detail {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin-top: 2px;
 }
 
 
 /* phones and small tablets (under 768px): bottom tabs, compact toolbar.
    matches reflex's sm breakpoint the nav uses in navigation.py */
 @media (max-width: 47.99em) {
-    /* help page: smaller text once the nav collapses */
-    .help-heading {
-        font-size: 22px !important;
-    }
-
-    .help-subheading {
-        font-size: 18px !important;
-    }
-
-    .help-body {
-        font-size: 16px;
-    }
-
     /* home hero leaves room for the bottom tabs */
     .home-mobile-hero {
         height: calc(100vh - var(--nav_height) - var(--tabs_height) - var(--tabs_bottom_gap));
