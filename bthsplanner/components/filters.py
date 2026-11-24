@@ -172,7 +172,7 @@ def sort_select() -> rx.Component:
         rx.dropdown_menu.root(
             rx.dropdown_menu.trigger(
                 rx.el.button(
-                    rx.icon("arrow-down-up", size=16),
+                    rx.icon("arrow-down-wide-narrow", size=16),
                     class_name="toolbar-btn icon-only-btn",
                     aria_label="Sort",
                 ),

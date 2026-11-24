@@ -692,16 +692,17 @@ body:has(.library-panel.open) .plan-grid-scroll.overflowing .plan-grid {
 
 
 /* ============================ bottom tabs ============================
-   page tabs along the bottom on phones/small tablets, replaces the nav links */
+   floating pill along the bottom on phones/small tablets, replaces the nav links.
+   same pill in a browser tab and the home screen app, only the gap under it changes */
 
-/* in a safari tab, safari's own toolbar already clears the home bar,
-   so the tabs only need a tiny gap */
+/* browser tab: the browser's own toolbar (safari's floating address bar) already
+   clears the home bar and fixed stuff sits above it, so just a small gap */
 :root {
-    --tabs_height: 60px;
-    --tabs_bottom_gap: 4px;
+    --tabs_height: 56px;
+    --tabs_bottom_gap: 10px;
 }
 
-/* home screen app: no safari toolbar, so leave room for the iphone home bar.
+/* home screen app: no browser toolbar, so float above the iphone home bar.
    env() is 0 unless the site uses viewport-fit=cover, so 20px is the floor.
    "standalone" class gets added by the script in bthsplanner.py */
 html.standalone {
@@ -711,26 +712,20 @@ html.standalone {
 .bottom-tabs {
     display: none;
     position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    left: 12px;
+    right: 12px;
+    bottom: var(--tabs_bottom_gap);
     z-index: 100;
-    height: calc(var(--tabs_height) + var(--tabs_bottom_gap));
-    padding-bottom: var(--tabs_bottom_gap);
-    background-color: var(--illini-blue);
-    border-top: 0.5px solid var(--border);
-}
-
-/* some browsers (chrome on iphone) let the page show through under the tabs,
-   so paint the tab color down past the bottom edge to cover it */
-.bottom-tabs::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 100%;
-    height: 100px;
-    background-color: var(--illini-blue);
+    height: var(--tabs_height);
+    padding: 0 5px;
+    align-items: center;
+    border-radius: 999px;
+    /* see-through so the page blurs behind it as you scroll */
+    background-color: color-mix(in srgb, var(--illini-blue) 80%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    backdrop-filter: blur(16px) saturate(180%);
+    border: 0.5px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
 }
 
 .bottom-tab {
@@ -740,6 +735,8 @@ html.standalone {
     align-items: center;
     justify-content: center;
     gap: 2px;
+    height: calc(100% - 10px);
+    border-radius: 999px;
     font-size: 11px;
     font-weight: 500;
     color: var(--text-dim);
@@ -756,8 +753,8 @@ html.standalone {
     text-decoration: none !important;
 }
 
-/* kill every kind of tap/focus box on the tabs and anything inside them */
-.bottom-tabs,
+/* kill every kind of tap/focus box on anything inside the tabs.
+   not the bar itself, that keeps its shadow */
 .bottom-tabs *,
 .bottom-tabs *:focus,
 .bottom-tabs *:focus-visible,
@@ -769,11 +766,13 @@ html.standalone {
     user-select: none;
 }
 
-/* current page: full text color (white in dark, black in light) with a bolder icon */
+/* current page: full text color (white in dark, black in light), bolder icon,
+   and a soft bubble behind it inside the pill */
 .bottom-tab.active,
 .bottom-tab.active:hover,
 .bottom-tab.active:active {
     color: var(--text) !important;
+    background-color: color-mix(in srgb, var(--text) 8%, transparent);
 }
 
 /* route is open lines, so just bolder */
@@ -1249,9 +1248,10 @@ html.standalone {
         display: flex;
     }
 
-    /* room at the bottom so the tabs don't cover the end of the page */
+    /* room at the bottom so the tabs don't cover the end of the page,
+       plus a little extra since the pill floats */
     body {
-        padding-bottom: calc(var(--tabs_height) + var(--tabs_bottom_gap));
+        padding-bottom: calc(var(--tabs_height) + var(--tabs_bottom_gap) + 12px);
     }
 
     /* toolbar goes icon-only so the search bar keeps its room */
