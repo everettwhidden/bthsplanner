@@ -77,7 +77,7 @@ def help_group(label: str, sections: list[dict]) -> rx.Component:
     )
 
 
-@rx.page(route="/help", title="Blueprint - Help", description="Learn about how Blueprint works.", on_load=PlannerState.change_tab("Help"))
+@rx.page(route="/help", title="BTHS Planner - Help", description="Learn about how BTHS Planner works.", on_load=PlannerState.change_tab("Help"))
 def help_page() -> rx.Component:
     groups = group_sections(HELP_SECTIONS)
     help_content = rx.vstack(

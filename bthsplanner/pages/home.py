@@ -106,7 +106,7 @@ def mobile_extras() -> rx.Component:
 
 
 
-@rx.page(route="/", title="Blueprint", description="Brooklyn Tech's Course Planner", on_load=[PlannerState.change_tab("Home"), PlannerState.reset_course_nav, HomeState.on_load])
+@rx.page(route="/", title="BTHS Planner", description="Brooklyn Tech's Course Planner", on_load=[PlannerState.change_tab("Home"), PlannerState.reset_course_nav, HomeState.on_load])
 def home_page() -> rx.Component:
     home_page_content = rx.box(
         mobile_hero(),
@@ -118,7 +118,7 @@ def home_page() -> rx.Component:
                 rx.vstack(
                     rx.heading("About", font_size = "40px", margin_bottom="1rem", class_name="home-about-title"),
                     rx.text(
-                        "Blueprint is built specifically for Brooklyn Technical High School students to map out their high school career. Whether you are navigating your major courses, electives, AP requirements, this platform makes planning seamless and intuitive."
+                        "BTHS Planner is built specifically for Brooklyn Technical High School students to map out their high school career. Whether you are navigating your major courses, electives, AP requirements, this platform makes planning seamless and intuitive."
                         ,
                         font_size = "20px",
                         line_height="1.7",
@@ -128,7 +128,7 @@ def home_page() -> rx.Component:
                         class_name="home-about-text",
                     ),
                     rx.text(
-                        "Blueprint is currently in Beta, which means it is still developing, may contain bugs, and is provided as is. We are always open to feedback and suggestions to improve the platform.", 
+                        "BTHS Planner is currently in Beta, which means it is still developing, may contain bugs, and is provided as is. We are always open to feedback and suggestions to improve the platform.", 
                         font_size = "20px",         
                         line_height="1.7",
                         margin_bottom="1rem",

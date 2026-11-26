@@ -26,7 +26,7 @@ def meta_badge(content) -> rx.Component:
     # all card badges share one gray style
     return rx.badge(content, color_scheme="gray", variant="soft", radius="full")
 
-@rx.page(route="/explore", title="Blueprint - Explore Courses", description="Explore all of the course offerings at Brooklyn Technical High School.", on_load=[PlannerState.change_tab("Explore"), PlannerState.reset_course_nav])
+@rx.page(route="/explore", title="BTHS Planner - Explore Courses", description="Explore all of the course offerings at Brooklyn Technical High School.", on_load=[PlannerState.change_tab("Explore"), PlannerState.reset_course_nav])
 def explore_page() -> rx.Component:
     explore_main = rx.vstack(
         rx.heading("Explore Courses", font_size="25px", margin_bottom="8px", color=theme.text, class_name="page-title"),   # phones only, see style.css
