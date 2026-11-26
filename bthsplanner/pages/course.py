@@ -168,7 +168,7 @@ def not_found() -> rx.Component:
 
 @rx.page(
     route="/course/[slug]",
-    title="BTHS Planner - Course",
+    title="Blueprint - Course",
     description="Course details at Brooklyn Technical High School.",
     on_load=PlannerState.load_course_page,
 )

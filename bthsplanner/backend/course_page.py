@@ -15,7 +15,7 @@ SLUG_TO_COURSE = {slugify(name): name for name in COURSE_CATALOG}
 
 
 # every subject a course can have, in the order the explore filter lists them.
-# a course's subject is set in data/courses/catalog.py
+# a course's subject is in data/courses/catalog.py
 SUBJECTS = [
     "Math",
     "Science",

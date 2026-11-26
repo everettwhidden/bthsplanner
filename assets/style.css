@@ -1,9 +1,28 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* fonts live here. --font-brand is just the logo and home hero, --font is everything else */
+:root {
+    --font-brand: "Manrope", system-ui, sans-serif;
+    --font: "Inter", system-ui, sans-serif;
+}
+
+.blueprint-font {
+    font-family: var(--font-brand) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
+}
 /* =============================== base =============================== */
 
 body {
     background-color: var(--illini-blue);
     color: var(--text);
-    font-family: system-ui, -apple-system, sans-serif;
+    font-family: var(--font);
+}
+.radix-themes {
+    --default-font-family: var(--font);
+    --heading-font-family: var(--font);
 }
 
 /* reserve scrollbar space so pages don't shift between short and tall.
@@ -124,7 +143,7 @@ html body[data-scroll-locked] {
     width: 100% !important;
     margin: 0 !important;
     cursor: pointer;
-    font-family: system-ui, -apple-system, sans-serif !important;
+    font-family: var(--font) !important;
     font-size: 15px !important;
     font-weight: 600 !important;
     color: var(--text) !important;
@@ -166,7 +185,7 @@ html body[data-scroll-locked] {
 /* dropdown text inside cards matches the static card titles */
 .dropdown-card-wrapper button,
 .dropdown-card-wrapper span {
-    font-family: system-ui, -apple-system, sans-serif !important;
+    font-family: var(--font) !important;
     font-size: 15px !important;
     font-weight: 700 !important;
     color: var(--text) !important;
@@ -813,9 +832,11 @@ html.standalone {
 }
 
 .home-phrase {
+    font-family: var(--font-brand);
     font-size: 42px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.05;
+    letter-spacing: -0.02em;
     color: var(--text);   /* top of the gradient is the page color, so follow the theme */
     max-width: 280px;
 }

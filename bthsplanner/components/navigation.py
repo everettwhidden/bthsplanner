@@ -47,7 +47,7 @@ def brand(text_size: str) -> rx.Component:
                     border_radius="4px",
                 ),
                 rx.text(
-                    "BTHS Planner", size=text_size, weight="bold", color=theme.text,
+                    "Blueprint", size=text_size,  color=theme.text, class_name="blueprint-font",
                     white_space="nowrap",
                     transition="opacity 0s ease",
                     _hover={"opacity": "0.7"},
@@ -146,7 +146,7 @@ def bottom_tabs() -> rx.Component:
 
 def desktop_nav() -> rx.Component:
     return rx.hstack(
-        brand("4"),
+        brand("6"),
         rx.spacer(),
         rx.hstack(
             nav_link("Plan", "/plan"),

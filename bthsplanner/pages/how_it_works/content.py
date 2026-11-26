@@ -1,8 +1,8 @@
 # sections marked rule=True go under "Rules" on the help page, the rest under "Getting started"
 HELP_SECTIONS = [
     {
-        "heading": "What is BTHS Planner?",
-        "body": "BTHS Planner is built for Brooklyn Technical High School students to accurately simulate their 4-year schedule. This tool uses required classes, major specific classes, and electives to calculate course count, period count, and AP count. BTHS Planner is designed to enforce the credits and classes necessary for Brooklyn Tech students to receive a Brooklyn Tech Diploma.",
+        "heading": "What is Blueprint?",
+        "body": "Blueprint is built for Brooklyn Technical High School students to accurately simulate their 4-year schedule. This tool uses required classes, major specific classes, and electives to calculate course count, period count, and AP count. Blueprint is designed to enforce the credits and classes necessary for Brooklyn Tech students to receive a Brooklyn Tech Diploma.",
     },
     {
         "heading": "How do I select a major?",
