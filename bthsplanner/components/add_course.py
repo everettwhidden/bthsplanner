@@ -47,9 +47,6 @@ def _result_row(course: dict) -> rx.Component:
     meta = rx.text(
         course["periods"].to_string(),
         rx.cond(course["periods"] == 1, " period", " periods"),
-        " · ",
-        course["subject"],
-        rx.cond(course["is_ap"], " · AP", ""),
         font_size="13px",
         color=theme.text_dim,
     )

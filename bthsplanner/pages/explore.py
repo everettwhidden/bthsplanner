@@ -26,6 +26,63 @@ def meta_badge(content) -> rx.Component:
     # all card badges share one gray style
     return rx.badge(content, color_scheme="gray", variant="soft", radius="full")
 
+def meta_text(content, color) -> rx.Component:
+    # small detail text on the bottom line of a card
+    return rx.text(content, font_size="13px", font_weight="500", color=color)
+
+
+def course_card(course) -> rx.Component:
+    return rx.box(
+        rx.vstack(
+            # title + description on top
+            rx.vstack(
+                rx.text(course["name"], size="4", weight="bold", color=theme.text, line_height="1.3"),
+                rx.cond(
+                    course["summary"] != "",
+                    rx.text(course["summary"], size="2", color=theme.text_dim, line_height="1.5"),
+                ),
+                spacing="1",
+                align_items="start",
+                width="100%",
+            ),
+            # details pinned to the bottom: length, periods, elective
+            rx.hstack(
+                meta_text(
+                    rx.cond(course["semesters"] == 1, "1 semester", "Full year"),
+                    rx.cond(course["semesters"] == 1, theme.period_color, theme.text_dim),
+                ),
+                meta_text(
+                    rx.cond(
+                        course["periods"] == 1,
+                        f"{course['periods']} period",
+                        f"{course['periods']} periods",
+                    ),
+                    rx.cond(course["periods"] == 1, theme.text_dim, theme.period_color),
+                ),
+                rx.cond(
+                    course["is_elective"],
+                    meta_text("Elective", elective_color),
+                ),
+                spacing="4",
+                align_items="center",
+                wrap="wrap",
+            ),
+            justify="between",
+            align_items="start",
+            height="100%",
+            width="100%",
+        ),
+        on_click=PlannerState.open_explore_course(course["name"]),
+        class_name="explore-card",
+        border=f"0.5px solid {theme.border}",
+        border_radius="12px",
+        padding="20px",
+        height="165px",
+        width="100%",
+        overflow="hidden",
+    )
+
+
 @rx.page(route="/explore", title="BTHS Planner - Explore Courses", description="Explore all of the course offerings at Brooklyn Technical High School.", on_load=[PlannerState.change_tab("Explore"), PlannerState.reset_course_nav])
 def explore_page() -> rx.Component:
     explore_main = rx.vstack(
@@ -71,64 +128,11 @@ def explore_page() -> rx.Component:
         ),
 
         
-        # Fixed Grid layout setup to ensure single search results maintain standard sizing instead of stretching
         rx.box(
-            rx.foreach(
-                ExploreState.explore_catalog,
-                lambda course: rx.box(
-                    rx.vstack(
-                        rx.text(course["name"], size="4", weight="bold", color=theme.text, ),
-                        rx.hstack(
-                            rx.text(
-                                rx.cond(course["semesters"] == 1, "1 semester", "2 semesters"), font_size="14px", color = rx.cond(course["semesters"] == 1, theme.period_color, theme.text_dim), font_weight = "500"
-                            ),
-                            rx.text(
-                                rx.cond(
-                                    course["periods"] == 1,
-                                    f"{course['periods']} period",
-                                    f"{course['periods']} periods",
-                                ), font_size="14px", color = rx.cond(course["periods"] == 1, theme.text_dim, theme.period_color), font_weight = "500"
-                            ),
-        
-                            rx.cond(
-                                course["is_elective"],
-                                rx.text("Elective", font_size="14px", color = elective_color, font_weight = "500"),),
-                            
-                            width="100%",
-                            align_items="start",
-                            spacing="4",
-                            wrap="wrap",
-                        ),
-                        rx.cond(
-                            course["summary"] != "",
-                            rx.text(
-                                course["summary"],
-                                size="2",
-                                color=theme.text,
-                                font_weight="500",
-                        
-                            ),
-                        ),
-                        align_items="start",
-                        spacing="2",
-                        width="100%",
-                    ),
-                    on_click=PlannerState.open_explore_course(course["name"]),
-                    class_name="explore-card",
-                    border=f"0.5px solid {theme.border}",
-                    border_radius="12px",
-                    padding="24px",
-                    padding_top = "15px",
-                    height="165px",
-                    width="100%",
-                    overflow="hidden",
-                )
-            
-            ),
+            rx.foreach(ExploreState.explore_catalog, course_card),
             # grid columns are in style.css so phones can drop to one column
             class_name="explore-grid",
             width="100%",
-        
         ),
         rx.text(
             "All course information and data is found through online sources or from personal knowledge. Please contact your guidance counselor if you are unsure about any course data. Additionally, AI was used to summarize each course and create its description. Because AI can make mistakes, some descriptions may be incorrect or inaccurate. ",
