@@ -170,6 +170,19 @@ class ChoicesMixin(rx.State, mixin=True):
         self.junior_electives = data.get("junior_electives", [])
         self.senior_electives = data.get("senior_electives", [])
 
+
+    def _apply_choice(self, field: str, val: str, check_ap: bool = False):
+        snapshot = self._export_progress_dict()
+        setattr(self, field, val)
+        if check_ap:
+            self._enforce_ap_limits() 
+        self._evict_duplicates()
+        if not self._enforce_period_limits():
+            self._import_progress_dict(snapshot)
+
+
+
+
     def change_major(self, val: str):
         self.major = val
         # reset junior and senior courses
@@ -185,19 +198,9 @@ class ChoicesMixin(rx.State, mixin=True):
         self.senior_electives = []
         self.sn_math = "Multivariable Calculus" if self.math_is_accelerated else "AP Calculus BC"
 
-    def change_f_hist(self, val: str):
-        snapshot = self._export_progress_dict()
-        self.f_hist = val
-        self._evict_duplicates()
-        if not self._enforce_period_limits():
-            self._import_progress_dict(snapshot)
 
     def change_f_sci(self, val: str):
-        snapshot = self._export_progress_dict()
-        self.f_sci = val
-        self._evict_duplicates()
-        if not self._enforce_period_limits():
-            self._import_progress_dict(snapshot)
+        self._apply_choice("f_sci", val)
 
     def change_f_math(self, val: str):
         snapshot = self._export_progress_dict()
@@ -209,11 +212,7 @@ class ChoicesMixin(rx.State, mixin=True):
             self._import_progress_dict(snapshot)
 
     def change_f_lang(self, val: str):
-        snapshot = self._export_progress_dict()
-        self.f_lang = val
-        self._evict_duplicates()
-        if not self._enforce_period_limits():
-            self._import_progress_dict(snapshot)
+        self._apply_choice("f_lang", val)
 
     def change_so_eng(self, val: str):
         snapshot = self._export_progress_dict()
@@ -230,11 +229,7 @@ class ChoicesMixin(rx.State, mixin=True):
                 self._import_progress_dict(snapshot)
 
     def change_so_hist(self, val: str):
-        snapshot = self._export_progress_dict()
-        self.so_hist = val
-        self._evict_duplicates()
-        if not self._enforce_period_limits():
-            self._import_progress_dict(snapshot)
+        self._apply_choice("so_hist", val)
 
     def change_j_his(self, val: str):
         snapshot = self._export_progress_dict()
@@ -261,12 +256,7 @@ class ChoicesMixin(rx.State, mixin=True):
                 self._import_progress_dict(snapshot)
 
     def change_j_phys(self, val: str):
-        snapshot = self._export_progress_dict()
-        self.j_phys = val
-        self._enforce_ap_limits()
-        self._evict_duplicates()
-        if not self._enforce_period_limits():
-            self._import_progress_dict(snapshot)
+        self._apply_choice("j_phys", val, check_ap=True)
 
     def change_j_math(self, val: str):
         snapshot = self._export_progress_dict()
@@ -323,18 +313,10 @@ class ChoicesMixin(rx.State, mixin=True):
         self.sn_phys_c = new_course
 
     def change_j_eng(self, val: str):
-        snapshot = self._export_progress_dict()
-        self.j_eng = val
-        self._evict_duplicates()
-        if not self._enforce_period_limits():
-            self._import_progress_dict(snapshot)
+        self._apply_choice("j_eng", val)
 
     def change_sn_eng(self, val: str):
-        snapshot = self._export_progress_dict()
-        self.sn_eng = val
-        self._evict_duplicates()
-        if not self._enforce_period_limits():
-            self._import_progress_dict(snapshot)
+        self._apply_choice("sn_eng", val)
 
     def change_sn_his(self, val: str):
         snapshot = self._export_progress_dict()
@@ -347,19 +329,9 @@ class ChoicesMixin(rx.State, mixin=True):
         if not self._enforce_period_limits():
             self._import_progress_dict(snapshot)
 
-    def change_sn_ec(self, val: str):
-        snapshot = self._export_progress_dict()
-        self.sn_ec = val
-        self._evict_duplicates()
-        if not self._enforce_period_limits():
-            self._import_progress_dict(snapshot)
 
     def change_sn_gov(self, val: str):
-        snapshot = self._export_progress_dict()
-        self.sn_gov = val
-        self._evict_duplicates()
-        if not self._enforce_period_limits():
-            self._import_progress_dict(snapshot)
+        self._apply_choice("sn_gov", val)
 
     def add_course(self, course_name: str, target_year: str):
         if target_year == "Freshman" and course_name not in self.freshman_electives:

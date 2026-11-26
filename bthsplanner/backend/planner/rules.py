@@ -242,7 +242,7 @@ class RulesMixin(rx.State, mixin=True):
         if year == "Freshman":
             return set([
                 "Design & Drafting for Production (DDP)", "English 9",
-                self.f_hist, self.f_sci, self.f_lang, "Physical Education", "Lunch" 
+                "Pre-AP World History", self.f_sci, self.f_lang, "Physical Education", "Lunch" 
             ] + self.freshman_math_courses + self.freshman_electives)
 
         if year == "Sophomore":
