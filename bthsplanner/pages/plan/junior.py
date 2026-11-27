@@ -26,9 +26,11 @@ def junior_column():
             rx.fragment()
         ),
         rx.cond(
-            (PlannerState.j_his == "None (free period, econ senior year)") | (PlannerState.j_his == "None (free period, gov senior year)"),
-            rx.fragment(),
+            PlannerState.needs_j_his
+            & (PlannerState.j_his != "None (free period, econ senior year)")
+            & (PlannerState.j_his != "None (free period, gov senior year)"),
             dropdown_card("Social Studies", DropdownOptions.j_his_opts, PlannerState.j_his, PlannerState.change_j_his),
+            rx.fragment(),
         ),
         rx.cond(
             PlannerState.chose_economics_jr & ~PlannerState.has_econ_gov_conflict & ~PlannerState.chose_government_jr & ~PlannerState.has_gov_conflict,

@@ -70,7 +70,7 @@ class DropdownOptions(PlannerState):
             opts = ["AP US History", "Regents US History", "Participation in Government", "AP African American Studies", "None (free period, econ senior year)"]
 
         if not self.pre_credits.get("US History", False):
-            # i.e. finance major
+            # i.e. not finance major
             if self.major_covers != {"econ"}:
                 opts = [o for o in opts if o not in ("Participation in Government", "Economics", "None (free period, econ senior year)")]
             else:

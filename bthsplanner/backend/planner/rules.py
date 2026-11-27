@@ -172,6 +172,13 @@ class RulesMixin(rx.State, mixin=True):
         return "gov" in self.elective_covers
     
     @rx.var(cache=True)
+    def needs_j_his(self) -> bool:
+        # nothing left for junior history when us history is pre-credited and the major
+        # covers econ and gov (liu pharmacy)
+        has_us_history = self.pre_credits.get("US History", False)
+        return not (has_us_history and {"econ", "gov"} <= self.major_covers)
+    
+    @rx.var(cache=True)
     def chose_gov_jr_finance(self) -> bool:
         return self.major_covers == {"econ"} and self.j_his == "Participation in Government"
 
@@ -187,6 +194,7 @@ class RulesMixin(rx.State, mixin=True):
             return False
         pick = self._covers([self.sn_his])
         return "gov" in pick and "econ" not in pick
+    
 #-------------------------------------------------------------------------------------------------
     @rx.var(cache=True)
     def has_ap_physics_junior(self) -> bool: return any("AP Physics I" in c for c in MAJORS[self.major].get("Junior", []))
@@ -288,16 +296,21 @@ class RulesMixin(rx.State, mixin=True):
         if year == "Junior":
             math = self.j_math
             # Start with dropdowns and electives as a clean list
-            courses = [ self.j_his, "Physical Education", "Lunch"] + self.junior_electives
+            courses = [ "Physical Education", "Lunch"] + self.junior_electives
 
+            if self.needs_j_his:
+                courses.append(self.j_his)
+                
             if self.major != "LIU Pharmacy":
                 courses.append(self.j_eng)
 
-            # 🎯 If they chose Economics in Junior year, dynamically inject Government into Junior year active tracker
-            if (self.j_his == "Economics" or (
-                "AP Macroeconomics / AP Microeconomics" in self.junior_major_courses or 
-                "AP Macroeconomics / AP Microeconomics" in self.junior_electives
-            )) and not self.has_econ_gov_conflict and not self.chose_government_jr and not self.has_gov_conflict:
+            # econ junior year means gov comes junior year too, unless gov is already covered
+            if (
+                self.j_his == "Economics"
+                and not self.has_econ_gov_conflict
+                and not self.chose_government_jr
+                and not self.has_gov_conflict
+            ):
                 courses.append(self.sn_gov)
 
             if self.chose_pig_jr:
