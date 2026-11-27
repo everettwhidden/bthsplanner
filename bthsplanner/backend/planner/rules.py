@@ -104,6 +104,11 @@ class RulesMixin(rx.State, mixin=True):
     def took_ap_calc_bc_junior(self) -> bool:
         return self.math_is_accelerated or self.j_math == "AP Calculus BC" or self.j_math == "AP Calculus AB"
 
+    @rx.var
+    def sn_math_counts(self) -> bool:
+        # required when they didn't take calc junior year, otherwise it's up to the toggle
+        return not self.took_ap_calc_bc_junior or self.sn_math_active
+    
     @rx.var(cache=True)
     def lang_is_accelerated(self) -> bool: return "II" in self.f_lang
 
@@ -136,7 +141,7 @@ class RulesMixin(rx.State, mixin=True):
 #----------------------------------------Gov / econ stuff-------------------------------------------
     @rx.var(cache=True)
     def has_econ_gov_conflict(self) -> bool:
-        #True if the student already has AP Macroeconomics or AP Macroeconomics / AP Microeconomics (One Semester each)
+        #True if the student already has AP Macroeconomics or AP Macroeconomics / AP Microeconomics 
         conflict_courses = {
             "AP Macroeconomics with Government",
             "AP Macroeconomics / AP Microeconomics",
@@ -278,8 +283,8 @@ class RulesMixin(rx.State, mixin=True):
 
             # 🎯 If they chose Economics in Junior year, dynamically inject Government into Junior year active tracker
             if (self.j_his == "Economics" or (
-                "AP Macroeconomics / AP Microeconomics (One Semester each)" in self.junior_major_courses or 
-                "AP Macroeconomics / AP Microeconomics (One Semester each)" in self.junior_electives
+                "AP Macroeconomics / AP Microeconomics" in self.junior_major_courses or 
+                "AP Macroeconomics / AP Microeconomics" in self.junior_electives
             )) and not self.has_econ_gov_conflict and not self.chose_government_jr and not self.has_gov_conflict:
                 courses.append(self.sn_gov)
 
@@ -305,19 +310,16 @@ class RulesMixin(rx.State, mixin=True):
             courses = [self.sn_eng, "Physical Education", "Lunch"] + self.senior_electives
             
             if self.major == "Physics":
-                if math and self.sn_math_active:
-                    courses.append(math)
                 courses.extend(list(self.selected_senior_physics))
                 courses.append("Modern Physics") 
+            elif self.senior_math_override != "":
+                courses.extend(self.filtered_senior_major_courses)
             else:
-                if self.senior_math_override != "":
-                    courses.extend(self.filtered_senior_major_courses)
-                else:
-                    courses.extend(self.senior_major_courses)
-                if math and self.sn_math_active:
-                    courses.append(math)
+                courses.extend(self.senior_major_courses)
+                
+            if self.sn_math_counts:
+                courses.append(math)
             # only track senior history rules if they didn't choose economics in junior year
-                        # only track senior history rules if econ/gov wasn't already done junior year
             if self.has_macro:
                 pass
             elif not self.chose_economics_jr and not self.chose_pig_jr:
@@ -391,13 +393,6 @@ class RulesMixin(rx.State, mixin=True):
                 self.senior_electives.remove(ap_els[0])
 
     def _enforce_period_limits(self) -> bool:
-        
-        year_to_electives = {
-            "Freshman": "freshman_electives",
-            "Sophomore": "sophomore_electives",
-            "Junior": "junior_electives",
-            "Senior": "senior_electives",
-        }
         ok = True
 
         if (
@@ -408,9 +403,9 @@ class RulesMixin(rx.State, mixin=True):
         ):
             self.selected_senior_physics.remove("AP Physics II")
         
-        for year, attr in year_to_electives.items():
+        for year in YEARS:
+            electives = self._electives_for(year)
             while self._calculate_total_periods(year) > 10:
-                electives = getattr(self, attr)
                 if not electives:
                     ok = False
                     break  # over the cap with no electives left to cut — nothing more to auto-fix
