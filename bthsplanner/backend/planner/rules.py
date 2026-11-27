@@ -2,7 +2,7 @@ import reflex as rx
 
 from data.courses import COURSE_CATALOG, MAJORS
 
-from ..constants import SENIOR_GOV_COURSES, YEARS
+from ..constants import YEARS
 from ..helpers import calculate_total_periods
 
 
@@ -170,9 +170,10 @@ class RulesMixin(rx.State, mixin=True):
         # a gov course added as an elective. electives only on purpose, counting the
         # major here would change law & society's senior history
         return "gov" in self.elective_covers
+    
     @rx.var(cache=True)
     def chose_gov_jr_finance(self) -> bool:
-        return self.major == "Finance" and self.j_his == "Participation in Government"
+        return self.major_covers == {"econ"} and self.j_his == "Participation in Government"
 
     @rx.var(cache=True)
     def chose_pig_jr(self) -> bool:
@@ -181,13 +182,11 @@ class RulesMixin(rx.State, mixin=True):
 
     @rx.var(cache=True)
     def needs_sn_ec(self) -> bool:
-        # senior year economics dropdown only shows up when a gov course is the senior history pick
-        if self.has_macro or self.chose_economics_jr or self.chose_government_jr:
+        # econ gets added senior year when the senior pick is gov-only and econ isn't handled elsewhere
+        if self.has_econ_gov_conflict or self.chose_economics_jr or self.chose_government_jr:
             return False
-        if self.has_econ_gov_conflict:
-            return False
-        return self.sn_his in SENIOR_GOV_COURSES
-
+        pick = self._covers([self.sn_his])
+        return "gov" in pick and "econ" not in pick
 #-------------------------------------------------------------------------------------------------
     @rx.var(cache=True)
     def has_ap_physics_junior(self) -> bool: return any("AP Physics I" in c for c in MAJORS[self.major].get("Junior", []))
