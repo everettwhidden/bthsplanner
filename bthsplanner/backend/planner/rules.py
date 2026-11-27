@@ -398,51 +398,20 @@ class RulesMixin(rx.State, mixin=True):
             self.sn_gov = "Participation in Government"
         self.senior_electives = [c for c in self.senior_electives if c not in prior_after_jr or COURSE_CATALOG.get(c, {}).get("allow_multiple", False)]
 
-    def _enforce_ap_limits(self):
-        if self.junior_ap_count > 3:
-            if "AP" in self.j_eng: self.j_eng = "English 11"
-            if "AP" in self.j_his: self.j_his = self._default_j_his()
-            if "AP" in self.j_phys: self.j_phys = "Regents Physics"
-            if "AP" in self.j_math and not self.math_is_accelerated: self.j_math = "Pre-Calculus"
-            while self.junior_ap_count > 3:
-                ap_els = [c for c in self.junior_electives if "AP" in c]
-                if not ap_els: break
-                self.junior_electives.remove(ap_els[0])
-        if self.senior_ap_count > 3:
-            if "AP" in self.sn_eng: self.sn_eng = "Creative Writing"
-            if "AP" in self.sn_his: self.sn_his = "Participation in Government"
-            if "AP" in self.sn_ec: self.sn_ec = "Economics"
-            while self.senior_ap_count > 3:
-                ap_els = [c for c in self.senior_electives if "AP" in c]
-                if not ap_els: break
-                self.senior_electives.remove(ap_els[0])
 
-    def _enforce_period_limits(self) -> bool:
-        ok = True
-
-        if (
-            self.major == "Physics"
-            and self._calculate_total_periods("Senior") > 10
-            and "AP Physics II" in self.selected_senior_physics
-            and len(self.selected_senior_physics) > 1
-        ):
-            self.selected_senior_physics.remove("AP Physics II")
-        
-        for year in YEARS:
-            electives = self._electives_for(year)
-            while self._calculate_total_periods(year) > 10:
-                if not electives:
-                    ok = False
-                    break  # over the cap with no electives left to cut — nothing more to auto-fix
-                electives.pop(0) 
-        return ok
+    def _year_problem(self, year: str) -> str | None:
+        # limit this one year breaks, or None
+        courses = self._courses_for_year(year)
+        if calculate_total_periods(courses) > 10:
+            return f"Over 10 periods {year.lower()} year"
+        if sum(1 for c in courses if c.startswith("AP")) > 3:
+            return f"Too many APs {year.lower()} year"
+        return None
 
     def _limit_problem(self) -> str | None:
         # first limit the plan breaks, as a message for a toast. None if everything fits
         for year in YEARS:
-            courses = self._courses_for_year(year)
-            if calculate_total_periods(courses) > 10:
-                return f"Over 10 periods {year.lower()} year"
-            if sum(1 for c in courses if c.startswith("AP")) > 3:
-                return f"Too many APs {year.lower()} year"
+            problem = self._year_problem(year)
+            if problem:
+                return problem
         return None

@@ -67,10 +67,12 @@ class AddCourseMixin(rx.State, mixin=True):
 
     def add_course_from_library(self, course_name: str):
         year = self.current_modal_grade
-        self.add_course(course_name, year)
+        problem = self.add_course(course_name, year)
+        if problem:
+            return problem
         # on phones the sheet covers the plan, so say where it went
         return rx.toast.success(f"Added to {year}", class_name="link-toast", duration=1800)
-
+    
     def compute_filtered_catalog(self) -> list[dict]:
         grade = str(self.current_modal_grade).strip()
         years = ["Freshman", "Sophomore", "Junior", "Senior"]
