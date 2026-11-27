@@ -118,6 +118,7 @@ class RulesMixin(rx.State, mixin=True):
     @rx.var(cache=True)
     def took_seminar(self) -> bool: return self.so_eng == "AP Capstone Seminar"
 
+#------------ more hist stuff ------------------
     @rx.var(cache=True)
     def chose_economics_jr(self) -> bool: 
         took_reg_econ = self.j_his == "Economics"
@@ -134,9 +135,7 @@ class RulesMixin(rx.State, mixin=True):
             "AP US Government" in self.junior_electives) or ("AP US Government" in self.senior_major_courses or "AP US Government" in self.senior_electives) or ("AP Comparative Government" in self.senior_electives or "AP Comparative Government" in self.junior_electives)
         )
 
-    @rx.var(cache = True)
-    def has_macro(self) -> bool:
-        return ("AP Macroeconomics with Government" in self.junior_major_courses or "AP Macroeconomics with Government" in self.senior_major_courses)
+
 
 #---------------------------------------- Gov / econ stuff -------------------------------------------
     def _covers(self, courses) -> set[str]:
@@ -145,11 +144,20 @@ class RulesMixin(rx.State, mixin=True):
             tags |= COURSE_CATALOG.get(course, {}).get("covers", set())
         return tags
     
+        # what the major alone covers
+    @rx.var(cache=True)
+    def major_covers(self) -> set[str]:
+        return self._covers(self.junior_major_courses + self.senior_major_courses)
+
+    # major plus electives. only junior/senior, econ and gov courses can't be taken before junior year
     @rx.var(cache=True)
     def outside_covers(self) -> set[str]:
-        return self._covers(
-            self.junior_major_courses + self.senior_major_courses 
-            + self.junior_electives + self.senior_electives)
+        return self.major_covers | self._covers(self.junior_electives + self.senior_electives)
+
+    @rx.var(cache=True)
+    def has_macro(self) -> bool:
+        # major covers both econ and gov (liu pharmacy's macro w/ gov)
+        return {"econ", "gov"} <= self.major_covers
     
     @rx.var(cache=True)
     def has_econ_gov_conflict(self) -> bool:
