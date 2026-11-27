@@ -166,9 +166,9 @@ class RulesMixin(rx.State, mixin=True):
 
     @rx.var(cache=True)
     def has_gov_conflict(self) -> bool:
-        #if student is LAS major or taking ap us gov
-        return self.major == "Law & Society" or "AP US Government" in MAJORS[self.major].get("Junior", [])
-
+        # major covers gov but not econ (law & society)
+        return "gov" in self.major_covers and "econ" not in self.major_covers
+    
     @rx.var(cache=True)
     def chose_gov_jr_finance(self) -> bool:
         return self.major == "Finance" and self.j_his == "Participation in Government"
