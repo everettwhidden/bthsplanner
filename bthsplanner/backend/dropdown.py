@@ -70,7 +70,8 @@ class DropdownOptions(PlannerState):
             opts = ["AP US History", "Regents US History", "Participation in Government", "AP African American Studies", "None (free period, econ senior year)"]
 
         if not self.pre_credits.get("US History", False):
-            if self.major != "Finance":
+            # i.e. finance major
+            if self.major_covers != {"econ"}:
                 opts = [o for o in opts if o not in ("Participation in Government", "Economics", "None (free period, econ senior year)")]
             else:
                 opts = [o for o in opts if o not in ("Economics", "None (free period, gov senior year)")]
@@ -122,8 +123,6 @@ class DropdownOptions(PlannerState):
             opts = ["AP Macroeconomics with Government", "Economics", "AP US Government", "Participation in Government", "AP Comparative Government"]
             if self.pre_credits.get("US History", False):
                 opts.append("None (free period, econ junior year)")
-            if self.major == "Law & Society":
-                opts.remove("AP US Government")
             # econ only needs to be picked when gov is already covered
             if not (self.has_gov_conflict or self.chose_government_jr):
                 opts.remove("Economics")
