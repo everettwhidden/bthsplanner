@@ -128,37 +128,33 @@ class RulesMixin(rx.State, mixin=True):
     def chose_african_jr(self) -> bool:
         return self.j_his == "AP African American Studies" 
 
-    @rx.var(cache=True)
-    def chose_government_jr(self) -> bool:
-        return (
-            ("AP US Government" in self.junior_major_courses or 
-            "AP US Government" in self.junior_electives) or ("AP US Government" in self.senior_major_courses or "AP US Government" in self.senior_electives) or ("AP Comparative Government" in self.senior_electives or "AP Comparative Government" in self.junior_electives)
-        )
-
-
-
 #---------------------------------------- Gov / econ stuff -------------------------------------------
     def _covers(self, courses) -> set[str]:
         tags = set()
         for course in courses:
             tags |= COURSE_CATALOG.get(course, {}).get("covers", set())
         return tags
-    
-        # what the major alone covers
+
+    # what the major alone covers
     @rx.var(cache=True)
     def major_covers(self) -> set[str]:
         return self._covers(self.junior_major_courses + self.senior_major_courses)
 
-    # major plus electives. only junior/senior, econ and gov courses can't be taken before junior year
+    # what electives cover. only junior/senior, econ and gov courses can't be taken before junior year
+    @rx.var(cache=True)
+    def elective_covers(self) -> set[str]:
+        return self._covers(self.junior_electives + self.senior_electives)
+
+    # major plus electives
     @rx.var(cache=True)
     def outside_covers(self) -> set[str]:
-        return self.major_covers | self._covers(self.junior_electives + self.senior_electives)
+        return self.major_covers | self.elective_covers
 
     @rx.var(cache=True)
     def has_macro(self) -> bool:
         # major covers both econ and gov (liu pharmacy's macro w/ gov)
         return {"econ", "gov"} <= self.major_covers
-    
+
     @rx.var(cache=True)
     def has_econ_gov_conflict(self) -> bool:
         # econ is covered by major or by electives
@@ -168,7 +164,12 @@ class RulesMixin(rx.State, mixin=True):
     def has_gov_conflict(self) -> bool:
         # major covers gov but not econ (law & society)
         return "gov" in self.major_covers and "econ" not in self.major_covers
-    
+
+    @rx.var(cache=True)
+    def chose_government_jr(self) -> bool:
+        # a gov course added as an elective. electives only on purpose, counting the
+        # major here would change law & society's senior history
+        return "gov" in self.elective_covers
     @rx.var(cache=True)
     def chose_gov_jr_finance(self) -> bool:
         return self.major == "Finance" and self.j_his == "Participation in Government"
