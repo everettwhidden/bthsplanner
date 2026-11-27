@@ -6,6 +6,13 @@ from ..helpers import build_partner_map, next_lang_level
 
 from ..constants import SN_MATH_AFTER
 
+
+def _toast_error(msg: str):
+    return rx.toast.error(msg, class_name="link-toast", duration=2500)
+
+def _toast_info(msg: str):
+    return rx.toast.info(msg, class_name="link-toast", duration=2500)
+
 class ChoicesMixin(rx.State, mixin=True):
     # the student's picks: major, every dropdown, electives, and the handlers that change them.
 
@@ -42,20 +49,22 @@ class ChoicesMixin(rx.State, mixin=True):
                 self.f_lang = next_lang_level(self.pre_language)
             else:
                 self.f_lang = self.pre_language
-            self.sync_so_eng_for_language()
+            
         
         if credit in ("Biology/Living Environment", "Algebra I"):
             self.sync_f_sci()
         
         self._evict_duplicates()
+        
         problem = self._limit_problem()
+        
         if problem:
             self._import_progress_dict(snapshot)
             self.pre_credits[credit] = not checked  # not in the snapshot, undo by hand
-            return rx.toast.error(problem, class_name="link-toast", duration=2500)
+            return _toast_error(problem)
         if note:
-            return rx.toast.info(note, class_name="link-toast", duration=2500)
-
+            return _toast_info(note)
+        
     pre_language: str = "Spanish I"
 
     def change_pre_language(self, val: str):
@@ -95,9 +104,7 @@ class ChoicesMixin(rx.State, mixin=True):
         else:
             return self.f_sci
 
-    def sync_so_eng_for_language(self):
-        if self.sophomore_ap_count > 3 and self.so_eng == "AP Capstone Seminar":
-            self.so_eng = "English 10"
+    
 
     #initial courses and majors; one that can change, so not hardcoded ones 
     major: str = "Aerospace Engineering"
@@ -186,7 +193,7 @@ class ChoicesMixin(rx.State, mixin=True):
         problem = self._limit_problem()
         if problem:
             self._import_progress_dict(snapshot)
-            return rx.toast.error(problem, class_name="link-toast", duration=2500)
+            return _toast_error(problem)
 
     def change_major(self, val: str):
         self.major = val
@@ -226,7 +233,7 @@ class ChoicesMixin(rx.State, mixin=True):
         problem = self._limit_problem()
         if problem:
             self._import_progress_dict(snapshot)
-            return rx.toast.error(problem, class_name="link-toast", duration=2500)
+            return _toast_error(problem)
 
     def change_so_hist(self, val: str):
         return self._apply_choice("so_hist", val)
@@ -253,7 +260,7 @@ class ChoicesMixin(rx.State, mixin=True):
         problem = self._limit_problem()
         if problem:
             self._import_progress_dict(snapshot)
-            return rx.toast.error(problem, class_name="link-toast", duration=2500)
+            return _toast_error(problem)
             
 
     def change_j_phys(self, val: str):
@@ -281,7 +288,7 @@ class ChoicesMixin(rx.State, mixin=True):
         problem = self._limit_problem()
         if problem:
             self._import_progress_dict(snapshot)
-            return rx.toast.error(problem, class_name="link-toast", duration=2500)
+            return _toast_error(problem)
         
     def change_sn_math(self, val: str):
         snapshot = self._export_progress_dict()
@@ -292,7 +299,7 @@ class ChoicesMixin(rx.State, mixin=True):
         problem = self._limit_problem()
         if problem:
             self._import_progress_dict(snapshot)
-            return rx.toast.error(problem, class_name="link-toast", duration=2500)
+            return _toast_error(problem)
 
     def toggle_sn_math(self):
         self.sn_math_active = not self.sn_math_active
@@ -305,7 +312,7 @@ class ChoicesMixin(rx.State, mixin=True):
         if problem:
             # undo, sn_math_active isn't in the snapshot dict so flip it back by hand
             self.sn_math_active = False
-            return rx.toast.error(problem, class_name="link-toast", duration=2500)
+            return _toast_error(problem)
 
     #for physcs majors physics II and or Physics c e and m
     selected_senior_physics: set[str] = {"AP Physics C: Electricity & Magnetism"}
@@ -318,23 +325,24 @@ class ChoicesMixin(rx.State, mixin=True):
         if course_name in self.selected_senior_physics:
             if len(self.selected_senior_physics) > 1:
                 self.selected_senior_physics.remove(course_name)
-        else:
-            self.selected_senior_physics.add(course_name)
-            if self.senior_periods > 10 or self.senior_ap_count > 3:
-                other = [c for c in self.selected_senior_physics if c != course_name]
-                for c in other:
-                    self.selected_senior_physics.remove(c)
+            return
+        
+        self.selected_senior_physics.add(course_name)
+        problem = self._year_problem("Senior") 
+        if problem:
+            self.selected_senior_physics.remove(course_name)
+            return _toast_error(problem)
 
     def change_sn_phys_c(self, new_course: str):
         old_course = self.sn_phys_c
         if old_course in self.selected_senior_physics:
             self.selected_senior_physics.remove(old_course)
             self.selected_senior_physics.add(new_course)
-            if self.senior_periods > 10:
-                # too many periods, undo the swap
+            problem = self._year_problem("Senior")
+            if problem:
                 self.selected_senior_physics.remove(new_course)
                 self.selected_senior_physics.add(old_course)
-                return
+                return _toast_error(problem)
         self.sn_phys_c = new_course
 
     def change_j_eng(self, val: str):
@@ -354,7 +362,7 @@ class ChoicesMixin(rx.State, mixin=True):
         problem = self._limit_problem()
         if problem:
             self._import_progress_dict(snapshot)
-            return rx.toast.error(problem, class_name="link-toast", duration=2500)
+            return _toast_error(problem)
 
 
     def change_sn_gov(self, val: str):
