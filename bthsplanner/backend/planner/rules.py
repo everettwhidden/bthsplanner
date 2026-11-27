@@ -2,7 +2,7 @@ import reflex as rx
 
 from data.courses import COURSE_CATALOG, MAJORS
 
-from ..constants import SENIOR_GOV_COURSES
+from ..constants import SENIOR_GOV_COURSES, YEARS
 from ..helpers import calculate_total_periods
 
 
@@ -237,6 +237,19 @@ class RulesMixin(rx.State, mixin=True):
     @rx.var
     def filtered_senior_major_courses(self) -> list[str]:
         return [c for c in self.senior_major_courses if c not in self._math_overrides]
+
+    def _courses_before(self, year: str) -> set:
+        courses = set()
+        for grade in YEARS:
+            if grade == year:
+                break
+            courses |= self._courses_for_year(grade) 
+        return courses
+    
+    # start with an empty set
+    # loop over YEARS; stop when you hit `year`
+    # union each earlier year's courses into the set
+    # return the set
 
     def _courses_for_year(self, year: str) -> set:
         if year == "Freshman":

@@ -45,17 +45,17 @@ class DropdownOptions(PlannerState):
     @rx.var
     def so_eng_opts(self) -> list[str]:
         opts = ["English 10", "AP Capstone Seminar"]
-        return _filter(opts, self.so_eng, self.sophomore_ap_count , self._courses_for_year("Freshman"))
+        return _filter(opts, self.so_eng, self.sophomore_ap_count , self._courses_before("Sophomore"))
     
     @rx.var
     def so_hist_opts(self) -> list[str]:
         opts = ["AP European History", "AP World History", "Regents Global History"]
-        return _filter(opts, self.so_hist, self.sophomore_ap_count , self._courses_for_year("Freshman"))
+        return _filter(opts, self.so_hist, self.sophomore_ap_count , self._courses_before("Sophomore"))
     
     @rx.var
     def j_eng_opts(self) -> list[str]:
         opts = ["AP English Language & Composition", "English 11"]
-        prior = self._courses_for_year("Freshman") | self._courses_for_year("Sophomore")
+        prior = self._courses_before("Junior")
         return _filter(opts, self.j_eng, self.junior_ap_count , prior)
     
     @rx.var
@@ -77,14 +77,14 @@ class DropdownOptions(PlannerState):
         else:
             opts = [o for o in opts if o != "Regents US History"]
 
-        prior = self._courses_for_year("Freshman") | self._courses_for_year("Sophomore")
+        prior = self._courses_before("Junior")
         return _filter(opts, self.j_his, self.junior_ap_count, prior)
 
     
     @rx.var
     def j_math_opts(self) -> list[str]:
         opts = ["AP Calculus AB", "AP Calculus BC"] if self.math_is_accelerated else ["Pre-Calculus", "AP Calculus AB", "AP Calculus BC"]
-        prior = self._courses_for_year("Freshman") | self._courses_for_year("Sophomore")
+        prior = self._courses_before("Junior")
         return _filter(opts, self.j_math, self.junior_ap_count, prior)
     
     @rx.var
@@ -103,13 +103,13 @@ class DropdownOptions(PlannerState):
             opts = ["Multivariable Calculus", "AP Calculus BC"] if self.j_math == "AP Calculus AB" else ["Multivariable Calculus"]    
         else:
             opts = ["Multivariable Calculus", "Linear Algebra", "AP Calculus BC"] if self.j_math == "AP Calculus AB" else ["Multivariable Calculus", "Linear Algebra"]
-        prior = self._courses_for_year("Freshman") | self._courses_for_year("Sophomore") | self._courses_for_year("Junior")
+        prior = self._courses_before("Senior")
         return _filter(opts, self.sn_math, False, prior)
     
     @rx.var
     def sn_eng_opts(self) -> list[str]:
         opts = ["AP Capstone Research", "AP English Literature & Composition", "Creative Writing", "Film & Literature", "Graphic Novels", "Journalism", "Science Fiction & Fantasy", "Mystery, Horror & the Supernatural", "Live, Love, & Death", "Drama", "Yearbook"] if self.so_eng == "AP Capstone Seminar" else [ "AP English Literature & Composition", "Creative Writing", "Film & Literature", "Graphic Novels", "Journalism", "Science Fiction & Fantasy", "Mystery, Horror & the Supernatural", "Live, Love, & Death", "Drama", "Yearbook"]
-        prior = self._courses_for_year("Freshman") | self._courses_for_year("Sophomore") | self._courses_for_year("Junior")
+        prior = self._courses_before("Senior")
         return _filter(opts, self.sn_eng, self.senior_ap_count , prior)
     
     @rx.var
@@ -130,20 +130,20 @@ class DropdownOptions(PlannerState):
         if self.chose_government_jr:
             opts = [o for o in opts if o not in ("Participation in Government", "AP Comparative Government")]
 
-        prior = self._courses_for_year("Freshman") | self._courses_for_year("Sophomore") | self._courses_for_year("Junior")
+        prior = self._courses_before("Senior")
         return _filter(opts, self.sn_his, self.senior_ap_count, prior)
       
     @rx.var
     def sn_ec_opts(self) -> list[str]:
         opts = [#"AP Macroeconomics with Government", 
                 "Economics"]
-        prior = self._courses_for_year("Freshman") | self._courses_for_year("Sophomore") | self._courses_for_year("Junior")
+        prior = self._courses_before("Senior")
         return _filter(opts, self.sn_ec, self.senior_ap_count , prior)
     
     @rx.var
     def sn_gov_opts(self) -> list[str]:
         opts = ["AP US Government", "Participation in Government", "AP Comparative Government"]
-        prior = self._courses_for_year("Freshman") | self._courses_for_year("Sophomore") | self._courses_for_year("Junior")
+        prior = self._courses_before("Senior")
         return _filter(opts, self.sn_gov, self.senior_ap_count, prior)
     
     @rx.var
