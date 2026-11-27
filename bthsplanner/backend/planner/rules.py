@@ -138,7 +138,19 @@ class RulesMixin(rx.State, mixin=True):
     def has_macro(self) -> bool:
         return ("AP Macroeconomics with Government" in self.junior_major_courses or "AP Macroeconomics with Government" in self.senior_major_courses)
 
-#----------------------------------------Gov / econ stuff-------------------------------------------
+#---------------------------------------- Gov / econ stuff -------------------------------------------
+    def _covers(self, courses) -> set[str]:
+        tags = set()
+        for course in courses:
+            tags |= COURSE_CATALOG.get(course, {}).get("covers", set())
+        return tags
+    
+    @rx.var(cache=True)
+    def outside_covers(self) -> set[str]:
+        return self._covers(
+            self.junior_major_courses + self.senior_major_courses 
+            + self.junior_electives + self.senior_electives)
+    
     @rx.var(cache=True)
     def has_econ_gov_conflict(self) -> bool:
         #True if the student already has AP Macroeconomics or AP Macroeconomics / AP Microeconomics 
