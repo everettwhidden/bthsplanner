@@ -316,7 +316,7 @@ class RulesMixin(rx.State, mixin=True):
                 courses.extend(self.filtered_senior_major_courses)
             else:
                 courses.extend(self.senior_major_courses)
-                
+
             if self.sn_math_counts:
                 courses.append(math)
             # only track senior history rules if they didn't choose economics in junior year
@@ -337,7 +337,7 @@ class RulesMixin(rx.State, mixin=True):
 
     @rx.var
     def all_courses(self) -> set[str]:
-        return self._courses_for_year("Freshman") | self._courses_for_year("Sophomore") | self._courses_for_year("Junior") | self._courses_for_year("Senior") 
+        return self._courses_before(None)
 
     def _evict_duplicates(self):
         fr = self._courses_for_year("Freshman")
