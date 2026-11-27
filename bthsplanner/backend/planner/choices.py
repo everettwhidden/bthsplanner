@@ -1,6 +1,6 @@
 import reflex as rx
 
-from data.courses import MAJORS, double_alternates
+from data.courses import double_alternates
 
 from ..helpers import build_partner_map, next_lang_level
 
@@ -15,7 +15,7 @@ class ChoicesMixin(rx.State, mixin=True):
         "Biology/Living Environment" : False,
     }
 
-    partner_map: dict[str, str] =build_partner_map(double_alternates)
+    partner_map: dict[str, str] = build_partner_map(double_alternates)
 
     def toggle_pre_credit(self, credit: str, checked: bool):
         snapshot = self._export_progress_dict()
@@ -171,6 +171,7 @@ class ChoicesMixin(rx.State, mixin=True):
         self.senior_electives = data.get("senior_electives", [])
 
 
+    #helper for change_
     def _apply_choice(self, field: str, val: str, check_ap: bool = False):
         snapshot = self._export_progress_dict()
         setattr(self, field, val)
@@ -252,8 +253,7 @@ class ChoicesMixin(rx.State, mixin=True):
         self._evict_duplicates()
         if not self._enforce_period_limits():
             self._import_progress_dict(snapshot)
-            if not self._enforce_period_limits():
-                self._import_progress_dict(snapshot)
+            
 
     def change_j_phys(self, val: str):
         self._apply_choice("j_phys", val, check_ap=True)
@@ -333,29 +333,18 @@ class ChoicesMixin(rx.State, mixin=True):
     def change_sn_gov(self, val: str):
         self._apply_choice("sn_gov", val)
 
+    #helper for add_course 
+    def _electives_for(self, year: str) -> list[str]:
+        return getattr(self, f"{year.lower()}_electives")
+    
     def add_course(self, course_name: str, target_year: str):
-        if target_year == "Freshman" and course_name not in self.freshman_electives:
-            self.freshman_electives.append(course_name)
-        elif target_year == "Sophomore" and course_name not in self.sophomore_electives:
-            self.sophomore_electives.append(course_name)
-        elif target_year == "Junior" and course_name not in self.junior_electives:
-            self.junior_electives.append(course_name)
-        elif target_year == "Senior" and course_name not in self.senior_electives:
-            self.senior_electives.append(course_name)
+        electives = self._electives_for(target_year)
+        if course_name not in electives:
+            electives.append(course_name)
         self._evict_duplicates()
 
+
     def delete_course(self, course_name: str, target_year: str):
-        junior_reqs = MAJORS[self.major].get("Junior", [])
-        senior_reqs = MAJORS[self.major].get("Senior", [])
-        
-        if course_name in junior_reqs or course_name in senior_reqs:
-            return rx.window_alert(f"Cannot delete {course_name}! This course is a core requirement for {self.major}.")
-            
-        if target_year == "Freshman" and course_name in self.freshman_electives:
-            self.freshman_electives.remove(course_name)
-        elif target_year == "Sophomore" and course_name in self.sophomore_electives:
-            self.sophomore_electives.remove(course_name)
-        elif target_year == "Junior" and course_name in self.junior_electives:
-            self.junior_electives.remove(course_name)
-        elif target_year == "Senior" and course_name in self.senior_electives:
-            self.senior_electives.remove(course_name)
+        electives = self._electives_for(target_year)
+        if course_name in electives:
+            electives.remove(course_name)
