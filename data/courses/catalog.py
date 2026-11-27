@@ -82,7 +82,8 @@ COURSE_CATALOG = {
         "subject": "History & Social Science",
         "grades": [ "Senior"],
         "semesters" : 1,
-        "color" : history_color
+        "color" : history_color,
+        "covers" : {"gov"}
     },
     "AP Computer Science Applications": {
         "description": "This is the core junior-year course for the Computer Engineering major, teaching object-oriented programming in Java, including classes, arrays, and 2D array structures, alongside algorithm design and analysis. Students build a portfolio of Java programs while preparing for the AP Computer Science A exam.",
@@ -184,6 +185,7 @@ COURSE_CATALOG = {
         "is_elective": False,
         "subject": "Business & Finance",
         "grades": ["Junior"],
+        "covers" : {"econ"}
         
     },
     "AP Macroeconomics with Government": {
@@ -193,7 +195,8 @@ COURSE_CATALOG = {
         "is_elective": True,
         "subject": "History & Social Science",
         "available_grades" : ["Senior"],
-        "color" : history_color
+        "color" : history_color,
+        "covers" : {"econ", "gov"}
     },
     "AP Physics C: Electricity & Magnetism": {
         "description": "This calculus-based, double-period senior course covers the AP Physics C: Mechanics curriculum during the first semester, and the AP Physics C: Electricity & Magnetism curriculum during the second semester. The E&M curriculum covers electrostatics, conductors and capacitors, dielectrics, DC and RC circuits, magnetic fields, and electromagnetic induction. This course corresponds to a first and second-semester calculus-based college physics course. This course is viewed as the gold standard for students looking to go into engineering. Seats are limited, with physics majors getting automatic priority seating and very few non-physics major spots available.",
@@ -287,6 +290,7 @@ COURSE_CATALOG = {
         "subject": "History & Social Science",
         "available_grades" : ["Senior"],
         "color" : history_color,
+        "covers" : {"gov"}
 
     },
     "AP US History": {
@@ -492,7 +496,8 @@ COURSE_CATALOG = {
         "semesters" : 2,
         "is_elective": False,
         "subject": "Law",
-        "grades": ["Junior"]
+        "grades": ["Junior"],
+        "covers" : {"gov"}
     },
     "Constitutional Law II / Legal Research": {
         "description": "This senior-year Law & Society major course builds on Constitutional Law I with a deeper look at civil rights statutes and case law, alongside training in legal research and writing standard legal briefs.",
@@ -602,7 +607,8 @@ COURSE_CATALOG = {
         "is_elective" : False,
         "subject": "History & Social Science",
         "grades": ["Senior"],
-        "color" : history_color
+        "color" : history_color,
+        "covers" : {"econ"}
     },
     "Engineering Statics": {
         "description": "This junior-year Civil Engineering major course covers the analysis of forces on structures in equilibrium, including vector representation of forces, moments, trusses, and load distribution. It provides the structural-analysis foundation used in the major's senior-year certification coursework.",
@@ -1044,7 +1050,8 @@ COURSE_CATALOG = {
         "is_elective" : False,
         "subject": "History & Social Science",
         "grades": ["Senior"],
-        "color" : history_color
+        "color" : history_color,
+        "covers" : {"gov"}
     },
     "Pre-Calculus": {
         "description": "This course prepares students for calculus by deepening their study of polynomial, rational, exponential, logarithmic, and trigonometric functions, along with sequences, series, and an introduction to limits. It's the standard bridge between Algebra II and AP Calculus AB or BC.",
