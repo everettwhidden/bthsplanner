@@ -153,16 +153,8 @@ class RulesMixin(rx.State, mixin=True):
     
     @rx.var(cache=True)
     def has_econ_gov_conflict(self) -> bool:
-        #True if the student already has AP Macroeconomics or AP Macroeconomics / AP Microeconomics 
-        conflict_courses = {
-            "AP Macroeconomics with Government",
-            "AP Macroeconomics / AP Microeconomics",
-        }
-        sources = (
-            self.junior_major_courses + self.senior_major_courses +
-            self.junior_electives + self.senior_electives
-        )
-        return any(c in conflict_courses for c in sources)
+        # econ is covered by major or by electives
+        return "econ" in self.outside_covers
 
     @rx.var(cache=True)
     def has_gov_conflict(self) -> bool:
