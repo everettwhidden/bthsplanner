@@ -89,10 +89,10 @@ class ChoicesMixin(rx.State, mixin=True):
         if self.sophomore_ap_count > 3 and self.so_eng == "AP Capstone Seminar":
             self.so_eng = "English 10"
 
-    #initial courses and major
+    #initial courses and majors; one that can change, so not hardcoded ones 
     major: str = "Aerospace Engineering"
 
-    f_hist: str = "Pre-AP World History"
+
 
     f_sci: str = "Regents Biology"
 
@@ -138,7 +138,7 @@ class ChoicesMixin(rx.State, mixin=True):
     def _export_progress_dict(self) -> dict:
         return {
             "major": self.major,
-            "f_hist": self.f_hist, "f_sci": self.f_sci, "f_math": self.f_math, "f_lang": self.f_lang,
+            "f_sci": self.f_sci, "f_math": self.f_math, "f_lang": self.f_lang,
             "so_eng": self.so_eng, "so_hist": self.so_hist,
             "j_eng": self.j_eng, "j_his": self.j_his, "j_phys": self.j_phys, "j_math": self.j_math,
             "sn_eng": self.sn_eng, "sn_his": self.sn_his, "sn_ec": self.sn_ec, "sn_gov": self.sn_gov, "sn_math": self.sn_math,
@@ -150,7 +150,6 @@ class ChoicesMixin(rx.State, mixin=True):
 
     def _import_progress_dict(self, data: dict):
         self.major = data.get("major", self.major)
-        self.f_hist = data.get("f_hist", self.f_hist)
         self.f_sci = data.get("f_sci", self.f_sci)
         self.f_math = data.get("f_math", self.f_math)
         self.f_lang = data.get("f_lang", self.f_lang)
@@ -281,6 +280,23 @@ class ChoicesMixin(rx.State, mixin=True):
 
     def toggle_sn_math(self):
         self.sn_math_active = not self.sn_math_active
+
+        # turning math off can't break anything, only turning it on can
+        if not self.sn_math_active:
+            return
+
+        too_many_aps = self.senior_ap_count > 3
+        too_many_periods = self._calculate_total_periods("Senior") > 10
+
+        if too_many_aps or too_many_periods:
+            # undo, sn_math_active isn't in the snapshot dict so flip it back by hand
+            self.sn_math_active = False
+            reason = "APs" if too_many_aps else "periods"
+            return rx.toast.error(
+                f"Too many {reason} senior year to add math",
+                class_name="link-toast",
+                duration=2500,
+            )
 
     #for physcs majors physics II and or Physics c e and m
     selected_senior_physics: set[str] = {"AP Physics C: Electricity & Magnetism"}

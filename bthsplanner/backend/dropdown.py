@@ -104,7 +104,7 @@ class DropdownOptions(PlannerState):
         else:
             opts = ["Multivariable Calculus", "Linear Algebra", "AP Calculus BC"] if self.j_math == "AP Calculus AB" else ["Multivariable Calculus", "Linear Algebra"]
         prior = self._courses_before("Senior")
-        return _filter(opts, self.sn_math, False, prior)
+        return _filter(opts, self.sn_math, self.senior_ap_count, prior)
     
     @rx.var
     def sn_eng_opts(self) -> list[str]:
@@ -133,12 +133,6 @@ class DropdownOptions(PlannerState):
         prior = self._courses_before("Senior")
         return _filter(opts, self.sn_his, self.senior_ap_count, prior)
       
-    @rx.var
-    def sn_ec_opts(self) -> list[str]:
-        opts = [#"AP Macroeconomics with Government", 
-                "Economics"]
-        prior = self._courses_before("Senior")
-        return _filter(opts, self.sn_ec, self.senior_ap_count , prior)
     
     @rx.var
     def sn_gov_opts(self) -> list[str]:
