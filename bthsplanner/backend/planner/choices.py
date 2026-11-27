@@ -4,6 +4,7 @@ from data.courses import double_alternates
 
 from ..helpers import build_partner_map, next_lang_level
 
+from ..constants import SN_MATH_AFTER
 
 class ChoicesMixin(rx.State, mixin=True):
     # the student's picks: major, every dropdown, electives, and the handlers that change them.
@@ -171,17 +172,14 @@ class ChoicesMixin(rx.State, mixin=True):
 
 
     #helper for change_
-    def _apply_choice(self, field: str, val: str, check_ap: bool = False):
+    def _apply_choice(self, field: str, val: str):
         snapshot = self._export_progress_dict()
         setattr(self, field, val)
-        if check_ap:
-            self._enforce_ap_limits() 
         self._evict_duplicates()
-        if not self._enforce_period_limits():
+        problem = self._limit_problem()
+        if problem:
             self._import_progress_dict(snapshot)
-
-
-
+            return rx.toast.error(problem, class_name="link-toast", duration=2500)
 
     def change_major(self, val: str):
         self.major = val
@@ -200,7 +198,7 @@ class ChoicesMixin(rx.State, mixin=True):
 
 
     def change_f_sci(self, val: str):
-        self._apply_choice("f_sci", val)
+        return self._apply_choice("f_sci", val)
 
     def change_f_math(self, val: str):
         snapshot = self._export_progress_dict()
@@ -212,7 +210,7 @@ class ChoicesMixin(rx.State, mixin=True):
             self._import_progress_dict(snapshot)
 
     def change_f_lang(self, val: str):
-        self._apply_choice("f_lang", val)
+        return self._apply_choice("f_lang", val)
 
     def change_so_eng(self, val: str):
         snapshot = self._export_progress_dict()
@@ -229,7 +227,7 @@ class ChoicesMixin(rx.State, mixin=True):
                 self._import_progress_dict(snapshot)
 
     def change_so_hist(self, val: str):
-        self._apply_choice("so_hist", val)
+        return self._apply_choice("so_hist", val)
 
     def change_j_his(self, val: str):
         snapshot = self._export_progress_dict()
@@ -255,28 +253,44 @@ class ChoicesMixin(rx.State, mixin=True):
             
 
     def change_j_phys(self, val: str):
-        self._apply_choice("j_phys", val, check_ap=True)
+        return self._apply_choice("j_phys", val)
 
     def change_j_math(self, val: str):
         snapshot = self._export_progress_dict()
         self.j_math = val
-        if val == "AP Calculus BC":
-            self.sn_math = "Multivariable Calculus"
-        if val == "Pre-Calculus":
-            self.sn_math = "AP Calculus BC"
-        self._enforce_ap_limits()
-        self._evict_duplicates()
-        if not self._enforce_period_limits():
+
+        # first senior math that fits periods and the ap cap
+        for option in SN_MATH_AFTER.get(val, []):
+            self.sn_math = option
+            senior = self._courses_for_year("Senior")
+            aps = sum(1 for c in senior if "AP" in c)
+            if self._calculate_total_periods("Senior") <= 10 and aps <= 3:
+                break
+        else:
+            # nothing fits senior year, undo
             self._import_progress_dict(snapshot)
+            return rx.toast.error(
+                "No senior math fits with that, free up a period or an AP first",
+                class_name="link-toast",
+                duration=2500,
+            )
+
+        self._evict_duplicates()
+        problem = self._limit_problem()
+        if problem:
+            self._import_progress_dict(snapshot)
+            return rx.toast.error(problem, class_name="link-toast", duration=2500)
 
     def change_sn_math(self, val: str):
         snapshot = self._export_progress_dict()
         self.sn_math = val
-        self._evict_duplicates()
-        if not self._enforce_period_limits():
-            self._import_progress_dict(snapshot)
         if val in self.senior_electives:
             self.senior_electives.remove(val)
+        self._evict_duplicates()
+        problem = self._limit_problem()
+        if problem:
+            self._import_progress_dict(snapshot)
+            return rx.toast.error(problem, class_name="link-toast", duration=2500)
 
     def toggle_sn_math(self):
         self.sn_math_active = not self.sn_math_active
@@ -329,10 +343,10 @@ class ChoicesMixin(rx.State, mixin=True):
         self.sn_phys_c = new_course
 
     def change_j_eng(self, val: str):
-        self._apply_choice("j_eng", val)
+        return self._apply_choice("j_eng", val)
 
     def change_sn_eng(self, val: str):
-        self._apply_choice("sn_eng", val)
+        return self._apply_choice("sn_eng", val)
 
     def change_sn_his(self, val: str):
         snapshot = self._export_progress_dict()
@@ -347,7 +361,7 @@ class ChoicesMixin(rx.State, mixin=True):
 
 
     def change_sn_gov(self, val: str):
-        self._apply_choice("sn_gov", val)
+        return self._apply_choice("sn_gov", val)
 
     #helper for add_course 
     def _electives_for(self, year: str) -> list[str]:

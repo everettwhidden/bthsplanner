@@ -436,3 +436,13 @@ class RulesMixin(rx.State, mixin=True):
                     break  # over the cap with no electives left to cut — nothing more to auto-fix
                 electives.pop(0) 
         return ok
+
+    def _limit_problem(self) -> str | None:
+        # first limit the plan breaks, as a message for a toast. None if everything fits
+        for year in YEARS:
+            courses = self._courses_for_year(year)
+            if calculate_total_periods(courses) > 10:
+                return f"Over 10 periods {year.lower()} year"
+            if sum(1 for c in courses if c.startswith("AP")) > 3:
+                return f"Too many APs {year.lower()} year"
+        return None

@@ -4,7 +4,12 @@ MAJOR_NAMES = list(MAJORS.keys())
 
 PHYSICS_MAJOR_SN_COURSES = ("AP Physics II", "AP Physics C: Mechanics", "AP Physics C: Electricity & Magnetism")
 
-
+# senior math to try after each junior math, best first
+SN_MATH_AFTER = {
+    "AP Calculus BC": ["Multivariable Calculus", "Linear Algebra"],
+    "AP Calculus AB": ["AP Calculus BC", "Multivariable Calculus", "Linear Algebra"],
+    "Pre-Calculus": ["AP Calculus BC", "AP Calculus AB"],
+}
 
 AP_LOTES = ["AP Chinese Language & Culture", "AP French Language & Culture", "AP German Language & Culture", "AP Italian Language & Culture"]
 
