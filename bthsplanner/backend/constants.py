@@ -28,10 +28,34 @@ HERO_PHRASES = [
 ]
 
 # how many random courses the home page picks under "Discover a course".
-# phones only show the first 6 (home-discover in style.css)
+#phones only show first 6
 DISCOVER_COURSE_COUNT = 6
 
 # catalog entries that aren't real classes, never shown under "Discover a course"
 DISCOVER_SKIP = {"Lunch", "Physical Education"}
 
 YEARS = ["Freshman", "Sophomore", "Junior", "Senior"]
+
+# readable names for the picks a knock-on change can touch
+FIELD_LABELS = {
+    "f_sci": "Freshman science",
+    "f_lang": "Freshman language",
+    "so_eng": "Sophomore English",
+    "so_hist": "Sophomore history",
+    "j_eng": "Junior English",
+    "j_his": "Junior history",
+    "j_phys": "Junior science",
+    "j_math": "Junior math",
+    "sn_eng": "Senior English",
+    "sn_his": "Senior history",
+    "sn_ec": "Senior economics",
+    "sn_gov": "Senior government",
+    "sn_math": "Senior math",
+}
+
+ELECTIVE_YEARS = {
+    "freshman_electives": "freshman",
+    "sophomore_electives": "sophomore",
+    "junior_electives": "junior",
+    "senior_electives": "senior",
+}

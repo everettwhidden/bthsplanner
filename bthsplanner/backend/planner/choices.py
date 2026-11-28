@@ -4,7 +4,7 @@ from data.courses import double_alternates
 
 from ..helpers import build_partner_map, next_lang_level
 
-from ..constants import SN_MATH_AFTER
+from ..constants import SN_MATH_AFTER, FIELD_LABELS, ELECTIVE_YEARS
 
 
 def _toast_error(msg: str):
@@ -54,7 +54,7 @@ class ChoicesMixin(rx.State, mixin=True):
         if credit in ("Biology/Living Environment", "Algebra I"):
             self.sync_f_sci()
         
-        return self._finish(snapshot, note)
+        return self._finish(snapshot, note=note)
         
     pre_language: str = "Spanish I"
 
@@ -185,20 +185,51 @@ class ChoicesMixin(rx.State, mixin=True):
 
     # helper for ending lines in handlers
 
-    def _finish(self, snapshot: dict, note: str | None = None):
+    # shared ending for every change: drop dupes, block if a limit breaks,
+    # otherwise tell the user about anything that changed besides what they clicked
+    def _finish(self, snapshot: dict, user_field: str | None = None, note: str | None = None):
         self._evict_duplicates()
         problem = self._limit_problem()
         if problem:
             self._import_progress_dict(snapshot)
             return _toast_error(problem)
-        elif note:
-            return _toast_info(note)
+
+        messages = [note] if note else []
+        messages += self._knock_on_changes(snapshot, user_field)
+        if messages:
+            return _toast_info(". ".join(messages))
+
+    def _knock_on_changes(self, snapshot: dict, user_field: str | None) -> list[str]:
+        # compare the plan before and after, skipping what the user picked themselves
+        after = self._export_progress_dict()
+        changes = []
+
+        for key, label in FIELD_LABELS.items():
+            if key == user_field or snapshot.get(key) == after.get(key):
+                continue
+            new = after.get(key)
+            if new.startswith("None ("):
+                # free period placeholders read badly in a sentence
+                changes.append(f"{label} is now a free period")
+            else:
+                changes.append(f"{label} changed to {new}")
+
+        for key, year in ELECTIVE_YEARS.items():
+            for course in snapshot.get(key, []):
+                if course not in after.get(key, []):
+                    changes.append(f"Removed {course} from {year} year")
+
+        for course in snapshot.get("selected_senior_physics", set()):
+            if course not in after.get("selected_senior_physics", set()):
+                changes.append(f"Removed {course} from senior physics")
+
+        return changes
     
     #helper for change_
     def _apply_choice(self, field: str, val: str):
         snapshot = self._export_progress_dict()
         setattr(self, field, val)
-        return self._finish(snapshot)
+        return self._finish(snapshot, field)
 
     def change_major(self, val: str):
         self.major = val
@@ -234,7 +265,7 @@ class ChoicesMixin(rx.State, mixin=True):
         else:
             self.sn_eng = "Creative Writing"
         
-        return self._finish(snapshot)
+        return self._finish(snapshot, "so_eng")
 
     def change_so_hist(self, val: str):
         return self._apply_choice("so_hist", val)
@@ -257,7 +288,7 @@ class ChoicesMixin(rx.State, mixin=True):
             if "AP Comparative Government" in self.senior_electives:
                 self.senior_electives.remove("AP Comparative Government")
 
-        return self._finish(snapshot)
+        return self._finish(snapshot, "j_his")
             
 
     def change_j_phys(self, val: str):
@@ -277,14 +308,14 @@ class ChoicesMixin(rx.State, mixin=True):
         if not self._pick_sn_math():
             self._import_progress_dict(snapshot)
             return _toast_error("No senior math fits with that, free up a period or an AP first")
-        return self._finish(snapshot)
+        return self._finish(snapshot, "j_math")
         
     def change_sn_math(self, val: str):
         snapshot = self._export_progress_dict()
         self.sn_math = val
         if val in self.senior_electives:
             self.senior_electives.remove(val)
-        return self._finish(snapshot)
+        return self._finish(snapshot, "sn_math")
 
     def toggle_sn_math(self):
         snapshot = self._export_progress_dict()
@@ -335,7 +366,7 @@ class ChoicesMixin(rx.State, mixin=True):
             self.j_his = "Economics"
         if val == "None (free period, gov junior year)":
             self.j_his = "Participation in Government"
-        return self._finish(snapshot)
+        return self._finish(snapshot, "sn_his")
 
 
     def change_sn_gov(self, val: str):
