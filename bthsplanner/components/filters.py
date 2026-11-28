@@ -28,8 +28,8 @@ def checkbox_option(label, checked, on_click, font_size="16px", font_weight="600
         align_items="center",
         justify_content="center",
         border_radius="4px",
-        border=rx.cond(checked, "2px solid #3b82f6", f"2px solid #A5A5AD"),
-        background_color=rx.cond(checked, "#3b82f6", "transparent"),
+        border=rx.cond(checked, "2px solid var(--accent)", f"2px solid #A5A5AD"),
+        background_color=rx.cond(checked, "var(--accent)", "transparent"),
     )
     return rx.box(
         rx.hstack(

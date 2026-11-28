@@ -17,8 +17,10 @@ def notice_an_issue(margin_top: str = "40px") -> rx.Component:
             ),
             href=FEEDBACK_FORM_URL,
             is_external=True,
+            # normal text color, blue + underline only on hover
             color=theme.text,
-            underline="none",
+            underline="hover",
+            _hover={"color": "var(--accent)"},
         ),
         spacing="2",
         align_items="center",

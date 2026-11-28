@@ -431,7 +431,7 @@ body:has(.library-panel.open) .plan-grid-scroll.overflowing .plan-grid {
     border-radius: 999px;
     font-size: 13px;
     font-weight: 600;
-    color: #3b82f6;
+    color: var(--accent);
     background-color: rgba(59, 130, 246, 0.12);
     cursor: pointer;
 }
@@ -446,7 +446,7 @@ body:has(.library-panel.open) .plan-grid-scroll.overflowing .plan-grid {
     background: none;
     font-size: 13px;
     font-weight: 600;
-    color: #3b82f6;
+    color: var(--accent);
     cursor: pointer;
 }
 
@@ -459,7 +459,7 @@ body:has(.library-panel.open) .plan-grid-scroll.overflowing .plan-grid {
     border: 1px dashed var(--border);
     border-radius: 8px;
     background-color: transparent;
-    color: #3b82f6;
+    color: var(--accent);
     text-align: left;
     cursor: pointer;
     transition: background-color 0.12s ease, border-color 0.12s ease;
@@ -472,7 +472,7 @@ body:has(.library-panel.open) .plan-grid-scroll.overflowing .plan-grid {
 
 .open-slot.active {
     border-style: solid;
-    border-color: #3b82f6;
+    border-color: var(--accent);
     background-color: rgba(59, 130, 246, 0.12);
 }
 
@@ -500,7 +500,7 @@ body:has(.library-panel.open) .plan-grid-scroll.overflowing .plan-grid {
 /* inset so it's drawn inside the column. the grid's scroll box clips anything
    outside it, which was cutting off the top of the outline */
 .year-col.target {
-    box-shadow: inset 0 0 0 2px #3b82f6;
+    box-shadow: inset 0 0 0 2px var(--accent);
 }
 
 @media (max-width: 600px) {
@@ -593,7 +593,7 @@ body:has(.library-panel.open) .plan-grid-scroll.overflowing .plan-grid {
 
 /* has the credit, same blue as the nav underline */
 .chip.on {
-    color: #3b82f6;
+    color: var(--accent);
     background-color: rgba(59, 130, 246, 0.15);
     border-color: rgba(59, 130, 246, 0.5);
 }
@@ -688,7 +688,7 @@ body:has(.library-panel.open) .plan-grid-scroll.overflowing .plan-grid {
 
 /* filters are on, same blue as the nav underline */
 .toolbar-btn.has-filters {
-    color: #3b82f6;
+    color: var(--accent);
 }
 
 /* explore search bar: no border at rest, blue glow while typing.
@@ -1495,6 +1495,7 @@ html.standalone {
     --gym_lunch_color: #5e5e5e;
     --gradient: #1D40AE;
     --hover_color: #383838;
+    --accent: #3b82f6;   /* the one blue: selected, active, and hovered links */
     --nav_height : 52px;   /* full nav bar height, sidebars and panels sit right below it */
 }
 
@@ -1514,6 +1515,7 @@ html.standalone {
     --gym_lunch_color: #6b6767a3;
     --gradient: #3C81F6;
     --hover_color: #1e1e1e;
+    --accent: #3b82f6;
     --nav_height : 52px;   /* full nav bar height, sidebars and panels sit right below it */
 }
     

@@ -30,7 +30,7 @@ def nav_link(label: str, href: str) -> rx.Component:
         ),
         href=href,
         text_decoration="none",
-        border_bottom=rx.cond(is_active, "2px solid #3b82f6", "2px solid transparent"),
+        border_bottom=rx.cond(is_active, "2px solid var(--accent)", "2px solid transparent"),
     )
 
 

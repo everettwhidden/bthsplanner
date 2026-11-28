@@ -40,6 +40,18 @@ class ExploreState(rx.State):
         self.selected_period_length = []
         self.selected_semesters = []
 
+    def show_major(self, major: str):
+        # coming from a course page: only this major, nothing else narrowing the list
+        self.clear_filters()
+        self.explore_search_query = ""
+        self.selected_majors = [major]
+
+    def show_subject(self, subject: str):
+        # same as show_major, for the subject on a course page
+        self.clear_filters()
+        self.explore_search_query = ""
+        self.selected_subjects = [subject]
+
     def set_explore_search_query(self, val: str):
         self.explore_search_query = val
 

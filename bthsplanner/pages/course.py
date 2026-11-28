@@ -1,7 +1,7 @@
 import reflex as rx
 
 import bthsplanner.theme as theme
-from bthsplanner.backend import PlannerState
+from bthsplanner.backend import ExploreState, PlannerState
 from bthsplanner.components import navigation_layout, notice_an_issue
 
 course = PlannerState.course_page
@@ -19,6 +19,27 @@ def side_item(label: str, content: rx.Component) -> rx.Component:
 
 def side_value(value) -> rx.Component:
     return rx.text(value, color=theme.text, font_size="16px", font_weight="500")
+
+
+def explore_link(label, on_click, tip: str) -> rx.Component:
+    # side column value that opens explore filtered to it. normal text, blue + underline on hover
+    return rx.tooltip(
+        rx.link(
+            label,
+            on_click=[on_click, rx.redirect("/explore")],
+            color=theme.text,
+            font_size="16px",
+            font_weight="500",
+            underline="hover",
+            cursor="pointer",
+            _hover={"color": "var(--accent)"},
+        ),
+        content=tip,
+    )
+
+
+def major_link(major) -> rx.Component:
+    return explore_link(major, ExploreState.show_major(major), "View major courses")
 
 
 def detail_row(label: str, value) -> rx.Component:
@@ -91,15 +112,21 @@ def side_column() -> rx.Component:
         side_item("Grades", side_value(course["grade_badges"].to(list[str]).join(", "))),
         side_item(
             "Majors",
-            side_value(
-                rx.cond(
-                    course["majors"].to(list[str]).length() > 0,
-                    course["majors"].to(list[str]).join(", "),
-                    "Open to all majors",
-                )
+            rx.cond(
+                course["majors"].to(list[str]).length() > 0,
+                rx.flex(
+                    rx.foreach(course["majors"].to(list[str]), major_link),
+                    wrap="wrap",
+                    column_gap="14px",
+                    row_gap="4px",
+                ),
+                side_value("Open to all majors"),
             ),
         ),
-        side_item("Subject", side_value(course["subject"])),
+        side_item(
+            "Subject",
+            explore_link(course["subject"], ExploreState.show_subject(course["subject"]), "View subject courses"),
+        ),
         spacing="6",
         align_items="start",
         width="100%",
