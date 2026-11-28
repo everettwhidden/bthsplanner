@@ -54,15 +54,7 @@ class ChoicesMixin(rx.State, mixin=True):
         if credit in ("Biology/Living Environment", "Algebra I"):
             self.sync_f_sci()
         
-        self._evict_duplicates()
-        
-        problem = self._limit_problem()
-        
-        if problem:
-            self._import_progress_dict(snapshot)
-            return _toast_error(problem)
-        if note:
-            return _toast_info(note)
+        return self._finish(snapshot, note)
         
     pre_language: str = "Spanish I"
 
@@ -191,15 +183,22 @@ class ChoicesMixin(rx.State, mixin=True):
         self.selected_senior_physics = set(data.get("selected_senior_physics", self.selected_senior_physics))
         self.sn_phys_c = data.get("sn_phys_c", self.sn_phys_c)         
 
-    #helper for change_
-    def _apply_choice(self, field: str, val: str):
-        snapshot = self._export_progress_dict()
-        setattr(self, field, val)
+    # helper for ending lines in handlers
+
+    def _finish(self, snapshot: dict, note: str | None = None):
         self._evict_duplicates()
         problem = self._limit_problem()
         if problem:
             self._import_progress_dict(snapshot)
             return _toast_error(problem)
+        elif note:
+            return _toast_info(note)
+    
+    #helper for change_
+    def _apply_choice(self, field: str, val: str):
+        snapshot = self._export_progress_dict()
+        setattr(self, field, val)
+        return self._finish(snapshot)
 
     def change_major(self, val: str):
         self.major = val
@@ -235,11 +234,7 @@ class ChoicesMixin(rx.State, mixin=True):
         else:
             self.sn_eng = "Creative Writing"
         
-        self._evict_duplicates()
-        problem = self._limit_problem()
-        if problem:
-            self._import_progress_dict(snapshot)
-            return _toast_error(problem)
+        return self._finish(snapshot)
 
     def change_so_hist(self, val: str):
         return self._apply_choice("so_hist", val)
@@ -262,11 +257,7 @@ class ChoicesMixin(rx.State, mixin=True):
             if "AP Comparative Government" in self.senior_electives:
                 self.senior_electives.remove("AP Comparative Government")
 
-        self._evict_duplicates()
-        problem = self._limit_problem()
-        if problem:
-            self._import_progress_dict(snapshot)
-            return _toast_error(problem)
+        return self._finish(snapshot)
             
 
     def change_j_phys(self, val: str):
@@ -285,27 +276,15 @@ class ChoicesMixin(rx.State, mixin=True):
         self.j_math = val
         if not self._pick_sn_math():
             self._import_progress_dict(snapshot)
-            return rx.toast.error(
-                "No senior math fits with that, free up a period or an AP first",
-                class_name="link-toast",
-                duration=2500,
-            )
-        self._evict_duplicates()
-        problem = self._limit_problem()
-        if problem:
-            self._import_progress_dict(snapshot)
-            return _toast_error(problem)
+            return _toast_error("No senior math fits with that, free up a period or an AP first")
+        return self._finish(snapshot)
         
     def change_sn_math(self, val: str):
         snapshot = self._export_progress_dict()
         self.sn_math = val
         if val in self.senior_electives:
             self.senior_electives.remove(val)
-        self._evict_duplicates()
-        problem = self._limit_problem()
-        if problem:
-            self._import_progress_dict(snapshot)
-            return _toast_error(problem)
+        return self._finish(snapshot)
 
     def toggle_sn_math(self):
         snapshot = self._export_progress_dict()
@@ -314,12 +293,7 @@ class ChoicesMixin(rx.State, mixin=True):
         if not self.sn_math_active:
             return
 
-        problem = self._limit_problem()
-
-        if problem:
-            # undo, sn_math_active isn't in the snapshot dict so flip it back by hand
-            self._import_progress_dict(snapshot)
-            return _toast_error(problem)
+        return self._finish(snapshot)
 
     #for physcs majors physics II and or Physics c e and m
     selected_senior_physics: set[str] = {"AP Physics C: Electricity & Magnetism"}
@@ -336,22 +310,17 @@ class ChoicesMixin(rx.State, mixin=True):
             return
         
         self.selected_senior_physics.add(course_name)
-        problem = self._year_problem("Senior") 
-        if problem:
-            self._import_progress_dict(snapshot)
-            return _toast_error(problem)
+        return self._finish(snapshot)
 
     def change_sn_phys_c(self, new_course: str):
         snapshot = self._export_progress_dict()
         old_course = self.sn_phys_c
+        self.sn_phys_c = new_course
         if old_course in self.selected_senior_physics:
             self.selected_senior_physics.remove(old_course)
             self.selected_senior_physics.add(new_course)
-            problem = self._year_problem("Senior")
-            if problem:
-                self._import_progress_dict(snapshot)
-                return _toast_error(problem)
-        self.sn_phys_c = new_course
+        return self._finish(snapshot)
+        
 
     def change_j_eng(self, val: str):
         return self._apply_choice("j_eng", val)
@@ -366,11 +335,7 @@ class ChoicesMixin(rx.State, mixin=True):
             self.j_his = "Economics"
         if val == "None (free period, gov junior year)":
             self.j_his = "Participation in Government"
-        self._evict_duplicates()
-        problem = self._limit_problem()
-        if problem:
-            self._import_progress_dict(snapshot)
-            return _toast_error(problem)
+        return self._finish(snapshot)
 
 
     def change_sn_gov(self, val: str):
@@ -385,12 +350,7 @@ class ChoicesMixin(rx.State, mixin=True):
         electives = self._electives_for(target_year)
         if course_name not in electives:
             electives.append(course_name)
-        self._evict_duplicates()
-        problem = self._limit_problem()
-        if problem:
-            self._import_progress_dict(snapshot)
-            return rx.toast.error(problem, class_name="link-toast", duration=2500)
-            
+        return self._finish(snapshot)
 
 
     def delete_course(self, course_name: str, target_year: str):
