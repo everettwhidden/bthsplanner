@@ -60,7 +60,6 @@ class ChoicesMixin(rx.State, mixin=True):
         
         if problem:
             self._import_progress_dict(snapshot)
-            self.pre_credits[credit] = not checked  # not in the snapshot, undo by hand
             return _toast_error(problem)
         if note:
             return _toast_info(note)
@@ -162,6 +161,10 @@ class ChoicesMixin(rx.State, mixin=True):
             "sophomore_electives": list(self.sophomore_electives),
             "junior_electives": list(self.junior_electives),
             "senior_electives": list(self.senior_electives),
+            "pre_credits" : dict(self.pre_credits),
+            "sn_math_active" : self.sn_math_active,
+            "selected_senior_physics": set(self.selected_senior_physics),
+            "sn_phys_c": self.sn_phys_c
         }
 
     def _import_progress_dict(self, data: dict):
@@ -179,11 +182,14 @@ class ChoicesMixin(rx.State, mixin=True):
         self.sn_ec = data.get("sn_ec", self.sn_ec)
         self.sn_gov = data.get("sn_gov", self.sn_gov)
         self.sn_math = data.get("sn_math", self.sn_math)
-        self.freshman_electives = data.get("freshman_electives", [])
-        self.sophomore_electives = data.get("sophomore_electives", [])
-        self.junior_electives = data.get("junior_electives", [])
-        self.senior_electives = data.get("senior_electives", [])
-
+        self.freshman_electives = list(data.get("freshman_electives", []))
+        self.sophomore_electives = list(data.get("sophomore_electives", []))
+        self.junior_electives = list(data.get("junior_electives", []))
+        self.senior_electives = list(data.get("senior_electives", []))
+        self.pre_credits = dict(data.get("pre_credits", self.pre_credits))
+        self.sn_math_active = data.get("sn_math_active", self.sn_math_active)
+        self.selected_senior_physics = set(data.get("selected_senior_physics", self.selected_senior_physics))
+        self.sn_phys_c = data.get("sn_phys_c", self.sn_phys_c)         
 
     #helper for change_
     def _apply_choice(self, field: str, val: str):
@@ -302,6 +308,7 @@ class ChoicesMixin(rx.State, mixin=True):
             return _toast_error(problem)
 
     def toggle_sn_math(self):
+        snapshot = self._export_progress_dict()
         self.sn_math_active = not self.sn_math_active
         # turning math off can't break anything, only turning it on can
         if not self.sn_math_active:
@@ -311,7 +318,7 @@ class ChoicesMixin(rx.State, mixin=True):
 
         if problem:
             # undo, sn_math_active isn't in the snapshot dict so flip it back by hand
-            self.sn_math_active = False
+            self._import_progress_dict(snapshot)
             return _toast_error(problem)
 
     #for physcs majors physics II and or Physics c e and m
@@ -321,6 +328,7 @@ class ChoicesMixin(rx.State, mixin=True):
     sn_phys_c: str = "AP Physics C: Electricity & Magnetism"
 
     def toggle_senior_physics(self, course_name: str):
+        snapshot = self._export_progress_dict()
         #makes sure physics majors keep atleast one
         if course_name in self.selected_senior_physics:
             if len(self.selected_senior_physics) > 1:
@@ -330,18 +338,18 @@ class ChoicesMixin(rx.State, mixin=True):
         self.selected_senior_physics.add(course_name)
         problem = self._year_problem("Senior") 
         if problem:
-            self.selected_senior_physics.remove(course_name)
+            self._import_progress_dict(snapshot)
             return _toast_error(problem)
 
     def change_sn_phys_c(self, new_course: str):
+        snapshot = self._export_progress_dict()
         old_course = self.sn_phys_c
         if old_course in self.selected_senior_physics:
             self.selected_senior_physics.remove(old_course)
             self.selected_senior_physics.add(new_course)
             problem = self._year_problem("Senior")
             if problem:
-                self.selected_senior_physics.remove(new_course)
-                self.selected_senior_physics.add(old_course)
+                self._import_progress_dict(snapshot)
                 return _toast_error(problem)
         self.sn_phys_c = new_course
 
