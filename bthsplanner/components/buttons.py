@@ -32,8 +32,8 @@ def _download_option(label: str, detail: str, icon: str, on_click) -> rx.Compone
 
 
 def export_button() -> rx.Component:
-    # menu with the three download types. excel is built on the server,
-    # pdf and png are made in the browser (assets/export.js)
+    # download menu. excel and both pdfs are built on the server (export.py),
+    # png is made in the browser (assets/export.js)
     return rx.dropdown_menu.root(
         rx.dropdown_menu.trigger(
             rx.el.button(
@@ -45,7 +45,8 @@ def export_button() -> rx.Component:
         ),
         rx.dropdown_menu.content(
             _download_option("Excel", ".xlsx", "sheet", PlannerState.export_to_excel),
-            _download_option("PDF", ".pdf", "file-text", PlannerState.export_plan_picture("pdf")),
+            _download_option("PDF (table)", ".pdf", "file-text", PlannerState.export_pdf("table")),
+            _download_option("PDF (by year)", ".pdf", "file-text", PlannerState.export_pdf("by_year")),
             _download_option("Image", ".png", "image", PlannerState.export_plan_picture("png")),
             align="end",
             min_width="200px",

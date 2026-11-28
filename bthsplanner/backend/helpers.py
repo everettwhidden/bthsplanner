@@ -55,6 +55,20 @@ def calculate_total_periods(courses: set[str]) -> int:
     return full_year_periods + semester_room
 
 
+def period_cost(name: str) -> float:
+    # what one course adds to a year's periods, so a column of these sums like
+    # calculate_total_periods: semester classes are half, alternating doubles are one
+    data = COURSE_CATALOG.get(name, {})
+    pds = data.get("periods", 1)
+    if data.get("semesters") == 1:
+        return pds / 2
+    if name in alternates_with_gym:
+        return pds - 1
+    if pds == 2 and name in alternate_list:
+        return 1
+    return pds
+
+
 def majors_for_course(name: str) -> list[str]:
     # majors that list this course as a junior or senior requirement
     return [
