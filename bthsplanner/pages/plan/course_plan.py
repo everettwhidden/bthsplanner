@@ -2,7 +2,9 @@ import reflex as rx
 
 import bthsplanner.theme as theme
 from bthsplanner.backend import PlannerState
+from bthsplanner.backend.constants import DATA_DISCLAIMER
 from bthsplanner.components import (
+    notice_an_issue,
     navigation_layout,
     plan_sidebar,
     export_button,
@@ -60,27 +62,22 @@ def index() -> rx.Component:
                     ),
                     class_name="plan-grid-scroll",
                 ),
-                rx.text(
-                    "All course information and data is found through online sources or from personal knowledge. Please contact your guidance counselor if you are unsure about any course data. Additionally, AI was used to summarize each course and create its description. Because AI can make mistakes, some descriptions may be incorrect or inaccurate. ",
-                    rx.text.span(
-                        "If you notice any mistakes, please contact us directly ",
-                        rx.link(
-                            "using this form.",
-                            href="https://docs.google.com/forms/d/e/1FAIpQLSebmbV4Ce9doWAPPl86DheyuMYkaYKGf_dxDp0k2z1sfz0BSQ/viewform?usp=header",
-                            is_external=True,
-                            color=theme.text_dim,
-                            text_decoration="underline",
-                        ),
-                        weight="bold",
+                rx.vstack(
+                    rx.text(
+                        DATA_DISCLAIMER,
+                        color=theme.text_dim,
+                        size="1",
+                        text_align="left",
+                        width="100%",
+                        max_width="600px",
+                        margin_x="0px",
+                        margin_top="16px",
+                        class_name="plan-disclaimer",   # shrinks with the grid on phones
                     ),
-                    color=theme.text_dim,
-                    size="1",
-                    text_align="left",
+                    notice_an_issue(margin_top="4px"),
+                    spacing="2",
+                    align_items="start",
                     width="100%",
-                    max_width="600px",
-                    margin_x="0px",
-                    margin_top="16px",
-                    class_name="plan-disclaimer",   # shrinks with the grid on phones
                 ),
                 spacing="5",
                 width="100%",

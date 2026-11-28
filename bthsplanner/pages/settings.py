@@ -2,6 +2,7 @@ import reflex as rx
 
 import bthsplanner.theme as theme
 from bthsplanner.backend import PlannerState
+from bthsplanner.backend.constants import FEEDBACK_FORM_URL
 from bthsplanner.components import (
     navigation_layout,
 )
@@ -16,7 +17,7 @@ def settings_page() -> rx.Component:
             "Noticed a bug or have any suggestions for features? ",
             rx.link(
                 "Fill out this feedback form.",
-                href="https://docs.google.com/forms/d/e/1FAIpQLSebmbV4Ce9doWAPPl86DheyuMYkaYKGf_dxDp0k2z1sfz0BSQ/viewform?usp=header",
+                href=FEEDBACK_FORM_URL,
                 is_external=True,
                 color=theme.text,
                 text_decoration="underline",

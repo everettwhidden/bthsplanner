@@ -66,11 +66,22 @@ def _plan_sheet(ws, data: dict):
     course_cols = {year: 2 + i * 2 for i, year in enumerate(YEARS)}
     total_col = 10
 
-    header_row = 4
+    # how the counts work, above the table so it gets read before anyone edits
+    notes = [
+        "Change a course or its periods, or add one in an empty row below the courses, and the counts update.",
+        "One-semester classes count as 0.5 period.",
+        "Each year's total rounds up, so one or two one-semester classes take a single period.",
+    ]
+    ws.cell(row=4, column=1, value="How the counts work").font = BOLD
+    for i, text in enumerate(notes):
+        ws.cell(row=5 + i, column=1, value=text)
+
+    # two blank rows between the notes and the table
+    header_row = 5 + len(notes) + 2
     ws.cell(row=header_row, column=1, value="")
     for year, col in course_cols.items():
         ws.cell(row=header_row, column=col, value=year)
-        ws.cell(row=header_row, column=col + 1, value="Pd")
+        ws.cell(row=header_row, column=col + 1, value="Pds")
     ws.cell(row=header_row, column=total_col, value="Total")
     for col in range(1, total_col + 1):
         cell = ws.cell(row=header_row, column=col)
@@ -78,7 +89,9 @@ def _plan_sheet(ws, data: dict):
 
     first = header_row + 1
     longest = max(len(data["years"][y]) for y in YEARS)
-    last = first + longest - 1
+    # a few empty rows under the courses so a counselor can add one and the counts still see it
+    open_rows = 3
+    last = first + longest - 1 + open_rows
     for year, col in course_cols.items():
         for i, course in enumerate(data["years"][year]):
             name = ws.cell(row=first + i, column=col, value=course["name"])
@@ -102,10 +115,6 @@ def _plan_sheet(ws, data: dict):
             ws.cell(row=r, column=col + 1, value=formula(c, p)).font = BOLD
             totals.append(f"{p}{r}")
         ws.cell(row=r, column=total_col, value=f"=SUM({','.join(totals)})").font = BOLD
-
-    note = ws.cell(row=summary + 4, column=1,
-                   value="Edit a course and its Pd and both counts update. Semester classes count as 0.5 period.")
-    note.font = Font(italic=True, color="555555")
 
     ws.column_dimensions["A"].width = 12
     for col in course_cols.values():

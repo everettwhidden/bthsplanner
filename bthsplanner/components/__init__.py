@@ -9,3 +9,4 @@ from .navigation import nav_link, navigation_layout
 from .buttons import toolbar_button, export_button, options_button, filters_button
 from .year_stats import year_stats
 from .chips import chip
+from .feedback import notice_an_issue

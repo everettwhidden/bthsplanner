@@ -2,6 +2,7 @@ import reflex as rx
 
 from bthsplanner.theme import gradient, text, border
 from bthsplanner.backend import PlannerState, HomeState
+from bthsplanner.backend.constants import FEEDBACK_FORM_URL
 from bthsplanner.components import (
     navigation_layout,
 )
@@ -156,7 +157,7 @@ def home_page() -> rx.Component:
                                 "background": "transparent",
                             },
                         ),
-                        href="https://docs.google.com/forms/d/e/1FAIpQLSebmbV4Ce9doWAPPl86DheyuMYkaYKGf_dxDp0k2z1sfz0BSQ/viewform?usp=header",
+                        href=FEEDBACK_FORM_URL,
                         is_external=True,
                         text_decoration="none",
                     ),

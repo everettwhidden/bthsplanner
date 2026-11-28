@@ -3,7 +3,7 @@ import reflex as rx
 import bthsplanner.theme as theme
 from bthsplanner.backend import PlannerState
 from bthsplanner.components import navigation_layout
-from bthsplanner.pages.course import notice_an_issue
+from bthsplanner.components import notice_an_issue
 from .content import HELP_SECTIONS
 
 

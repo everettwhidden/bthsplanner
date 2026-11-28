@@ -2,7 +2,7 @@ import reflex as rx
 
 import bthsplanner.theme as theme
 from bthsplanner.backend import PlannerState
-from bthsplanner.components import navigation_layout
+from bthsplanner.components import navigation_layout, notice_an_issue
 
 course = PlannerState.course_page
 
@@ -134,26 +134,6 @@ def related_section() -> rx.Component:
         padding_top="32px",
         margin_top="40px",
         border_top=f"0.5px solid {theme.border}",
-    )
-
-def notice_an_issue() -> rx.Component:
-    return rx.hstack(
-        rx.text("Looks inaccurate?", color=theme.text_dim, font_size="14px"),
-        rx.link(
-            rx.hstack(
-                rx.text("Suggest an edit", font_size="14px", font_weight="600"),
-                rx.icon("arrow-up-right", size=15),
-                spacing="1",
-                align_items="center",
-            ),
-            href="https://docs.google.com/forms/d/e/1FAIpQLSebmbV4Ce9doWAPPl86DheyuMYkaYKGf_dxDp0k2z1sfz0BSQ/viewform?usp=header",
-            is_external=True,
-            color=theme.text,
-            underline="none",
-        ),
-        spacing="2",
-        align_items="center",
-        margin_top="40px",
     )
 
 def not_found() -> rx.Component:
