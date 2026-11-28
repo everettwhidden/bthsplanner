@@ -13,6 +13,15 @@ def _toast_error(msg: str):
 def _toast_info(msg: str):
     return rx.toast.info(msg, class_name="link-toast", duration=2500)
 
+def _toast_undo(msg: str, on_undo):
+    return rx.toast.info(
+        msg,
+        class_name="link-toast",
+        duration=8000,
+        close_button=True,
+        action={"label": "Undo", "on_click": on_undo},
+    )
+
 class ChoicesMixin(rx.State, mixin=True):
     # the student's picks: major, every dropdown, electives, and the handlers that change them.
 
@@ -24,6 +33,7 @@ class ChoicesMixin(rx.State, mixin=True):
     }
 
     partner_map: dict[str, str] = build_partner_map(double_alternates)
+    _undo_snapshot: dict = {}
 
     def toggle_pre_credit(self, credit: str, checked: bool):
         snapshot = self._export_progress_dict()
@@ -95,40 +105,21 @@ class ChoicesMixin(rx.State, mixin=True):
         else:
             return self.f_sci
 
-    
-
     #initial courses and majors; one that can change, so not hardcoded ones 
     major: str = "Aerospace Engineering"
-
-
-
     f_sci: str = "Regents Biology"
-
-
     f_lang: str = "Spanish I"
-
     so_eng: str = "English 10"
-
     so_hist: str = "AP European History"
-
     j_eng: str = "English 11"
-
     j_his: str = "Regents US History"
-
     j_phys: str = "Regents Physics"
-
     j_math: str = "Pre-Calculus"
-
     sn_math: str = "AP Calculus BC"
-
     sn_math_active: bool = True
-
     sn_eng: str = "Creative Writing"
-
     sn_his: str = "Participation in Government"
-
     sn_ec: str = "Economics"
-
     sn_gov: str = "Participation in Government"
 
     # elective tracking lists 
@@ -183,11 +174,16 @@ class ChoicesMixin(rx.State, mixin=True):
         self.selected_senior_physics = set(data.get("selected_senior_physics", self.selected_senior_physics))
         self.sn_phys_c = data.get("sn_phys_c", self.sn_phys_c)         
 
-    # helper for ending lines in handlers
+    
+    def undo_last(self):
+        if self._undo_snapshot:
+            self._import_progress_dict(self._undo_snapshot)
+            self._undo_snapshot = {}
 
     # shared ending for every change: drop dupes, block if a limit breaks,
     # otherwise tell the user about anything that changed besides what they clicked
     def _finish(self, snapshot: dict, user_field: str | None = None, note: str | None = None):
+        self._undo_snapshot = {}  
         self._evict_duplicates()
         problem = self._limit_problem()
         if problem:
@@ -197,8 +193,8 @@ class ChoicesMixin(rx.State, mixin=True):
         messages = [note] if note else []
         messages += self._knock_on_changes(snapshot, user_field)
         if messages:
-            return _toast_info(". ".join(messages))
-
+            self._undo_snapshot = snapshot
+            return _toast_undo(". ".join(messages), type(self).undo_last)
     def _knock_on_changes(self, snapshot: dict, user_field: str | None) -> list[str]:
         # compare the plan before and after, skipping what the user picked themselves
         after = self._export_progress_dict()

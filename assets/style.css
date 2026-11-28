@@ -1008,7 +1008,7 @@ html.standalone {
     border-radius: 14px !important;
     padding: 14px 16px !important;
     gap: 14px !important;
-    font-size: 16px !important;
+    font-size: 14px !important;
 }
 
 .link-toast [data-icon] {
@@ -1461,6 +1461,21 @@ html.standalone {
     }
 }
 
+/* undo / action button: a step lighter than the toast, no border */
+.link-toast [data-button] {
+    background: #3a3a3d !important;
+    color: #f2f2f2 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    height: 28px !important;
+    padding: 0 10px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+.link-toast [data-button]:hover {
+    background: #444448 !important;
+}
 
 /* ========================= light / dark mode ========================= */
 
