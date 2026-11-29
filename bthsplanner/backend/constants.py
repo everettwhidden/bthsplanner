@@ -66,6 +66,6 @@ FEEDBACK_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSebmbV4Ce9doWAPPl8
 
 
 DATA_DISCLAIMER = (
-    "Course info comes from online sources and personal knowledge, so check with your guidance counselor if you're unsure. "
-    "Some descriptions were written with AI when the Brooklyn Tech website didn't have one, and may contain mistakes. "
+    "Course information comes from online sources and personal knowledge, so check with your guidance counselor if you're unsure. "
+    "Some descriptions were written with AI when the Brooklyn Tech website didn't have them, and may contain mistakes. "
 )
