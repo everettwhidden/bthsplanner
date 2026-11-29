@@ -6,7 +6,7 @@ The course platform for Brooklyn Technical High School students to map out all f
 
 ## Why?
 
-At Brooklyn Tech, course and major selection are obscure. Students are given a google form for these selections, and nothing is provided that clearly explains how these decisions can affect the rest of their time at high school---which as we know, do to a significant extent. This is why I built BTHS Planner: to give every student a way to understand these decisions and approach course selection with confidence. 
+At Brooklyn Tech, course and major selection are obscure. Students are given a google form for these selections, and nothing is provided that clearly explains how these decisions can affect the rest of their time at high school—which, as we know, do to a significant extent. This is why I built BTHS Planner: to give every student a way to understand these decisions and approach course selection with confidence. 
 
 This tool has been proven to be effective through its usage by numerous guidance counselors. I plan for BTHS Planner to be school-wide, and to forever change how Brooklyn Tech does scheduling. 
 
