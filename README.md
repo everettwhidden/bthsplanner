@@ -1,6 +1,6 @@
 # BTHS Planner
 
-A course planner for Brooklyn Technical High School students to map out all four years of high school in one place.
+The course platform for Brooklyn Technical High School students to map out all four years of high school in one place.
 
 **Live site:** [bthsplanner.com](https://bthsplanner.com)
 
@@ -15,8 +15,8 @@ A course planner for Brooklyn Technical High School students to map out all four
 - **Four-year plan:** pick a major and build out freshman through senior year with dropdowns that only offer courses you can actually take.
 - **Conflict handling:** courses you've already taken, major requirements, and AP limits are accounted for, so the options update as you choose.
 - **Period and credit tracking:** see how many periods and courses each year adds up to.
-- **Explore page:** search the full course catalog (147 courses) and filter by grade, major, type (elective, AP), number of periods, and semesters.
-- **Excel export:** download your plan as a spreadsheet.
+- **Explore page:** search the full course catalog (140+ courses) and filter by grade, major, type (elective, AP), number of periods, subject, and more.
+- **Plan export:** download your plan as an excel spreadsheet, pdf, or png.
 
 ## Run it locally
 
@@ -42,7 +42,7 @@ Then open http://localhost:3000.
 - `bthsplanner/pages/`: one file per page (home, plan, explore, how it works)
 - `data/courses/`: the course catalog and major requirements, as plain Python dictionaries
 
-The course catalog and major requirements live in plain Python dictionaries in `data/courses/`, so updating a course description or a major's requirements doesn't touch any app logic.
+The course catalog and major requirements live in plain Python dictionaries in `data/courses/`, so updating a course description or a major's requirements is easy.
 
 ## Built with
 
