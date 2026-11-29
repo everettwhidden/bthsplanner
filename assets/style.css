@@ -1012,6 +1012,15 @@ html.standalone {
     font-family: var(--font) !important;   /* sonner uses the system font otherwise */
 }
 
+/* sonner sets its own weight on the title, so hit the inner text too */
+.link-toast,
+.link-toast [data-content],
+.link-toast [data-title],
+.link-toast [data-description] {
+    font-weight: 400 !important;
+}
+
+
 .link-toast [data-icon] {
     color: #a1a1a6;
 }
@@ -1471,7 +1480,7 @@ html.standalone {
     height: 28px !important;
     padding: 0 10px !important;
     font-size: 13px !important;
-    font-weight: 600 !important;
+    font-weight: 400 !important;
 }
 
 .link-toast [data-button]:hover {
