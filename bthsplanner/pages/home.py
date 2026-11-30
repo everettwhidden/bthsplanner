@@ -8,23 +8,8 @@ from bthsplanner.components import (
 )
 from data.courses import COURSE_CATALOG, MAJORS
 
-# home counters, pulled from the data so they stay right
-COURSE_COUNT = len(COURSE_CATALOG)
-MAJOR_COUNT = len(MAJORS)
-
-
-def stat(number: str, label: str) -> rx.Component:
-    return rx.vstack(
-        rx.text(number, class_name="home-stat-num"),
-        rx.text(label, class_name="home-stat-label"),
-        spacing="0",
-        align_items="start",
-    )
-
 
 def mobile_hero() -> rx.Component:
-    # full screen, phrase + button up top. building is full width on phones,
-    # bottom right corner on desktop (see style.css)
     return rx.box(
         rx.vstack(
             rx.text(HomeState.hero_phrase, class_name="home-phrase"),
@@ -48,18 +33,8 @@ def mobile_hero() -> rx.Component:
 
 
 def mobile_extras() -> rx.Component:
-    # counters + random courses, sits between the hero and about
+    # random courses, sits between the hero and about
     return rx.vstack(
-        rx.hstack(
-            stat(str(COURSE_COUNT), "courses"),
-            stat(str(MAJOR_COUNT), "majors"),
-            rx.cond(
-                HomeState.student_count != "",
-                stat(HomeState.student_count, "users"),
-            ),
-            width="100%",
-            justify="between",
-        ),
         rx.vstack(
             rx.hstack(
                 rx.text("Discover a course", class_name="home-section-label"),
