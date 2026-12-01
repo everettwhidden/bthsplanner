@@ -3,6 +3,18 @@ from data.courses import COURSE_CATALOG, MAJORS, AP_COURSES, SUMMARIES
 from .helpers import grade_badges, majors_for_course
 
 
+GRADE_SHORT = {"Freshman": "Fr", "Sophomore": "So", "Junior": "Jr", "Senior": "Sr"}
+
+
+def _credit_label(name: str, is_elective: bool) -> str:
+    # what kind of credit it gives, not whether you have to take it
+    if is_elective:
+        return "Elective"
+    if majors_for_course(name):
+        return "Major"
+    return "Core"
+
+
 def filter_explore_catalog(
     query: str,
     order: str,
@@ -73,6 +85,13 @@ def filter_explore_catalog(
             "is_elective": data.get("is_elective", False),
             "disabled": False,
             "grade_badges": badges,
+            # row view columns
+            "subject": data.get("subject", "Other"),
+            "grades_short": ", ".join(GRADE_SHORT[g] for g in badges if g in GRADE_SHORT),
+            "periods_label": "1 period" if data.get("periods", 1) == 1 else f"{data.get('periods', 1)} periods",
+            "is_one_sem": data.get("semesters", 2) == 1,
+            "is_ap": name in AP_COURSES,
+            "credit": _credit_label(name, data.get("is_elective", False)),
         })
 
     if order == "A-Z":

@@ -12,7 +12,6 @@ from bthsplanner.components import (
 )
 def search_input(placeholder: str, size_class: str) -> rx.Component:
     return rx.input(
-        # icon sits inside the bar, left of the text
         rx.input.slot(rx.icon("search", size=16, color=theme.text_dim)),
         placeholder=placeholder,
         on_change=ExploreState.set_explore_search_query,
@@ -20,12 +19,11 @@ def search_input(placeholder: str, size_class: str) -> rx.Component:
         flex="1",
         size="3",
         background_color=theme.lighter_aa_blue,
-        class_name="search-bar " + size_class,   # border removed in style.css
+        class_name="search-bar " + size_class,  
     )
 
 
 def meta_badge(content) -> rx.Component:
-    # all card badges share one gray style
     return rx.badge(content, color_scheme="gray", variant="soft", radius="full")
 
 def meta_text(content, color) -> rx.Component:
@@ -85,16 +83,96 @@ def course_card(course) -> rx.Component:
     )
 
 
+def view_toggle() -> rx.Component:
+    # shows the view you'd switch to, not the one you're on
+    return rx.el.button(
+        rx.cond(
+            ExploreState.view_mode == "grid",
+            rx.icon("list", size=20),
+            rx.icon("layout-grid", size=20),
+        ),
+        on_click=ExploreState.toggle_view_mode,
+        class_name="view-toggle",
+        aria_label="Switch between grid and rows",
+        title=rx.cond(ExploreState.view_mode == "grid", "Show as rows", "Show as grid"),
+    )
+
+
+def course_row(course) -> rx.Component:
+    return rx.el.tr(
+        rx.el.td(course["name"]),
+        rx.el.td(course["subject"], class_name="col-subject"),
+        rx.el.td(course["grades_short"], class_name="col-grades"),
+        # anything other than 1 period / full year shows in the period red
+        rx.el.td(
+            rx.text.span(
+                course["periods_label"],
+                class_name=rx.cond(course["periods"] != 1, "unusual", ""),
+            ),
+            # comma is only red when the periods part is red too
+            rx.cond(
+                course["is_one_sem"],
+                rx.fragment(
+                    rx.text.span(", ", class_name=rx.cond(course["periods"] != 1, "unusual", "")),
+                    rx.text.span("1 sem", class_name="unusual"),
+                ),
+            ),
+            class_name="col-length",
+        ),
+        # AP and Elective get tinted badges, core/major stay plain
+        rx.el.td(
+            rx.cond(course["is_ap"], rx.text.span("AP", class_name="row-badge ap")),
+            class_name="col-level",
+        ),
+        rx.el.td(
+            rx.cond(
+                course["credit"] == "Elective",
+                rx.text.span("Elective", class_name="row-badge elective"),
+                course["credit"],
+            ),
+            class_name="col-credit",
+        ),
+        on_click=PlannerState.open_explore_course(course["name"]),
+        class_name="explore-row",
+    )
+
+
+def course_table() -> rx.Component:
+    return rx.el.table(
+        rx.el.colgroup(
+            rx.el.col(class_name="w-course"),
+            rx.el.col(class_name="w-subject col-subject"),
+            rx.el.col(class_name="w-grades col-grades"),
+            rx.el.col(class_name="w-length col-length"),
+            rx.el.col(class_name="w-level col-level"),
+            rx.el.col(class_name="w-credit col-credit"),
+        ),
+        rx.el.thead(
+            rx.el.tr(
+                rx.el.th("Course", class_name="col-course"),
+                rx.el.th("Subject", class_name="col-subject"),
+                rx.el.th("Grades", class_name="col-grades"),
+                rx.el.th("Length", class_name="col-length"),
+                rx.el.th("Level", class_name="col-level"),
+                rx.el.th("Credit", class_name="col-credit"),
+            ),
+        ),
+        rx.el.tbody(rx.foreach(ExploreState.explore_catalog, course_row)),
+        class_name="explore-table",
+    )
+
+
 @rx.page(route="/explore", title="BTHS Planner - Explore Courses", description="Explore all of the course offerings at Brooklyn Technical High School.", on_load=[PlannerState.change_tab("Explore"), PlannerState.reset_course_nav])
 def explore_page() -> rx.Component:
     explore_main = rx.vstack(
         rx.heading("Explore Courses", font_size="25px", margin_bottom="8px", color=theme.text, class_name="page-title"),   # phones only, see style.css
         # toolbar: filters toggle next to the search bar
         rx.hstack(
-            filters_button(),
+            # own group so the gap here is tighter than the rest of the toolbar
+            rx.hstack(view_toggle(), filters_button(), spacing="0", align_items="center"),
             # two copies with different placeholders, style.css shows one.
             # both use the same state so typing carries over if the screen resizes
-            search_input("Search titles, descriptions or keywords...", "search-full"),
+            search_input("Search by course title, description, or keywords", "search-full"),
             search_input("Search", "search-short"),
             sort_select(),
             align_items="center",
@@ -106,11 +184,15 @@ def explore_page() -> rx.Component:
             margin_bottom="10px",
         ),
 
-        rx.text(
-            "Showing " + ExploreState.explore_catalog_count.to_string()
-            + " of " + ExploreState.explore_total_count.to_string() + " courses",
-            color=theme.text,
-            size="3",
+        # count only shows in grid view, rows view starts right at the table header
+        rx.cond(
+            ExploreState.view_mode == "grid",
+            rx.text(
+                "Showing " + ExploreState.explore_catalog_count.to_string()
+                + " of " + ExploreState.explore_total_count.to_string() + " courses",
+                color=theme.text,
+                size="3",
+            ),
         ),
 
         # nothing matches the search + filters
@@ -130,11 +212,15 @@ def explore_page() -> rx.Component:
         ),
 
         
-        rx.box(
-            rx.foreach(ExploreState.explore_catalog, course_card),
-            # grid columns are in style.css so phones can drop to one column
-            class_name="explore-grid",
-            width="100%",
+        rx.cond(
+            ExploreState.view_mode == "grid",
+            rx.box(
+                rx.foreach(ExploreState.explore_catalog, course_card),
+                # grid columns are in style.css so phones can drop to one column
+                class_name="explore-grid",
+                width="100%",
+            ),
+            course_table(),
         ),
         rx.vstack(
             rx.text(

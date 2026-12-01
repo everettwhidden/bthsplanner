@@ -1,6 +1,7 @@
 import reflex as rx
 
-from .constants import SIDEBAR_BREAKPOINT
+from .constants import SIDEBAR_BREAKPOINT, MAJOR_NAMES
+from .course_page import SUBJECTS
 from .explore_helpers import filter_explore_catalog
 
 
@@ -9,6 +10,12 @@ def _toggle(items: list[str], item: str):
         items.remove(item)
     else:
         items.append(item)
+
+
+def _matches(options: list[str], selected: list[str], query: str) -> list[str]:
+    # what the tag picker menu shows: not picked yet and matches what's typed
+    q = query.lower().strip()
+    return [o for o in options if o not in selected and q in o.lower()]
 
 
 class ExploreState(rx.State):
@@ -22,6 +29,16 @@ class ExploreState(rx.State):
     selected_semesters: list[str] = []
     # same idea as PlannerState.sidebar_mode
     filters_mode: str = "auto"
+    # subject + major tag pickers: which one is open ("subject", "major" or "")
+    # and what's typed in each
+    open_picker: str = ""
+    subject_query: str = ""
+    major_query: str = ""
+    # "grid" (cards) or "rows" (table)
+    view_mode: str = "grid"
+
+    def toggle_view_mode(self):
+        self.view_mode = "rows" if self.view_mode == "grid" else "grid"
 
     def toggle_filters(self):
         if self.filters_mode == "auto":
@@ -75,6 +92,63 @@ class ExploreState(rx.State):
 
     def toggle_semester(self, semester: str):
         _toggle(self.selected_semesters, semester)
+
+    # ---- tag pickers ----
+
+    def open_tag_picker(self, name: str):
+        self.open_picker = name
+
+    def close_tag_picker(self):
+        self.open_picker = ""
+        self.subject_query = ""
+        self.major_query = ""
+
+    def set_subject_query(self, val: str):
+        self.subject_query = val
+        self.open_picker = "subject"
+
+    def set_major_query(self, val: str):
+        self.major_query = val
+        self.open_picker = "major"
+
+    def pick_subject(self, subject: str):
+        _toggle(self.selected_subjects, subject)
+        self.subject_query = ""
+
+    def pick_major(self, major: str):
+        _toggle(self.selected_majors, major)
+        self.major_query = ""
+
+    def clear_subjects(self):
+        self.selected_subjects = []
+
+    def clear_majors(self):
+        self.selected_majors = []
+
+    def subject_key(self, key: str):
+        # enter picks the top match, backspace on an empty box drops the last tag
+        if key == "Enter" and self.subject_matches:
+            self.pick_subject(self.subject_matches[0])
+        elif key == "Backspace" and self.subject_query == "" and self.selected_subjects:
+            self.selected_subjects.pop()
+        elif key == "Escape":
+            self.close_tag_picker()
+
+    def major_key(self, key: str):
+        if key == "Enter" and self.major_matches:
+            self.pick_major(self.major_matches[0])
+        elif key == "Backspace" and self.major_query == "" and self.selected_majors:
+            self.selected_majors.pop()
+        elif key == "Escape":
+            self.close_tag_picker()
+
+    @rx.var
+    def subject_matches(self) -> list[str]:
+        return _matches(SUBJECTS, self.selected_subjects, self.subject_query)
+
+    @rx.var
+    def major_matches(self) -> list[str]:
+        return _matches(MAJOR_NAMES, self.selected_majors, self.major_query)
 
     @rx.var
     def explore_catalog(self) -> list[dict]:

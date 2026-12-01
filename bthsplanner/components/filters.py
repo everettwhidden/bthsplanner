@@ -138,12 +138,89 @@ def checkbox_dropdown(options: list[str], selected, toggle, plural: str, empty_l
     )
 
 
+def tag_picker(name: str, placeholder: str, selected, matches, query, set_query, on_key, pick, clear) -> rx.Component:
+    # picked options show as removable tags in the box, type to search the rest.
+    # menu items and the x buttons use mouse down + prevent_default so clicking them
+    # doesn't blur the input (blur closes the menu)
+    is_open = ExploreState.open_picker == name
+    input_id = name + "-picker-input"
+
+    def tag(value) -> rx.Component:
+        return rx.box(
+            rx.text.span(value),
+            rx.el.button(
+                rx.icon("x", size=12),
+                on_mouse_down=rx.prevent_default,
+                on_click=[rx.stop_propagation, pick(value)],   # don't open the menu
+                class_name="tag-x",
+                aria_label="Remove",
+            ),
+            class_name="tag",
+        )
+
+    def option(value) -> rx.Component:
+        return rx.box(
+            value,
+            on_mouse_down=[rx.prevent_default, pick(value)],
+            class_name="tag-option",
+        )
+
+    field = rx.box(
+        rx.foreach(selected, tag),
+        rx.el.input(
+            id=input_id,
+            value=query,
+            on_change=set_query,
+            on_focus=ExploreState.open_tag_picker(name),
+            on_blur=ExploreState.close_tag_picker,
+            on_key_down=on_key,
+            placeholder=rx.cond(selected.length() > 0, "", placeholder),
+            class_name="tag-input",
+            auto_complete="off",
+        ),
+        rx.cond(
+            selected.length() > 0,
+            rx.el.button(
+                rx.icon("x", size=16),
+                on_mouse_down=rx.prevent_default,
+                on_click=[rx.stop_propagation, clear],
+                class_name="tag-clear",
+                aria_label="Clear all",
+            ),
+        ),
+        # clicking anywhere in the box focuses the input
+        on_click=rx.set_focus(input_id),
+        class_name=rx.cond(is_open, "tag-field open", "tag-field"),
+    )
+
+    menu = rx.cond(
+        is_open,
+        rx.box(
+            rx.foreach(matches, option),
+            rx.cond(matches.length() == 0, rx.box("No matches", class_name="tag-empty")),
+            class_name="tag-menu",
+        ),
+    )
+
+    return rx.box(field, menu, class_name="tag-picker")
+
+
 def major_dropdown() -> rx.Component:
-    return checkbox_dropdown(MAJOR_NAMES, ExploreState.selected_majors, ExploreState.toggle_major, "Majors", "Any major")
+    return tag_picker(
+        "major", "Any major",
+        ExploreState.selected_majors, ExploreState.major_matches, ExploreState.major_query,
+        ExploreState.set_major_query, ExploreState.major_key,
+        ExploreState.pick_major, ExploreState.clear_majors,
+    )
 
 
 def subject_dropdown() -> rx.Component:
-    return checkbox_dropdown(SUBJECTS, ExploreState.selected_subjects, ExploreState.toggle_subject, "Subjects", "Any subject")
+    return tag_picker(
+        "subject", "Any subject",
+        ExploreState.selected_subjects, ExploreState.subject_matches, ExploreState.subject_query,
+        ExploreState.set_subject_query, ExploreState.subject_key,
+        ExploreState.pick_subject, ExploreState.clear_subjects,
+    )
 def chip_group(options: list[str], selected, toggle) -> rx.Component:
     # one chip per option, selected is the state list, toggle is the handler
     return rx.flex(

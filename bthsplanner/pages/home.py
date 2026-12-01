@@ -1,3 +1,5 @@
+import math
+
 import reflex as rx
 
 from bthsplanner.theme import gradient, text, border
@@ -9,10 +11,63 @@ from bthsplanner.components import (
 from data.courses import COURSE_CATALOG, MAJORS
 
 
+# hero bullet counts, pulled from the data so they stay right
+COURSE_COUNT = len(COURSE_CATALOG)
+MAJOR_COUNT = len(MAJORS)
+
+
+def _wave_grid_svg() -> str:
+    # wavy blueprint grid that runs across the bottom of the hero and a bit into
+    # the section below. built once at import. viewBox gets stretched to the page
+    # width, non-scaling-stroke keeps lines 1.5px. the hero ends ~62% of the way down
+    w, h = 1200, 360
+    paths = []
+
+    # horizontal lines: sine waves, 1.5 waves across. each row shifts phase a bit
+    # so they drift apart as they go down
+    for base, amp, phase in [(95, 20, 0.0), (150, 23, 0.6), (210, 24, 1.3), (268, 20, 2.1)]:
+        pts = []
+        for x in range(0, w + 1, 10):
+            y = base + amp * math.sin(x / w * 3 * math.pi + phase)
+            pts.append(f"{x},{y:.1f}")
+        paths.append("M" + " L".join(pts))
+
+    # vertical lines: uneven start and end heights (different pattern top vs bottom,
+    # not a mirror), slight s-curve lean
+    n = 22
+    for i in range(n + 1):
+        x = i * w / n
+        top = 15 + 50 * (0.5 + 0.5 * math.sin(i * 1.7))
+        bottom = 300 + 50 * (0.5 + 0.5 * math.sin(i * 2.3 + 1))
+        lean = 26 * math.sin(i * 0.45)
+        c1y = top + (bottom - top) / 3
+        c2y = top + 2 * (bottom - top) / 3
+        paths.append(
+            f"M{x:.1f},{top:.1f} C{x + lean * 0.4:.1f},{c1y:.1f} "
+            f"{x + lean * 0.9:.1f},{c2y:.1f} {x + lean * 0.5:.1f},{bottom:.1f}"
+        )
+
+    d = " ".join(paths)
+    return (
+        f'<svg viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true">'
+        f'<path d="{d}" fill="none" stroke="currentColor" stroke-width="1.5" '
+        f'vector-effect="non-scaling-stroke"/></svg>'
+    )
+
+
+WAVE_GRID_SVG = _wave_grid_svg()
+
+
 def mobile_hero() -> rx.Component:
     return rx.box(
         rx.vstack(
             rx.text(HomeState.hero_phrase, class_name="home-phrase"),
+            # same icons as the plan / explore tabs in the bottom bar
+            rx.el.ul(
+                rx.el.li(rx.icon("route", size=18), "Plan every year with scheduling constraints"),
+                rx.el.li(rx.icon("telescope", size=18), f"Explore {COURSE_COUNT} courses and {MAJOR_COUNT} majors"),
+                class_name="home-bullets",
+            ),
             rx.link(
                 rx.el.button(
                     rx.text.span("Go to plan"),
@@ -32,61 +87,16 @@ def mobile_hero() -> rx.Component:
     )
 
 
-def mobile_extras() -> rx.Component:
-    # random courses, sits between the hero and about
-    return rx.vstack(
-        rx.vstack(
-            rx.hstack(
-                rx.text("Discover a course", class_name="home-section-label"),
-                rx.spacer(),
-                rx.icon_button(
-                    rx.icon("refresh-cw", size=14),
-                    on_click=HomeState.shuffle_courses,
-                    variant="ghost",
-                    color_scheme="gray",
-                    size="1",
-                    aria_label="Shuffle courses",
-                    style={"color": text, "margin": "0", "cursor": "pointer"},
-                ),
-                width="100%",
-                align_items="center",
-            ),
-            # tapping one opens the same details panel explore uses
-            rx.flex(
-                rx.foreach(
-                    HomeState.discover_courses,
-                    lambda c: rx.el.button(c, on_click=PlannerState.open_course_panel(c), class_name="chip"),
-                ),
-                wrap="wrap",
-                gap="8px",
-                width="100%",
-                class_name="home-discover",
-            ),
-            spacing="2",
-            width="100%",
-        ),
-        rx.link(
-            rx.el.button(
-                rx.icon("telescope", size=16),
-                rx.text.span("Explore courses"),
-                class_name="toolbar-btn home-explore-btn",
-            ),
-            href="/explore",
-            underline="none",
-            width="100%",
-        ),
-        spacing="6",
-        width="100%",
-        class_name="home-mobile-extras",
-    )
-
-
-
 @rx.page(route="/", title="BTHS Planner", description="Brooklyn Tech's Course Planner", on_load=[PlannerState.change_tab("Home"), PlannerState.reset_course_nav, HomeState.on_load])
 def home_page() -> rx.Component:
     home_page_content = rx.box(
-        mobile_hero(),
-        mobile_extras(),
+        # wrapper so the wave grid can hang past the bottom of the hero.
+        # grid goes first so the hero draws on top
+        rx.box(
+            rx.html(WAVE_GRID_SVG, class_name="home-wave-grid"),
+            mobile_hero(),
+            class_name="home-top",
+        ),
 
         # --- ABOUT SECTION ---
         rx.box(
@@ -177,4 +187,4 @@ def home_page() -> rx.Component:
         width="100%",
         overflow_x="hidden",
     )
-    return navigation_layout(home_page_content, full_width = True, show_border = False)
+    return navigation_layout(home_page_content, full_width = True)
