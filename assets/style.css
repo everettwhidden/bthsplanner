@@ -819,20 +819,22 @@ html.standalone {
 
 .home-mobile-hero {
     position: relative;
-    overflow: hidden;
+    overflow: visible;   /* drawing hangs past the bottom, .home-top clips the sides */
     width: 100%;
     height: var(--hero-h);
     background: transparent;   /* .home-top has the color, grid shows through */
 }
 
-/* wavy blueprint grid (svg built in home.py), behind the hero and the explore
-   section. text color at low opacity so it follows the theme.
+/* wavy blueprint grid (svg built in home.py), behind the bottom of the hero.
    --hero-h is the hero's height. the svg's seam (hero bottom) is 62.5% of the way
    down, so: top = hero - 28% of hero, height = 28% / 0.625 = 45% of hero */
 .home-top {
     --hero-h: calc(100vh - var(--nav_height));
     position: relative;
     background-color: var(--illini-blue);
+    /* clip only sideways so the drawing off the right edge doesn't cause a
+       horizontal scrollbar, but it can still hang down into the about section */
+    overflow-x: clip;
 }
 
 .home-wave-grid {
@@ -841,9 +843,16 @@ html.standalone {
     right: 0;
     top: calc(var(--hero-h) * 0.72);
     height: calc(var(--hero-h) * 0.45);
-    color: var(--text);
-    opacity: 0.12;
+    color: #22495e;   /* blueprint teal, picked from a real blueprint */
+    opacity: 1;
     pointer-events: none;
+}
+
+/* light mode: the dark teal at low opacity came out grey, so use a brighter,
+   more saturated blueprint blue instead */
+.light .home-wave-grid {
+    color: #3b7ca8;
+    opacity: 0.6;
 }
 
 .home-wave-grid svg {
@@ -931,25 +940,43 @@ html.standalone {
     transition: transform 0.15s ease;
 }
 
-/* always the full screen width, height follows the image's shape */
-.home-building {
+/* abstract plan cards (assets/plan_cards_dark.svg / plan_cards_light.svg).
+   card colors are pre-blended onto the page color so they're solid and the wave
+   grid doesn't show through them. sits in the bottom right, pokes off the edge on phones
+   (clipped by .home-top) */
+.home-drawing {
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100%;
-    height: auto;
-    max-width: none;
+    right: -4%;
+    bottom: 14%;
+    width: 88%;
+    aspect-ratio: 640 / 496;
+    pointer-events: none;
 }
 
-.home-scroll-hint {
+.home-drawing img {
+    width: 100%;
+    height: 100%;
+}
+
+/* show the image that matches the theme */
+.plan-cards-light,
+.light .plan-cards-dark {
+    display: none;
+}
+
+.light .plan-cards-light {
+    display: block;
+}
+
+/* small note bottom left, sitting just above where the wave grid starts
+   (grid top is 72% down the hero, so 28% up from the bottom) */
+.home-scroll-note {
     position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: var(--text);   /* was white on the old gradient */
-    opacity: 0.7;
-    z-index: 1;
+    left: 24px;
+    bottom: calc(28% + 10px);
+    z-index: 2;   /* above the drawing */
+    font-size: 13px;
+    color: var(--text-dim);
 }
 
 /* home buttons + their links: no box when tapped/clicked, any focus state */
@@ -1426,17 +1453,16 @@ html.standalone {
 }
 
 
-/* desktop home (768px and up): building in the bottom right corner like the
-   old hero, bigger headline */
+/* desktop home (768px and up): drawing in the bottom right corner, bigger headline */
 @media (min-width: 48em) {
-    .home-building {
-        left: auto;
-        right: 0;
-        width: auto;
-        height: 110%;
-        max-width: 55%;
-        object-fit: contain;
-        object-position: bottom right;
+    .home-drawing {
+        right: 2%;
+        bottom: 13%;
+        width: 47%;
+    }
+
+    .home-scroll-note {
+        left: 48px;   /* lines up with the headline */
     }
 
     .home-hero-text {

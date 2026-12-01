@@ -50,7 +50,7 @@ def _wave_grid_svg() -> str:
     d = " ".join(paths)
     return (
         f'<svg viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true">'
-        f'<path d="{d}" fill="none" stroke="currentColor" stroke-width="1.5" '
+        f'<path d="{d}" fill="none" stroke="currentColor" stroke-width="2" '
         f'vector-effect="non-scaling-stroke"/></svg>'
     )
 
@@ -81,8 +81,13 @@ def mobile_hero() -> rx.Component:
             align_items="start",
             class_name="home-hero-text",
         ),
-        rx.image(src="building.png", class_name="home-building"),
-        rx.icon("chevron-down", size=22, class_name="home-scroll-hint"),
+        # abstract plan cards, one image per theme. style.css shows the right one
+        rx.box(
+            rx.image(src="/plan_cards_dark.svg", alt="", class_name="plan-cards-dark"),
+            rx.image(src="/plan_cards_light.svg", alt="", class_name="plan-cards-light"),
+            class_name="home-drawing",
+        ),
+        rx.text("scroll, there's more", class_name="home-scroll-note"),
         class_name="home-mobile-hero",
     )
 
