@@ -7,6 +7,7 @@ from bthsplanner.backend import PlannerState, HomeState
 from bthsplanner.backend.constants import FEEDBACK_FORM_URL
 from bthsplanner.components import (
     navigation_layout,
+    icon,
 )
 from data.courses import COURSE_CATALOG, MAJORS
 
@@ -64,7 +65,7 @@ def mobile_hero() -> rx.Component:
             rx.text(HomeState.hero_phrase, class_name="home-phrase"),
             # same icons as the plan / explore tabs in the bottom bar
             rx.el.ul(
-                rx.el.li(rx.icon("route", size=18), "Plan every year with scheduling constraints"),
+                rx.el.li(icon("map", 18), "Plan every year with scheduling constraints"),
                 rx.el.li(rx.icon("telescope", size=18), f"Explore {COURSE_COUNT} courses and {MAJOR_COUNT} majors"),
                 class_name="home-bullets",
             ),

@@ -35,7 +35,7 @@ class ExploreState(rx.State):
     subject_query: str = ""
     major_query: str = ""
     # "grid" (cards) or "rows" (table)
-    view_mode: str = "grid"
+    view_mode: str = "rows"
 
     def toggle_view_mode(self):
         self.view_mode = "rows" if self.view_mode == "grid" else "grid"

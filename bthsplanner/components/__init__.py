@@ -5,7 +5,7 @@ from .sidebar.styled_select import styled_select
 from .sidebar.display import sidebar_backdrop, sidebar_section_title, plan_sidebar
 from .filters import filter_popover, major_dropdown, checkbox_option, chip_group, sort_select, explore_sidebar
 from .add_course import open_slot, add_course_panel
-from .navigation import nav_link, navigation_layout
+from .navigation import nav_link, navigation_layout, icon
 from .buttons import toolbar_button, export_button, options_button, filters_button
 from .year_stats import year_stats
 from .chips import chip

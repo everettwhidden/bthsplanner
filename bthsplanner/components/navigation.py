@@ -87,6 +87,33 @@ _SVG_OPEN = (
     'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
 )
 
+# lucide icons newer than the lucide build reflex ships with, so rx.icon doesn't
+# know them yet. inner shapes copied from lucide.dev
+CUSTOM_ICONS = {
+    "graph-path": """
+        <path d="m10.628 11.163 3.744 2.674"/>
+        <path d="m16.895 13.21 2.21-4.42"/>
+        <path d="m5.163 15.372 2.674-3.744"/>
+        <circle cx="16" cy="15" r="2"/>
+        <circle cx="20" cy="7" r="2"/>
+        <circle cx="4" cy="17" r="2"/>
+        <circle cx="9" cy="10" r="2"/>
+    """,
+}
+
+
+def icon(name: str, size: int = 22) -> rx.Component:
+    # rx.icon, but falls back to CUSTOM_ICONS for the ones reflex doesn't have
+    if name in CUSTOM_ICONS:
+        svg = (
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 24 24" '
+            'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+            + CUSTOM_ICONS[name] + "</svg>"
+        )
+        return rx.html(svg, line_height="0", display="inline-flex")
+    return rx.icon(name, size=size)
+
+
 FILLED_ICONS = {
     # house filled, door drawn on top in the bar color so it reads as a cutout
     "house": _SVG_OPEN + """
@@ -110,7 +137,7 @@ FILLED_ICONS = {
 }
 
 
-def tab_link(label: str, href: str, icon: str) -> rx.Component:
+def tab_link(label: str, href: str, icon_name: str) -> rx.Component:
     # one tab in the bottom bar, current page is full color
     path = PlannerState.router.page.path
     if href == "/":
@@ -118,16 +145,16 @@ def tab_link(label: str, href: str, icon: str) -> rx.Component:
         is_active = (path == "/") | (path == "/index") | (path == "index")
     else:
         is_active = path == href
-    if icon in FILLED_ICONS:
-        icon_el = rx.cond(is_active, rx.html(FILLED_ICONS[icon], line_height="0"), rx.icon(icon, size=22))
+    if icon_name in FILLED_ICONS:
+        icon_el = rx.cond(is_active, rx.html(FILLED_ICONS[icon_name], line_height="0"), icon(icon_name, 22))
     else:
-        icon_el = rx.icon(icon, size=22)
+        icon_el = icon(icon_name, 22)
     return rx.link(
         icon_el,
         rx.text(label),
         href=href,
         # tab-<icon> lets style.css fill each icon its own way
-        class_name=rx.cond(is_active, f"bottom-tab tab-{icon} active", f"bottom-tab tab-{icon}"),
+        class_name=rx.cond(is_active, f"bottom-tab tab-{icon_name} active", f"bottom-tab tab-{icon_name}"),
         underline="none",
     )
 
@@ -137,7 +164,7 @@ def bottom_tabs() -> rx.Component:
     # shown under 768px, see style.css
     return rx.box(
         tab_link("Home", "/", "house"),
-        tab_link("Plan", "/plan", "route"),
+        tab_link("Plan", "/plan", "map"),
         tab_link("Explore", "/explore", "telescope"),
         tab_link("Help", "/help", "info"),
         class_name="bottom-tabs",

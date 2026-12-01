@@ -796,8 +796,8 @@ html.standalone {
     background-color: color-mix(in srgb, var(--text) 8%, transparent);
 }
 
-/* route is open lines, so just bolder */
-.tab-route.active svg {
+/* map is open lines (filling it would hide the folds), so just bolder */
+.tab-map.active svg {
     stroke-width: 2.75;
 }
 
@@ -844,7 +844,7 @@ html.standalone {
     top: calc(var(--hero-h) * 0.72);
     height: calc(var(--hero-h) * 0.45);
     color: #22495e;   /* blueprint teal, picked from a real blueprint */
-    opacity: 1;
+    opacity: 0.6;   /* quiet texture, the plan cards are the main thing */
     pointer-events: none;
 }
 
@@ -852,7 +852,7 @@ html.standalone {
    more saturated blueprint blue instead */
 .light .home-wave-grid {
     color: #3b7ca8;
-    opacity: 0.6;
+    opacity: 0.35;
 }
 
 .home-wave-grid svg {
