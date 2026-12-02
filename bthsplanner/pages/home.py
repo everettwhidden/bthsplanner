@@ -12,21 +12,18 @@ from bthsplanner.components import (
 from data.courses import COURSE_CATALOG, MAJORS
 
 
-# hero bullet counts, pulled from the data so they stay right
+# hero bullet counts
 COURSE_COUNT = len(COURSE_CATALOG)
 MAJOR_COUNT = len(MAJORS)
 
 
-# filled, two-tone versions of the bullet icons in real-world colors.
-# shapes are lucide's (same as rx.icon), just with fills added, so they still
-# match the outline icons used everywhere else
+
 _ICON_OPEN = (
     '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" '
     'fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'
 )
 
 BULLET_ICONS = {
-    # brass tube, dark lens + mount, wooden legs
     "telescope": _ICON_OPEN + """
         <path stroke="#6b4a1a" d="m16 21-3.105-6.21"/>
         <path stroke="#6b4a1a" d="m8 21 3.105-6.21"/>
@@ -35,7 +32,7 @@ BULLET_ICONS = {
         <path stroke="#fbe3a8" stroke-width="1.25" d="m6.158 8.633 1.114 4.456"/>
         <circle fill="#8a5a12" stroke="#8a5a12" cx="12" cy="13" r="2"/>
     </svg>""",
-    # folded paper map: green panels, middle one lighter
+   
     "map": _ICON_OPEN + """
         <path fill="#7fcc95" d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/>
         <path fill="#c3ebcd" d="M9 3.236 15 5.764v15L9 18.236z"/>
@@ -43,7 +40,7 @@ BULLET_ICONS = {
         <path stroke="#25784a" d="M15 5.764v15"/>
         <path stroke="#25784a" d="M9 3.236v15"/>
     </svg>""",
-    # red pdf with a lighter folded corner and a white download arrow
+   
     "file-down": _ICON_OPEN + """
         <path fill="#e5484d" stroke="#b4282e" d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/>
         <path fill="#f6a5a7" stroke="#b4282e" d="M14 2v5a1 1 0 0 0 1 1h5z"/>
@@ -58,14 +55,11 @@ def bullet_icon(name: str) -> rx.Component:
 
 
 def _wave_grid_svg() -> str:
-    # wavy blueprint grid that runs across the bottom of the hero and a bit into
-    # the section below. built once at import. viewBox gets stretched to the page
-    # width, non-scaling-stroke keeps lines 1.5px. the hero ends ~62% of the way down
+
     w, h = 1200, 360
     paths = []
 
-    # horizontal lines: sine waves, 1.5 waves across. each row shifts phase a bit
-    # so they drift apart as they go down
+
     for base, amp, phase in [(95, 20, 0.0), (150, 23, 0.6), (210, 24, 1.3), (268, 20, 2.1)]:
         pts = []
         for x in range(0, w + 1, 10):
@@ -73,8 +67,6 @@ def _wave_grid_svg() -> str:
             pts.append(f"{x},{y:.1f}")
         paths.append("M" + " L".join(pts))
 
-    # vertical lines: uneven start and end heights (different pattern top vs bottom,
-    # not a mirror), slight s-curve lean
     n = 22
     for i in range(n + 1):
         x = i * w / n
@@ -102,7 +94,7 @@ WAVE_GRID_SVG = _wave_grid_svg()
 def mobile_hero() -> rx.Component:
     return rx.box(
         rx.vstack(
-            rx.text("The easiest way to plan four years at Tech", class_name="home-phrase"),
+            rx.text("The easiest way to navigate courses at Tech.", class_name="home-phrase"),
             rx.el.ul(
                 # numbers in accent blue, icons are the filled ones from BULLET_ICONS
                 rx.el.li(
@@ -146,10 +138,10 @@ def mobile_hero() -> rx.Component:
             align_items="start",
             class_name="home-hero-text",
         ),
-        # abstract plan cards, one image per theme. style.css shows the right one
+        # plan board with an elective card + arrow to its empty slot, one image per theme. style.css shows the right one
         rx.box(
-            rx.image(src="/plan_cards_dark.svg?v=4", alt="", class_name="plan-cards-dark"),
-            rx.image(src="/plan_cards_light.svg?v=2", alt="", class_name="plan-cards-light"),
+            rx.image(src="/board_dark.svg?v=7", alt="", class_name="plan-cards-dark"),
+            rx.image(src="/board_light.svg?v=7", alt="", class_name="plan-cards-light"),
             class_name="home-drawing",
         ),
         class_name="home-mobile-hero",

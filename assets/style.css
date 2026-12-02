@@ -969,8 +969,8 @@ html.standalone {
     position: absolute;
     right: -4%;
     bottom: 14%;
-    width: 88%;
-    aspect-ratio: 640 / 526;
+    width: 98%;
+    aspect-ratio: 830 / 560;   /* board_*.svg */
     pointer-events: none;
 }
 
@@ -1463,24 +1463,8 @@ html.standalone {
 }
 
 
-/* desktop home (768px and up): text and cards pulled in toward the middle and
-   top-aligned (headline lines up with the Fr/So/Jr/Sr labels). cards are sized by
-   height so they always end before the wave grid starts at 72% */
+/* home, 768px and up: bigger type everywhere */
 @media (min-width: 48em) {
-    .home-drawing {
-        right: 10%;
-        bottom: auto;
-        top: 20%;
-        height: 48%;
-        width: auto;
-    }
-
-    .home-hero-text {
-        top: 20%;
-        left: 14%;
-        right: auto;
-    }
-
     .home-phrase {
         font-size: 40px;
         max-width: 480px;
@@ -1488,6 +1472,37 @@ html.standalone {
 
     .home-bullets {
         font-size: 18px;
+    }
+}
+
+/* tablet + desktop (768px and up): text and board are a fixed-size flex row,
+   centered. neither ever shrinks; when the window is too narrow for both
+   (under ~1350px) the board wraps onto its own line under the text instead.
+   phones keep the absolute layout above */
+@media (min-width: 48em) {
+    .home-mobile-hero {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-start;
+        column-gap: 72px;
+        row-gap: 40px;
+        padding: 16vh 48px 0;
+        box-sizing: border-box;
+    }
+
+    .home-hero-text {
+        position: static;
+        width: 520px;
+        flex-shrink: 0;   /* flex items shrink by default, these shouldn't */
+    }
+
+    .home-drawing {
+        position: static;
+        width: 660px;
+        height: auto;
+        transform: none;
+        flex-shrink: 0;
     }
 }
 
