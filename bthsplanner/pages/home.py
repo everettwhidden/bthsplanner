@@ -17,6 +17,46 @@ COURSE_COUNT = len(COURSE_CATALOG)
 MAJOR_COUNT = len(MAJORS)
 
 
+# filled, two-tone versions of the bullet icons in real-world colors.
+# shapes are lucide's (same as rx.icon), just with fills added, so they still
+# match the outline icons used everywhere else
+_ICON_OPEN = (
+    '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" '
+    'fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'
+)
+
+BULLET_ICONS = {
+    # brass tube, dark lens + mount, wooden legs
+    "telescope": _ICON_OPEN + """
+        <path stroke="#6b4a1a" d="m16 21-3.105-6.21"/>
+        <path stroke="#6b4a1a" d="m8 21 3.105-6.21"/>
+        <path fill="#e0a93b" stroke="#8a5a12" d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44L17.892 10.823L13.56 11.747z"/>
+        <path fill="#8a5a12" stroke="#8a5a12" d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z"/>
+        <path stroke="#fbe3a8" stroke-width="1.25" d="m6.158 8.633 1.114 4.456"/>
+        <circle fill="#8a5a12" stroke="#8a5a12" cx="12" cy="13" r="2"/>
+    </svg>""",
+    # folded paper map: green panels, middle one lighter
+    "map": _ICON_OPEN + """
+        <path fill="#7fcc95" d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/>
+        <path fill="#c3ebcd" d="M9 3.236 15 5.764v15L9 18.236z"/>
+        <path stroke="#25784a" d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/>
+        <path stroke="#25784a" d="M15 5.764v15"/>
+        <path stroke="#25784a" d="M9 3.236v15"/>
+    </svg>""",
+    # red pdf with a lighter folded corner and a white download arrow
+    "file-down": _ICON_OPEN + """
+        <path fill="#e5484d" stroke="#b4282e" d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/>
+        <path fill="#f6a5a7" stroke="#b4282e" d="M14 2v5a1 1 0 0 0 1 1h5z"/>
+        <path stroke="#fff" stroke-width="2" d="M12 18v-6"/>
+        <path stroke="#fff" stroke-width="2" d="m9 15 3 3 3-3"/>
+    </svg>""",
+}
+
+
+def bullet_icon(name: str) -> rx.Component:
+    return rx.html(BULLET_ICONS[name], line_height="0", display="inline-flex")
+
+
 def _wave_grid_svg() -> str:
     # wavy blueprint grid that runs across the bottom of the hero and a bit into
     # the section below. built once at import. viewBox gets stretched to the page
@@ -62,21 +102,45 @@ WAVE_GRID_SVG = _wave_grid_svg()
 def mobile_hero() -> rx.Component:
     return rx.box(
         rx.vstack(
-            rx.text(HomeState.hero_phrase, class_name="home-phrase"),
-            # same icons as the plan / explore tabs in the bottom bar
+            rx.text("The easiest way to plan four years at Tech", class_name="home-phrase"),
             rx.el.ul(
-                rx.el.li(icon("map", 18), "Plan every year with scheduling constraints"),
-                rx.el.li(rx.icon("telescope", size=18), f"Explore {COURSE_COUNT} courses and {MAJOR_COUNT} majors"),
+                # numbers in accent blue, icons are the filled ones from BULLET_ICONS
+                rx.el.li(
+                    bullet_icon("telescope"),
+                    rx.text.span(
+                        "Explore ",
+                        rx.text.span(str(COURSE_COUNT), class_name="home-num"),
+                        " courses and ",
+                        rx.text.span(str(MAJOR_COUNT), class_name="home-num"),
+                        " majors",
+                    ),
+                    class_name="ic-telescope",
+                ),
+                rx.el.li(bullet_icon("map"), "Check your plan against AP and period limits automatically", class_name="ic-map"),
+                rx.el.li(bullet_icon("file-down"), "Export your plan to show your guidance counselor", class_name="ic-file"),
                 class_name="home-bullets",
             ),
-            rx.link(
-                rx.el.button(
-                    rx.text.span("Go to plan"),
-                    rx.icon("arrow-right", size=18),
-                    class_name="home-go-btn",
+            # main action filled, explore is the quieter second button
+            rx.hstack(
+                rx.link(
+                    rx.el.button(
+                        rx.text.span("Go to plan"),
+                        rx.icon("arrow-right", size=16),
+                        class_name="home-btn primary",
+                    ),
+                    href="/plan",
+                    underline="none",
                 ),
-                href="/plan",
-                underline="none",
+                rx.link(
+                    rx.el.button(
+                        rx.text.span("Explore courses"),
+                        class_name="home-btn secondary",
+                    ),
+                    href="/explore",
+                    underline="none",
+                ),
+                spacing="3",
+                wrap="wrap",
             ),
             spacing="4",
             align_items="start",
@@ -84,11 +148,10 @@ def mobile_hero() -> rx.Component:
         ),
         # abstract plan cards, one image per theme. style.css shows the right one
         rx.box(
-            rx.image(src="/plan_cards_dark.svg", alt="", class_name="plan-cards-dark"),
-            rx.image(src="/plan_cards_light.svg", alt="", class_name="plan-cards-light"),
+            rx.image(src="/plan_cards_dark.svg?v=4", alt="", class_name="plan-cards-dark"),
+            rx.image(src="/plan_cards_light.svg?v=2", alt="", class_name="plan-cards-light"),
             class_name="home-drawing",
         ),
-        rx.text("scroll, there's more", class_name="home-scroll-note"),
         class_name="home-mobile-hero",
     )
 

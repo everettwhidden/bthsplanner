@@ -901,9 +901,15 @@ html.standalone {
     flex-shrink: 0;
 }
 
+/* counts in the bullets */
+.home-num {
+    color: var(--accent);
+    font-weight: 600;
+}
+
 .home-phrase {
     font-family: var(--font-brand);
-    font-size: 38px;
+    font-size: 30px;
     font-weight: 600;
     line-height: 1.05;
     letter-spacing: -0.02em;
@@ -911,32 +917,47 @@ html.standalone {
     max-width: 280px;
 }
 
-.home-go-btn {
+/* hero buttons: small radius, not pills. primary is the accent blue,
+   secondary is a light tint of the text color so it follows the theme */
+.home-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 0;
-    font-size: 16px;
+    height: 42px;
+    padding: 0 18px;
+    font-size: 15px;
     font-weight: 600;
-    color: var(--text);
-    background: none;   /* just text + arrow, no box */
     border: none;
+    border-radius: 6px;
     cursor: pointer;
+    transition: background-color 0.15s ease;
 }
 
-/* underline + arrow nudges right on hover so it still reads as clickable */
+.home-btn.primary {
+    color: #fff;
+    background-color: var(--accent);
+}
+
+.home-btn.secondary {
+    color: var(--text);
+    background-color: color-mix(in srgb, var(--text) 9%, transparent);
+}
+
 @media (hover: hover) {
-    .home-go-btn:hover span {
-        text-decoration: underline;
-        text-underline-offset: 4px;
+    .home-btn.primary:hover {
+        background-color: color-mix(in srgb, var(--accent) 85%, black);
     }
 
-    .home-go-btn:hover svg {
+    .home-btn.secondary:hover {
+        background-color: color-mix(in srgb, var(--text) 15%, transparent);
+    }
+
+    .home-btn.primary:hover svg {
         transform: translateX(3px);
     }
 }
 
-.home-go-btn svg {
+.home-btn svg {
     transition: transform 0.15s ease;
 }
 
@@ -949,7 +970,7 @@ html.standalone {
     right: -4%;
     bottom: 14%;
     width: 88%;
-    aspect-ratio: 640 / 496;
+    aspect-ratio: 640 / 526;
     pointer-events: none;
 }
 
@@ -966,17 +987,6 @@ html.standalone {
 
 .light .plan-cards-light {
     display: block;
-}
-
-/* small note bottom left, sitting just above where the wave grid starts
-   (grid top is 72% down the hero, so 28% up from the bottom) */
-.home-scroll-note {
-    position: absolute;
-    left: 24px;
-    bottom: calc(28% + 10px);
-    z-index: 2;   /* above the drawing */
-    font-size: 13px;
-    color: var(--text-dim);
 }
 
 /* home buttons + their links: no box when tapped/clicked, any focus state */
@@ -1453,26 +1463,26 @@ html.standalone {
 }
 
 
-/* desktop home (768px and up): drawing in the bottom right corner, bigger headline */
+/* desktop home (768px and up): text and cards pulled in toward the middle and
+   top-aligned (headline lines up with the Fr/So/Jr/Sr labels). cards are sized by
+   height so they always end before the wave grid starts at 72% */
 @media (min-width: 48em) {
     .home-drawing {
-        right: 2%;
-        bottom: 13%;
-        width: 47%;
-    }
-
-    .home-scroll-note {
-        left: 48px;   /* lines up with the headline */
+        right: 10%;
+        bottom: auto;
+        top: 20%;
+        height: 48%;
+        width: auto;
     }
 
     .home-hero-text {
-        top: 18vh;
-        left: 48px;
+        top: 20%;
+        left: 14%;
         right: auto;
     }
 
     .home-phrase {
-        font-size: 56px;
+        font-size: 40px;
         max-width: 480px;
     }
 
