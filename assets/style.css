@@ -817,17 +817,46 @@ html.standalone {
    same layout everywhere. phones: building full width along the bottom.
    desktop (see the min-width query): building in the bottom right corner */
 
+/* hero layout is plain flexbox, no absolute positioning.
+   phones (under 768px, where the bottom tabs show): text, then the board under it.
+   768px and up: side by side, see the min-width query further down */
 .home-mobile-hero {
     position: relative;
-    overflow: visible;   /* drawing hangs past the bottom, .home-top clips the sides */
+    overflow: visible;   /* board can hang past the bottom, .home-top clips the sides */
     width: 100%;
     height: var(--hero-h);
     background: transparent;   /* .home-top has the color, grid shows through */
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* phones: text block and board both centered */
+    gap: 32px;
+    padding: 48px 24px 0;
+    box-sizing: border-box;
 }
 
-/* wavy blueprint grid (svg built in home.py), behind the bottom of the hero.
-   --hero-h is the hero's height. the svg's seam (hero bottom) is 62.5% of the way
-   down, so: top = hero - 28% of hero, height = 28% / 0.625 = 45% of hero */
+/* phones: center everything inside the text block too. the tablet/desktop
+   query below puts it back to left aligned */
+@media (max-width: 47.99em) {
+    .home-hero-text {
+        align-items: center !important;   /* beats the vstack's inline align */
+        text-align: center;
+    }
+
+    .home-phrase {
+        margin: 0 auto;
+    }
+
+    .home-hero-text .rt-Flex {
+        justify-content: center;
+    }
+
+    /* board sits a little right of center, feels less stiff than dead center */
+    .home-drawing {
+        transform: translateX(10%);
+    }
+}
+
+/* wraps the hero. --hero-h is the hero's height */
 .home-top {
     --hero-h: calc(100vh - var(--nav_height));
     position: relative;
@@ -837,31 +866,7 @@ html.standalone {
     overflow-x: clip;
 }
 
-.home-wave-grid {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: calc(var(--hero-h) * 0.72);
-    height: calc(var(--hero-h) * 0.45);
-    color: #22495e;   /* blueprint teal, picked from a real blueprint */
-    opacity: 0.6;   /* quiet texture, the plan cards are the main thing */
-    pointer-events: none;
-}
-
-/* light mode: the dark teal at low opacity came out grey, so use a brighter,
-   more saturated blueprint blue instead */
-.light .home-wave-grid {
-    color: #3b7ca8;
-    opacity: 0.35;
-}
-
-.home-wave-grid svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
-
-/* about text draws above the bottom of the grid */
+/* about text draws above anything hanging off the hero */
 .home-about {
     position: relative;
     z-index: 1;
@@ -870,10 +875,7 @@ html.standalone {
 
 
 .home-hero-text {
-    position: absolute;
-    top: 64px;
-    left: 24px;
-    right: 24px;
+    position: relative;
     z-index: 1;
 }
 
@@ -891,14 +893,16 @@ html.standalone {
     color: var(--text);
 }
 
+/* icon flows inline with the text, so it always sits right before the first
+   word, even when the line wraps or the text is centered */
 .home-bullets li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    display: block;
 }
 
-.home-bullets svg {
-    flex-shrink: 0;
+.home-bullets li > div:first-child {
+    display: inline-block !important;   /* rx.html wrapper around the icon svg */
+    vertical-align: -4px;               /* sits on the text's baseline */
+    margin-right: 10px;
 }
 
 /* counts in the bullets */
@@ -961,15 +965,13 @@ html.standalone {
     transition: transform 0.15s ease;
 }
 
-/* abstract plan cards (assets/plan_cards_dark.svg / plan_cards_light.svg).
-   card colors are pre-blended onto the page color so they're solid and the wave
-   grid doesn't show through them. sits in the bottom right, pokes off the edge on phones
-   (clipped by .home-top) */
+/* plan board image (assets/board_dark.svg / board_light.svg).
+   stacked (phones): fixed size, about what it is right when it wraps at 768px,
+   so it never shrinks further. tiny phones just crop the right edge (.home-top clips) */
 .home-drawing {
-    position: absolute;
-    right: -4%;
-    bottom: 14%;
-    width: 98%;
+    position: relative;
+    flex: 0 0 auto;
+    width: 350px;
     aspect-ratio: 830 / 560;   /* board_*.svg */
     pointer-events: none;
 }
@@ -1475,34 +1477,33 @@ html.standalone {
     }
 }
 
-/* tablet + desktop (768px and up): text and board are a fixed-size flex row,
-   centered. neither ever shrinks; when the window is too narrow for both
-   (under ~1350px) the board wraps onto its own line under the text instead.
-   phones keep the absolute layout above */
+/* 768px and up: text left, board right, never touching.
+   as the window narrows, the outer margins and the gap shrink first (clamp),
+   the text column narrows and wraps (min-width: 0 lets it), and the board scales
+   with the window (46vw) down to 350px right at 768px. below 768 it wraps under
+   the text at that same 350px (base rules above) */
 @media (min-width: 48em) {
     .home-mobile-hero {
-        display: flex;
-        flex-wrap: wrap;
+        flex-direction: row;
         justify-content: center;
         align-items: flex-start;
-        column-gap: 72px;
-        row-gap: 40px;
-        padding: 16vh 48px 0;
-        box-sizing: border-box;
+        gap: clamp(24px, 5vw, 96px);
+        padding: 16vh clamp(24px, 4vw, 64px) 0;
     }
 
     .home-hero-text {
-        position: static;
-        width: 520px;
-        flex-shrink: 0;   /* flex items shrink by default, these shouldn't */
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: 520px;
     }
 
     .home-drawing {
-        position: static;
-        width: 660px;
-        height: auto;
-        transform: none;
-        flex-shrink: 0;
+        width: clamp(350px, 46vw, 680px);
+    }
+
+    /* headline steps down a bit on narrow tablets so it wraps less */
+    .home-phrase {
+        font-size: clamp(30px, 3vw, 40px);
     }
 }
 

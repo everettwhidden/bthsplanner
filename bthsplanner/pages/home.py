@@ -1,5 +1,3 @@
-import math
-
 import reflex as rx
 
 from bthsplanner.theme import gradient, text, border
@@ -52,43 +50,6 @@ BULLET_ICONS = {
 
 def bullet_icon(name: str) -> rx.Component:
     return rx.html(BULLET_ICONS[name], line_height="0", display="inline-flex")
-
-
-def _wave_grid_svg() -> str:
-
-    w, h = 1200, 360
-    paths = []
-
-
-    for base, amp, phase in [(95, 20, 0.0), (150, 23, 0.6), (210, 24, 1.3), (268, 20, 2.1)]:
-        pts = []
-        for x in range(0, w + 1, 10):
-            y = base + amp * math.sin(x / w * 3 * math.pi + phase)
-            pts.append(f"{x},{y:.1f}")
-        paths.append("M" + " L".join(pts))
-
-    n = 22
-    for i in range(n + 1):
-        x = i * w / n
-        top = 15 + 50 * (0.5 + 0.5 * math.sin(i * 1.7))
-        bottom = 300 + 50 * (0.5 + 0.5 * math.sin(i * 2.3 + 1))
-        lean = 26 * math.sin(i * 0.45)
-        c1y = top + (bottom - top) / 3
-        c2y = top + 2 * (bottom - top) / 3
-        paths.append(
-            f"M{x:.1f},{top:.1f} C{x + lean * 0.4:.1f},{c1y:.1f} "
-            f"{x + lean * 0.9:.1f},{c2y:.1f} {x + lean * 0.5:.1f},{bottom:.1f}"
-        )
-
-    d = " ".join(paths)
-    return (
-        f'<svg viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true">'
-        f'<path d="{d}" fill="none" stroke="currentColor" stroke-width="2" '
-        f'vector-effect="non-scaling-stroke"/></svg>'
-    )
-
-
-WAVE_GRID_SVG = _wave_grid_svg()
 
 
 def mobile_hero() -> rx.Component:
@@ -151,10 +112,8 @@ def mobile_hero() -> rx.Component:
 @rx.page(route="/", title="BTHS Planner", description="Brooklyn Tech's Course Planner", on_load=[PlannerState.change_tab("Home"), PlannerState.reset_course_nav, HomeState.on_load])
 def home_page() -> rx.Component:
     home_page_content = rx.box(
-        # wrapper so the wave grid can hang past the bottom of the hero.
-        # grid goes first so the hero draws on top
+        # wrapper: page color + clips the board sideways so there's no h-scroll
         rx.box(
-            rx.html(WAVE_GRID_SVG, class_name="home-wave-grid"),
             mobile_hero(),
             class_name="home-top",
         ),
