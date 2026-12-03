@@ -63,6 +63,8 @@ ELECTIVE_YEARS = {
 
 
 FEEDBACK_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSebmbV4Ce9doWAPPl86DheyuMYkaYKGf_dxDp0k2z1sfz0BSQ/viewform?usp=header"
+# kind messages / testimonials. /viewform is the fill-out page (/edit is the editor)
+TESTIMONIAL_FORM_URL = "https://docs.google.com/forms/d/1YYhNI00D-oF3AvoEo2y2K_IA-af4yrPHetp7kv3eS-w/viewform"
 
 
 DATA_DISCLAIMER = (

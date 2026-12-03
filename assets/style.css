@@ -856,6 +856,18 @@ html.standalone {
     }
 }
 
+/* chevron at the bottom center of the hero. absolute, so it ignores the flex
+   layout and stays pinned to the bottom no matter how the text/board stack */
+.home-scroll-hint {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text);
+    opacity: 0.6;
+    pointer-events: none;
+}
+
 /* wraps the hero. --hero-h is the hero's height */
 .home-top {
     --hero-h: calc(100vh - var(--nav_height));
@@ -866,10 +878,27 @@ html.standalone {
     overflow-x: clip;
 }
 
+/* "I'm feeling kind today" link above the feedback pill */
+.kind-link {
+    color: var(--accent) !important;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none !important;
+    cursor: pointer;
+}
+
+.kind-link:hover {
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}
+
 /* about text draws above anything hanging off the hero */
 .home-about {
     position: relative;
     z-index: 1;
+    /* a shade off the page color, so the switch from hero to about reads as a
+       new section without a hard divider line */
+    background-color: var(--lighter-aa-blue);
 }
 
 
@@ -891,18 +920,6 @@ html.standalone {
     font-size: 16px;
     line-height: 1.5;
     color: var(--text);
-}
-
-/* icon flows inline with the text, so it always sits right before the first
-   word, even when the line wraps or the text is centered */
-.home-bullets li {
-    display: block;
-}
-
-.home-bullets li > div:first-child {
-    display: inline-block !important;   /* rx.html wrapper around the icon svg */
-    vertical-align: -4px;               /* sits on the text's baseline */
-    margin-right: 10px;
 }
 
 /* counts in the bullets */

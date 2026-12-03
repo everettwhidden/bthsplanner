@@ -2,10 +2,9 @@ import reflex as rx
 
 from bthsplanner.theme import gradient, text, border
 from bthsplanner.backend import PlannerState, HomeState
-from bthsplanner.backend.constants import FEEDBACK_FORM_URL
+from bthsplanner.backend.constants import FEEDBACK_FORM_URL, TESTIMONIAL_FORM_URL
 from bthsplanner.components import (
     navigation_layout,
-    icon,
 )
 from data.courses import COURSE_CATALOG, MAJORS
 
@@ -15,51 +14,13 @@ COURSE_COUNT = len(COURSE_CATALOG)
 MAJOR_COUNT = len(MAJORS)
 
 
-
-_ICON_OPEN = (
-    '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" '
-    'fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'
-)
-
-BULLET_ICONS = {
-    "telescope": _ICON_OPEN + """
-        <path stroke="#6b4a1a" d="m16 21-3.105-6.21"/>
-        <path stroke="#6b4a1a" d="m8 21 3.105-6.21"/>
-        <path fill="#e0a93b" stroke="#8a5a12" d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44L17.892 10.823L13.56 11.747z"/>
-        <path fill="#8a5a12" stroke="#8a5a12" d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z"/>
-        <path stroke="#fbe3a8" stroke-width="1.25" d="m6.158 8.633 1.114 4.456"/>
-        <circle fill="#8a5a12" stroke="#8a5a12" cx="12" cy="13" r="2"/>
-    </svg>""",
-   
-    "map": _ICON_OPEN + """
-        <path fill="#7fcc95" d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/>
-        <path fill="#c3ebcd" d="M9 3.236 15 5.764v15L9 18.236z"/>
-        <path stroke="#25784a" d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/>
-        <path stroke="#25784a" d="M15 5.764v15"/>
-        <path stroke="#25784a" d="M9 3.236v15"/>
-    </svg>""",
-   
-    "file-down": _ICON_OPEN + """
-        <path fill="#e5484d" stroke="#b4282e" d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/>
-        <path fill="#f6a5a7" stroke="#b4282e" d="M14 2v5a1 1 0 0 0 1 1h5z"/>
-        <path stroke="#fff" stroke-width="2" d="M12 18v-6"/>
-        <path stroke="#fff" stroke-width="2" d="m9 15 3 3 3-3"/>
-    </svg>""",
-}
-
-
-def bullet_icon(name: str) -> rx.Component:
-    return rx.html(BULLET_ICONS[name], line_height="0", display="inline-flex")
-
-
 def mobile_hero() -> rx.Component:
     return rx.box(
         rx.vstack(
             rx.text("The easiest way to navigate courses at Tech.", class_name="home-phrase"),
             rx.el.ul(
-                # numbers in accent blue, icons are the filled ones from BULLET_ICONS
+                # counts in accent blue
                 rx.el.li(
-                    bullet_icon("telescope"),
                     rx.text.span(
                         "Explore ",
                         rx.text.span(str(COURSE_COUNT), class_name="home-num"),
@@ -67,10 +28,9 @@ def mobile_hero() -> rx.Component:
                         rx.text.span(str(MAJOR_COUNT), class_name="home-num"),
                         " majors",
                     ),
-                    class_name="ic-telescope",
                 ),
-                rx.el.li(bullet_icon("map"), "Check your plan against AP and period limits automatically", class_name="ic-map"),
-                rx.el.li(bullet_icon("file-down"), "Export your plan to show your guidance counselor", class_name="ic-file"),
+                rx.el.li("Check your plan against AP and period limits automatically"),
+                rx.el.li("Export your plan to show your guidance counselor"),
                 class_name="home-bullets",
             ),
             # main action filled, explore is the quieter second button
@@ -105,6 +65,8 @@ def mobile_hero() -> rx.Component:
             rx.image(src="/board_light.svg?v=7", alt="", class_name="plan-cards-light"),
             class_name="home-drawing",
         ),
+        # scroll hint, bottom center of the hero
+        rx.icon("chevron-down", size=24, class_name="home-scroll-hint"),
         class_name="home-mobile-hero",
     )
 
@@ -122,11 +84,11 @@ def home_page() -> rx.Component:
         rx.box(
             rx.container(
                 rx.vstack(
-                    rx.heading("About", font_size = "40px", margin_bottom="1rem", class_name="home-about-title"),
+                    rx.heading("About", font_size = "30px", margin_bottom="1rem", class_name="home-about-title"),
                     rx.text(
-                        "BTHS Planner is built specifically for Brooklyn Technical High School students to map out their high school career. Whether you are navigating your major courses, electives, AP requirements, this platform makes planning seamless and intuitive."
+                        "BTHS Planner is built specifically for Brooklyn Technical High School students, offering an intuitive way to plan and explore courses. Real course information and scheduling constraints are used in order to make planning and exploring feel realistic, ultimately preparing students to approach course and major selection with confidence. "
                         ,
-                        font_size = "20px",
+                        font_size = "18px",
                         line_height="1.7",
                         margin_bottom="1rem",
                         text_align="center",
@@ -135,7 +97,7 @@ def home_page() -> rx.Component:
                     ),
                     rx.text(
                         "BTHS Planner is currently in Beta, which means it is still developing, may contain bugs, and is provided as is. We are always open to feedback and suggestions to improve the platform.", 
-                        font_size = "20px",         
+                        font_size = "18px",         
                         line_height="1.7",
                         margin_bottom="1rem",
                         font_weight="500",
@@ -144,6 +106,16 @@ def home_page() -> rx.Component:
                     rx.divider(border_color= border),
                     rx.spacer(),
                     rx.heading("Contact", font_size = "15px", margin_bottom = "5px",),
+                    # plain blue text link, underline on hover (style.css), tooltip says what it is
+                    rx.tooltip(
+                        rx.link(
+                            "I'm feeling kind today",
+                            href=TESTIMONIAL_FORM_URL,
+                            is_external=True,
+                            class_name="kind-link",
+                        ),
+                        content="Testimonial form",
+                    ),
                     rx.link(
                         rx.button(
                             "Feedback",

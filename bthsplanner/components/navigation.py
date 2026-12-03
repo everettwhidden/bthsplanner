@@ -39,13 +39,6 @@ def brand(text_size: str) -> rx.Component:
     return rx.tooltip(
         rx.link(
             rx.hstack(
-                rx.image(
-                    src="/header_logo.png",
-                    width="35px",
-                    height="35px",
-                    object_fit="contain",
-                    border_radius="4px",
-                ),
                 rx.text(
                     "BTHS Planner", size=text_size,  color=theme.text, class_name="brand-font",
                     white_space="nowrap",
