@@ -12,8 +12,8 @@ def card_tint(color) -> str:
     # same color-mix idea as card_border, but returns just a color for backgrounds
     return rx.cond(
         rx.color_mode == "dark",
-        f"color-mix(in srgb, {color} 40%, transparent)",
-        f"color-mix(in srgb, {color} 25%, transparent)"
+        f"color-mix(in srgb, {color} 50%, transparent)",
+        f"color-mix(in srgb, {color} 35%, transparent)"
 
     )
     

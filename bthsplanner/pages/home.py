@@ -65,8 +65,6 @@ def mobile_hero() -> rx.Component:
             rx.image(src="/board_light.svg?v=7", alt="", class_name="plan-cards-light"),
             class_name="home-drawing",
         ),
-        # scroll hint, bottom center of the hero
-        rx.icon("chevron-down", size=24, class_name="home-scroll-hint"),
         class_name="home-mobile-hero",
     )
 

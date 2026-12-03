@@ -824,13 +824,13 @@ html.standalone {
     position: relative;
     overflow: visible;   /* board can hang past the bottom, .home-top clips the sides */
     width: 100%;
-    height: var(--hero-h);
+    height: auto;   /* only as tall as the content, so about starts right after */
     background: transparent;   /* .home-top has the color, grid shows through */
     display: flex;
     flex-direction: column;
     align-items: center;   /* phones: text block and board both centered */
     gap: 32px;
-    padding: 48px 24px 0;
+    padding: 48px 24px 56px;
     box-sizing: border-box;
 }
 
@@ -856,21 +856,8 @@ html.standalone {
     }
 }
 
-/* chevron at the bottom center of the hero. absolute, so it ignores the flex
-   layout and stays pinned to the bottom no matter how the text/board stack */
-.home-scroll-hint {
-    position: absolute;
-    bottom: 16px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: var(--text);
-    opacity: 0.6;
-    pointer-events: none;
-}
-
-/* wraps the hero. --hero-h is the hero's height */
+/* wraps the hero */
 .home-top {
-    --hero-h: calc(100vh - var(--nav_height));
     position: relative;
     background-color: var(--illini-blue);
     /* clip only sideways so the drawing off the right edge doesn't cause a
@@ -1490,37 +1477,42 @@ html.standalone {
     }
 
     .home-bullets {
-        font-size: 18px;
+        font-size: 16px;
     }
 }
 
-/* 768px and up: text left, board right, never touching.
-   as the window narrows, the outer margins and the gap shrink first (clamp),
-   the text column narrows and wraps (min-width: 0 lets it), and the board scales
-   with the window (46vw) down to 350px right at 768px. below 768 it wraps under
+/* 768px and up: laid out like linkedin's hero. content sits in a centered
+   1400px column, text pinned to its left edge, board to its right edge, both
+   top-aligned close under the nav. as the window narrows, the side margins and
+   the gap shrink first, then the text column narrows and wraps, and the board
+   scales with the window (40vw) down to 350px at 768px. below 768 it wraps under
    the text at that same 350px (base rules above) */
 @media (min-width: 48em) {
     .home-mobile-hero {
         flex-direction: row;
-        justify-content: center;
+        justify-content: space-between;
         align-items: flex-start;
         gap: clamp(24px, 5vw, 96px);
-        padding: 16vh clamp(24px, 4vw, 64px) 0;
+        /* lopsided on purpose: more room on the text's left, the board sits close
+           to the right edge. left grows on very wide screens so things don't drift
+           too far apart */
+        padding: 64px clamp(16px, 2vw, 32px) 72px max(clamp(24px, 7vw, 120px), calc((100% - 1400px) / 2));
     }
 
     .home-hero-text {
         flex: 1 1 auto;
         min-width: 0;
-        max-width: 520px;
+        max-width: 580px;
     }
 
     .home-drawing {
-        width: clamp(350px, 46vw, 680px);
+        width: clamp(350px, 50vw, 740px);
     }
 
-    /* headline steps down a bit on narrow tablets so it wraps less */
+    /* bigger headline like linkedin's, steps down on narrow tablets */
     .home-phrase {
-        font-size: clamp(30px, 3vw, 40px);
+        font-size: clamp(28px, 3vw, 44px);
+        max-width: none;
     }
 }
 
@@ -1608,11 +1600,6 @@ html.standalone {
 /* phones and small tablets (under 768px): bottom tabs, compact toolbar.
    matches reflex's sm breakpoint the nav uses in navigation.py */
 @media (max-width: 47.99em) {
-    /* home hero leaves room for the bottom tabs */
-    .home-top {
-        --hero-h: calc(100vh - var(--nav_height) - var(--tabs_height) - var(--tabs_bottom_gap));
-    }
-
     /* about reads like a paragraph on phones, contact stays centered.
        desktop keeps the original about */
     .home-about {
@@ -1851,8 +1838,8 @@ html.standalone {
 /* ========================= light / dark mode ========================= */
 
 :root, .dark {
-    --illini-blue: #16171a;
-    --lighter-aa-blue: #1e1e22;
+    --illini-blue: #171a1e;
+    --lighter-aa-blue: #1e2328;
     --text: #fafafa;
     --text-dim: rgb(220, 220, 220);
     --border: #363a44;
