@@ -46,7 +46,7 @@ The course catalog and major requirements live in plain Python dictionaries in `
 
 ## Built with
 
-[Reflex](https://reflex.dev), a framework for building web apps in pure Python. Excel export uses [openpyxl](https://openpyxl.readthedocs.io).
+[Reflex](https://reflex.dev), a framework for building web apps in pure Python; [openpyxl](https://openpyxl.readthedocs.io) for Excel export; some [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) for additional features.
 
 ## Notes
 
